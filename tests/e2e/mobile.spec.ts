@@ -1,0 +1,61 @@
+import {test, expect} from '@playwright/test'
+import {mkdir} from 'node:fs/promises'
+test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1})
+test('landscape multitouch drives movement and an attack; rotation and pointer cancellation release input',async({page})=>{
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('/')
+  await expect(page.getByRole('button',{name:'Mulai bertarung'})).toBeVisible()
+  await mkdir('docs/qa',{recursive:true})
+  await page.screenshot({path:'docs/qa/menu-mobile.png'})
+  await page.getByRole('button',{name:'Toko',exact:true}).tap()
+  await page.screenshot({path:'docs/qa/shop-mobile.png'})
+  await page.getByRole('button',{name:'Kembali',exact:true}).tap()
+  await page.getByRole('button',{name:/Training/}).tap()
+  await page.screenshot({path:'docs/qa/select-mobile.png'})
+  await page.getByRole('button',{name:'Lanjut'}).tap()
+  const slider=page.getByRole('region',{name:'Pilihan arena'})
+  const swipeClient=await page.context().newCDPSession(page)
+  const frame=await slider.boundingBox()
+  if (!frame) throw new Error('Missing arena carousel')
+  const start={x:frame.x+frame.width*.65,y:frame.y+frame.height*.5}
+  await swipeClient.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]})
+  await swipeClient.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...start,x:start.x-95}]})
+  await swipeClient.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  await swipeClient.detach()
+  await expect(slider.getByRole('heading',{name:/Olympus/})).toBeVisible()
+  await page.getByRole('button',{name:'Arena sebelumnya'}).tap()
+  await page.getByRole('button',{name:'Masuk arena'}).tap()
+  await page.getByRole('button',{name:'Mulai sekarang'}).tap()
+  const status=page.getByLabel('Status pertarungan')
+  await expect(status).toContainText('P2 1050 HP',{timeout:30000})
+  await page.screenshot({path:'docs/qa/fight-mobile.png'})
+  const client=await page.context().newCDPSession(page)
+  for(const width of [844,740]) {
+    if(width===740) {
+      await page.setViewportSize({width:390,height:844})
+      await expect(page.getByRole('heading',{name:'Putar perangkat'})).toBeVisible()
+      await page.setViewportSize({width:740,height:360})
+      await page.getByRole('button',{name:'Lanjutkan'}).tap()
+    }
+    const pad=await page.getByLabel('Pad arah').boundingBox()
+    const attack=await page.getByRole('button',{name:'Serangan ringan'}).boundingBox()
+    if(!pad || !attack) throw new Error('Missing touch controls')
+    expect(pad.x).toBeGreaterThanOrEqual(0)
+    expect(attack.x+attack.width).toBeLessThanOrEqual(width)
+    expect(pad.y+pad.height).toBeLessThanOrEqual(width===844?390:360)
+    const move={x:pad.x+pad.width*.94,y:pad.y+pad.height*.5,id:1}
+    const jab={x:attack.x+attack.width*.5,y:attack.y+attack.height*.5,id:2}
+    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[move]})
+    await expect(status).toContainText('Jarak 30 px')
+    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[move,jab]})
+    await expect(status).toContainText('P2 1015 HP')
+    await client.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
+    await expect(page.locator('.arena-attacks .pressed')).toHaveCount(0)
+    await page.screenshot({path:'docs/qa/fight-mobile-'+width+'.png'})
+    await page.getByRole('button',{name:'Latihan',exact:true}).tap()
+    await page.getByRole('button',{name:'Reset posisi'}).tap()
+    await expect(status).toContainText('P2 1050 HP')
+  }
+  expect(errors).toEqual([])
+})

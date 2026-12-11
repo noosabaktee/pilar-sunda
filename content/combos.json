@@ -1,0 +1,95 @@
+[
+  {
+    "fighterId": "kdm",
+    "name": "Maung Rush",
+    "steps": [
+      "light",
+      "medium",
+      "special1"
+    ],
+    "difficulty": "easy",
+    "condition": "close, all hit; use cancel windows",
+    "expectedHits": 3,
+    "verifiedDamage": 185
+  },
+  {
+    "fighterId": "kdm",
+    "name": "Pajajaran Barrage",
+    "steps": [
+      "light",
+      "medium",
+      "special3"
+    ],
+    "difficulty": "intermediate",
+    "condition": "close, all hit",
+    "expectedHits": 6,
+    "verifiedDamage": 189
+  },
+  {
+    "fighterId": "kdm",
+    "name": "Pasundan Pamungkas",
+    "steps": [
+      "light",
+      "medium",
+      "special3",
+      "super"
+    ],
+    "difficulty": "advanced",
+    "condition": "close, meter 100 before super",
+    "expectedHits": 12,
+    "verifiedDamage": 294
+  },
+  {
+    "fighterId": "kdm",
+    "name": "Leuweung Punish",
+    "steps": [
+      "medium",
+      "special2",
+      "super"
+    ],
+    "difficulty": "advanced",
+    "condition": "close, cancel into super on last hit; meter 100",
+    "expectedHits": 8,
+    "verifiedDamage": 349
+  },
+  {
+    "fighterId": "zeus",
+    "name": "Thunder Rush",
+    "steps": [
+      "light",
+      "medium",
+      "special2"
+    ],
+    "difficulty": "easy",
+    "condition": "close, all hit",
+    "expectedHits": 3,
+    "verifiedDamage": 228
+  },
+  {
+    "fighterId": "zeus",
+    "name": "Olympian Ascension",
+    "steps": [
+      "medium",
+      "special3",
+      "super"
+    ],
+    "difficulty": "advanced",
+    "condition": "close, meter 100; confirm super can hit launched enemy",
+    "expectedHits": 7,
+    "verifiedDamage": 382
+  },
+  {
+    "fighterId": "zeus",
+    "name": "God King Judgment",
+    "steps": [
+      "light",
+      "medium",
+      "special2",
+      "super"
+    ],
+    "difficulty": "advanced",
+    "condition": "close, meter 100",
+    "expectedHits": 8,
+    "verifiedDamage": 389
+  }
+]

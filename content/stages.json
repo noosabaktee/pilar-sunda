@@ -1,0 +1,75 @@
+[
+  {
+    "id": "tatar-pasundan",
+    "name": "Tatar Pasundan — The Sacred Land",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/tatar-pasundan/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/tatar-pasundan/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/tatar-pasundan/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/tatar-pasundan/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/tatar-pasundan/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "olympus",
+    "name": "Olympus — Kuil Halilintar",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/olympus/sanctuary.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/olympus/marble.png",
+        "depth": 3,
+        "parallax": 1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  }
+]

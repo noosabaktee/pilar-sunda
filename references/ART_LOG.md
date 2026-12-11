@@ -1,0 +1,47 @@
+# Art provenance and review
+
+## Kang Dedi Mulyadi
+
+The supplied intake folder contained instructions. The following photos were downloaded to temporary storage and visually inspected on 8 December 2026. The file pages attribute them to Indonesian government bodies and display the PD Indonesian Government notice. The references were used for drawing the fictional character. No photograph is packaged in the game. Public or commercial distribution still needs the project's name and likeness rights review.
+
+| Source | Credited creator and date | Observations used |
+| --- | --- | --- |
+| [White iket portrait](https://commons.wikimedia.org/wiki/File:Dedi_mulyadi_as_Candidate_for_Governor_of_West_Java,_2024.jpg) | General Elections Commission, 2024 | Folded white headcloth crosses the forehead below visible dark hair. The smiling eyes narrow and the cheeks lift. |
+| [Purwakarta portrait](https://commons.wikimedia.org/wiki/File:Dedi_Mulyadi_Bupati_Purwakarta.jpg) | Purwakarta Regency Government, 2015 | Frontal eye spacing, rounded nose tip, quiet mouth, moustache and the taper from cheeks to chin. |
+| [Three-quarter speaking portrait](https://commons.wikimedia.org/wiki/File:Anggota_DPR_Dedi_Mulyadi.jpg) | General Elections Commission, 2019 | Mouth and cheek shapes in speech, ear projection and brow in three-quarter view. |
+
+The main design uses the 2024 face and iket with a white fantasy pangsi, dark sash and bare feet. Government uniforms and insignia were omitted. The full-body silat stance, side study and expressions are original artistic interpretations. On 9 December 2026 the user answered **“Setujui sebagai acuan”** when asked whether the displayed face and iket were suitable as the basis for all animations. The approved reference is [the KDM sheet](kdm/canonical-v1.png).
+
+On the same day the user viewed the unlabeled native portrait and small idle sprite and answered **“Keduanya saya kenali.”** The top row shows the game-sized artwork and the lower row displays the same pixels at 3×. KDM is recorded as **USER_APPROVED** for the canonical likeness and this recognition check. The production review of the remaining poses and costumes was performed by Codex. [Unlabeled KDM review](review/kdm-portrait-idle.png)
+
+## Zeus
+
+The original design uses a mature face, swept-back silver hair and a forked beard. A teal chiton, diagonal ivory sash, square-spiral brooch, gold bracers and greaves identify the fighter across poses. The ancient bearded sky god and thunderbolt are the iconographic basis. [The Metropolitan Museum of Art, object 21.88.52](https://www.metmuseum.org/art/collection/search/251078)
+
+The [Zeus model sheet](zeus/canonical-v1.png) establishes the portrait, stance, front and profile views, and expressions. No external model or modern game art was used. The technical visual review compared both fighters' native portraits and anchored idle cels to the canonical sheets at 1× and nearest-neighbor 3×. [KDM review](review/kdm-portrait-idle.png) · [Zeus review](review/zeus-portrait-idle.png)
+
+Zeus is **REFERENCE_REVIEWED** by Codex as of 9 December 2026. The swept hair, beard, bracers, greaves and shoulder brooch carry across all three costumes. The alternate outfits now use a crested bronze helmet and cuirass, or a layered storm mantle. The final regular and special attacks use two dedicated original pose atlases drawn from the Zeus model sheet. [All Zeus states and costumes](review/zeus-all-states.png)
+
+## Production sources
+
+The model sheets, pose atlases, title landscape and revised fighting courtyard use the built-in image generator. The title and the playable stage have separate paintings. The revised Tatar Pasundan arena depicts a sunset highland valley, tiled timber houses, bamboo, terraced fields, water and a weathered stone courtyard. Its 640×360 indexed composition uses 112 colors. The five registered layers retain a fixed fighting plane at y=282. Run `python tools/pack_stage.py` to rebuild them from the original painting, then refresh the manifest. Original effects, UI icons and synthesized audio retain their source in `tools/generate_assets.py`. [Court artwork](stages/tatar-pasundan/courtyard.png) · [Native gameplay](../docs/qa/hit-native.png)
+
+On December 10 the user chose the original open-smile chest portrait for KDM. The packer samples the chosen source onto the same pixel grid as Zeus using area sampling. Each costume supplies one runtime bust for all screens. The generated Olympus sanctuary painting was packed into an indexed backdrop and a separate marble floor. [User-selected portrait](kdm/selection-chest.png) · [Olympus master](stages/olympus/sanctuary.png)
+
+## Runtime review and reproduction
+
+| Check | Evidence |
+| --- | --- |
+| Source to sprite | Both default poses and portraits were cut from the canonical raster masters. The original 122×136 review portraits are archived in the review sheets. Runtime portraits share the 208×154 format. Each fighter has three original 12-pose atlases for movement, normal attacks and specials. The dedicated Zeus attack sheets replaced the intermediate articulated poses after the image tool became available again. [Pose briefs](POSE_BRIEFS.md) |
+| All costumes and states | Codex checked the 24-state contact sheet for each of six costumes. KDM wears the white iket, peaked cap or beret according to the selected outfit. The strips share right-facing artwork and register the feet at (64,112) in 128×128 cells. [KDM contact sheet](review/kdm-all-states.png) · [Zeus contact sheet](review/zeus-all-states.png) |
+| Movement and attacks | All 972 runtime cels have binary alpha, visible pixels and a lower bound at row 112. Each attack maps the authored impact and recovery keys to the simulation's active and recovery ticks. Unit tests exercise these boundaries for both fighters. [Native kick and hitboxes](../docs/qa/hit-native.png) · [3× nearest](../docs/qa/hit-native-3x.png) |
+| Fighter selection | The built-in image generator extended the two original busts using the canonical sheets as references. The selection images show both shoulders, terminate at the chest and match the clothing drawn in the movement and attack atlases. Codex reviewed all six variants. The recorded KDM user approval applies to the original canonical sheet, portrait and idle. [KDM selection master](kdm/selection-chest.png) · [Zeus selection master](zeus/selection-chest.png) |
+| In-game presentation | The current costume supplies the selection, VS, HUD, result and cut-in art. The shop previews the registered idle strip. Real browser captures, including a confirmed super and training debug boxes, are indexed in [QA](../docs/QA.md). |
+| Original materials | The 156 supplied character files are archived in [the starter backup](starter-characters-v1.zip). Production art uses local PNGs and original sources. The dialogue uses text and synthesized cues. Name and likeness clearance is outstanding before public/commercial release. |
+
+Run `python tools/pack_fighters.py --check` with Pillow to inspect the installed cels and selection portrait margins. Use `--selection` to repack the six selection portraits or `--pack` for all character art, then run `python tools/build_manifest.py` and `npm run validate:assets`. The manifest records the scope of human approval.
+
+
+## Costume and HUD revision
+
+The user supplied a photograph for the governor uniform and requested army clothing for KDM. The four alternate costumes were edited with ImageGen from each fighter's existing bust and three pose atlases. Source PNGs live under each fighter's stable costume directory. Default KDM continues to use the selected open-smile source. Each shipped costume has one chest-up portrait. The HUD takes a face crop of that same texture at runtime. Original user approvals cover the previously reviewed default art. The four new costumes have technical and visual review only.

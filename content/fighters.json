@@ -1,0 +1,689 @@
+[
+  {
+    "id": "kdm",
+    "name": "Kang Dedi Mulyadi",
+    "title": "The Guardian of Sunda",
+    "unlocked": true,
+    "hp": 1000,
+    "walk": 2.2,
+    "backwalk": 1.7,
+    "dash": 4.7,
+    "jumpVelocity": -8.9,
+    "gravity": 0.39,
+    "pushbox": [
+      -14,
+      -83,
+      28,
+      83
+    ],
+    "hurtbox": [
+      -19,
+      -95,
+      38,
+      95
+    ],
+    "palette": "#e5ba63",
+    "moves": [
+      {
+        "id": "light",
+        "name": "Jab",
+        "input": "L",
+        "animation": "light",
+        "startup": 4,
+        "active": 3,
+        "recovery": 9,
+        "damage": 35,
+        "hitstun": 16,
+        "blockstun": 10,
+        "reach": 38,
+        "level": "mid",
+        "cancel": [
+          "medium",
+          "special1",
+          "special2",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -75,
+          26,
+          53
+        ]
+      },
+      {
+        "id": "medium",
+        "name": "Straight",
+        "input": "M",
+        "animation": "medium",
+        "startup": 7,
+        "active": 4,
+        "recovery": 12,
+        "damage": 65,
+        "hitstun": 23,
+        "blockstun": 13,
+        "reach": 52,
+        "level": "mid",
+        "cancel": [
+          "heavy",
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "medium_hit",
+        "hitbox": [
+          12,
+          -75,
+          40,
+          53
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "Power strike",
+        "input": "H",
+        "animation": "heavy",
+        "startup": 12,
+        "active": 4,
+        "recovery": 21,
+        "damage": 100,
+        "hitstun": 28,
+        "blockstun": 17,
+        "reach": 61,
+        "level": "mid",
+        "cancel": [
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          12,
+          -75,
+          49,
+          53
+        ]
+      },
+      {
+        "id": "low",
+        "name": "Sweep",
+        "input": "2+H",
+        "animation": "low",
+        "startup": 9,
+        "active": 4,
+        "recovery": 20,
+        "damage": 75,
+        "hitstun": 22,
+        "blockstun": 14,
+        "reach": 58,
+        "level": "low",
+        "knockdown": true,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          12,
+          -22,
+          46,
+          22
+        ]
+      },
+      {
+        "id": "air",
+        "name": "Jump strike",
+        "input": "air+H",
+        "animation": "air",
+        "startup": 7,
+        "active": 5,
+        "recovery": 12,
+        "damage": 75,
+        "hitstun": 19,
+        "blockstun": 14,
+        "reach": 55,
+        "level": "overhead",
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -92,
+          43,
+          77
+        ]
+      },
+      {
+        "id": "throw",
+        "name": "Throw",
+        "input": "L+M",
+        "animation": "throw",
+        "startup": 5,
+        "active": 2,
+        "recovery": 23,
+        "damage": 105,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 32,
+        "level": "throw",
+        "knockdown": true,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          0,
+          -75,
+          32,
+          53
+        ]
+      },
+      {
+        "id": "special1",
+        "name": "Maung Siliwangi",
+        "input": "236+L",
+        "animation": "special1",
+        "startup": 10,
+        "active": 6,
+        "recovery": 20,
+        "damage": 115,
+        "hitstun": 29,
+        "blockstun": 16,
+        "reach": 88,
+        "level": "mid",
+        "chip": 8,
+        "fx": "maung",
+        "sfx": "maung",
+        "dialog": "MAUNG SILIWANGI!",
+        "forward": 22,
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          76,
+          53
+        ]
+      },
+      {
+        "id": "special2",
+        "name": "Leuweung Murka",
+        "input": "236+M",
+        "animation": "special2",
+        "startup": 14,
+        "active": 5,
+        "recovery": 25,
+        "damage": 130,
+        "hitstun": 32,
+        "blockstun": 18,
+        "reach": 116,
+        "level": "mid",
+        "chip": 10,
+        "fx": "dust",
+        "sfx": "heavy_hit",
+        "dialog": "BUMI PASUNDAN!",
+        "launch": 85,
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -120,
+          104,
+          98
+        ]
+      },
+      {
+        "id": "special3",
+        "name": "Pamungkas Pajajaran",
+        "input": "236+H",
+        "animation": "special3",
+        "startup": 12,
+        "active": 17,
+        "recovery": 26,
+        "damage": 150,
+        "hitstun": 31,
+        "blockstun": 17,
+        "reach": 64,
+        "level": "mid",
+        "chip": 10,
+        "fx": "maung",
+        "dialog": "HAYU, LAWAN!",
+        "hitOffsets": [
+          0,
+          5,
+          10,
+          16
+        ],
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          52,
+          53
+        ]
+      },
+      {
+        "id": "special4",
+        "name": "Amarah Pasundan",
+        "input": "214+L",
+        "animation": "special4",
+        "startup": 18,
+        "active": 1,
+        "recovery": 21,
+        "damage": 0,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 0,
+        "level": "buff",
+        "buff": {
+          "duration": 300,
+          "damageMultiplier": 1.12
+        },
+        "dialog": "SING WANI!",
+        "fx": "super",
+        "meterCost": 25
+      },
+      {
+        "id": "special5",
+        "name": "Tapak Siliwangi",
+        "input": "214+M",
+        "animation": "special5",
+        "startup": 4,
+        "active": 12,
+        "recovery": 25,
+        "damage": 110,
+        "hitstun": 26,
+        "blockstun": 16,
+        "reach": 57,
+        "level": "counter",
+        "dialog": "TEU SIEUN!",
+        "fx": "guard",
+        "hitbox": [
+          12,
+          -75,
+          45,
+          53
+        ]
+      },
+      {
+        "id": "super",
+        "name": "MODARR SIA!!!",
+        "input": "S",
+        "animation": "super",
+        "startup": 8,
+        "active": 21,
+        "recovery": 35,
+        "damage": 300,
+        "hitstun": 38,
+        "blockstun": 22,
+        "reach": 96,
+        "level": "mid",
+        "chip": 20,
+        "fx": "maung",
+        "sfx": "super_kdm",
+        "dialog": "MODARR SIA!!!",
+        "meterCost": 100,
+        "hitOffsets": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "knockdown": true,
+        "cinematic": true,
+        "hitbox": [
+          12,
+          -165,
+          84,
+          165
+        ]
+      }
+    ],
+    "taunts": [
+      "HAYU ATUH!",
+      "SING WANI!"
+    ],
+    "victory": "JAGA TANAH SUNDA!"
+  },
+  {
+    "id": "zeus",
+    "name": "Zeus",
+    "title": "The King of Olympus",
+    "unlocked": true,
+    "hp": 1050,
+    "walk": 1.8,
+    "backwalk": 1.4,
+    "dash": 3.9,
+    "jumpVelocity": -8.3,
+    "gravity": 0.39,
+    "pushbox": [
+      -16,
+      -85,
+      32,
+      85
+    ],
+    "hurtbox": [
+      -21,
+      -99,
+      42,
+      99
+    ],
+    "palette": "#8edfff",
+    "moves": [
+      {
+        "id": "light",
+        "name": "Jab",
+        "input": "L",
+        "animation": "light",
+        "startup": 6,
+        "active": 3,
+        "recovery": 11,
+        "damage": 45,
+        "hitstun": 16,
+        "blockstun": 10,
+        "reach": 44,
+        "level": "mid",
+        "cancel": [
+          "medium",
+          "special1",
+          "special2",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -75,
+          32,
+          53
+        ]
+      },
+      {
+        "id": "medium",
+        "name": "Straight",
+        "input": "M",
+        "animation": "medium",
+        "startup": 9,
+        "active": 4,
+        "recovery": 14,
+        "damage": 75,
+        "hitstun": 23,
+        "blockstun": 13,
+        "reach": 58,
+        "level": "mid",
+        "cancel": [
+          "heavy",
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "medium_hit",
+        "hitbox": [
+          12,
+          -75,
+          46,
+          53
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "Power strike",
+        "input": "H",
+        "animation": "heavy",
+        "startup": 14,
+        "active": 4,
+        "recovery": 23,
+        "damage": 110,
+        "hitstun": 28,
+        "blockstun": 17,
+        "reach": 67,
+        "level": "mid",
+        "cancel": [
+          "special1",
+          "special2",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          12,
+          -75,
+          55,
+          53
+        ]
+      },
+      {
+        "id": "low",
+        "name": "Sweep",
+        "input": "2+H",
+        "animation": "low",
+        "startup": 9,
+        "active": 4,
+        "recovery": 20,
+        "damage": 75,
+        "hitstun": 22,
+        "blockstun": 14,
+        "reach": 58,
+        "level": "low",
+        "knockdown": true,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          12,
+          -22,
+          46,
+          22
+        ]
+      },
+      {
+        "id": "air",
+        "name": "Jump strike",
+        "input": "air+H",
+        "animation": "air",
+        "startup": 7,
+        "active": 5,
+        "recovery": 12,
+        "damage": 75,
+        "hitstun": 19,
+        "blockstun": 14,
+        "reach": 55,
+        "level": "overhead",
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -92,
+          43,
+          77
+        ]
+      },
+      {
+        "id": "throw",
+        "name": "Throw",
+        "input": "L+M",
+        "animation": "throw",
+        "startup": 5,
+        "active": 2,
+        "recovery": 23,
+        "damage": 105,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 32,
+        "level": "throw",
+        "knockdown": true,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          0,
+          -75,
+          32,
+          53
+        ]
+      },
+      {
+        "id": "special1",
+        "name": "Thunderbolt",
+        "input": "236+L",
+        "animation": "special1",
+        "startup": 13,
+        "active": 1,
+        "recovery": 23,
+        "damage": 105,
+        "hitstun": 25,
+        "blockstun": 16,
+        "reach": 0,
+        "level": "projectile",
+        "projectile": {
+          "speed": 6,
+          "life": 95,
+          "width": 22,
+          "height": 13
+        },
+        "chip": 7,
+        "fx": "projectile",
+        "sfx": "lightning",
+        "dialog": "THUNDERBOLT!"
+      },
+      {
+        "id": "special2",
+        "name": "Wrath of Olympus",
+        "input": "236+M",
+        "animation": "special2",
+        "startup": 17,
+        "active": 5,
+        "recovery": 29,
+        "damage": 145,
+        "hitstun": 31,
+        "blockstun": 18,
+        "reach": 103,
+        "level": "mid",
+        "chip": 10,
+        "fx": "lightning",
+        "dialog": "WRATH OF OLYMPUS!",
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          91,
+          53
+        ]
+      },
+      {
+        "id": "special3",
+        "name": "Divine Ascension",
+        "input": "623+H",
+        "animation": "special3",
+        "startup": 9,
+        "active": 7,
+        "recovery": 29,
+        "damage": 130,
+        "hitstun": 29,
+        "blockstun": 17,
+        "reach": 65,
+        "level": "mid",
+        "launch": 105,
+        "fx": "lightning",
+        "dialog": "ASCEND!",
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -120,
+          53,
+          98
+        ]
+      },
+      {
+        "id": "special4",
+        "name": "Heaven's Judgment",
+        "input": "214+L",
+        "animation": "special4",
+        "startup": 25,
+        "active": 4,
+        "recovery": 32,
+        "damage": 155,
+        "hitstun": 32,
+        "blockstun": 18,
+        "reach": 0,
+        "level": "targeted",
+        "target": {
+          "telegraphFrames": 25,
+          "width": 44,
+          "maxDistance": 210
+        },
+        "chip": 11,
+        "fx": "lightning",
+        "dialog": "JUDGMENT!"
+      },
+      {
+        "id": "special5",
+        "name": "God King's Fury",
+        "input": "214+M",
+        "animation": "special5",
+        "startup": 18,
+        "active": 1,
+        "recovery": 23,
+        "damage": 0,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 0,
+        "level": "buff",
+        "buff": {
+          "duration": 300,
+          "damageMultiplier": 1.15
+        },
+        "meterCost": 25,
+        "dialog": "POWER OF OLYMPUS!",
+        "fx": "super"
+      },
+      {
+        "id": "super",
+        "name": "Olympus Shall Prevail",
+        "input": "S",
+        "animation": "super",
+        "startup": 12,
+        "active": 21,
+        "recovery": 38,
+        "damage": 320,
+        "hitstun": 38,
+        "blockstun": 24,
+        "reach": 112,
+        "level": "mid",
+        "chip": 22,
+        "fx": "lightning",
+        "sfx": "super_zeus",
+        "dialog": "OLYMPUS SHALL PREVAIL!",
+        "meterCost": 100,
+        "hitOffsets": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "knockdown": true,
+        "cinematic": true,
+        "hitbox": [
+          12,
+          -165,
+          100,
+          165
+        ]
+      }
+    ],
+    "taunts": [
+      "FACE THE STORM!"
+    ],
+    "victory": "OLYMPUS STANDS!"
+  }
+]

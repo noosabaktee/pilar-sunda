@@ -1,0 +1,100 @@
+[
+  {
+    "id": "kdm:tapak",
+    "fighterId": "kdm",
+    "name": "Tapak Pamuka",
+    "kind": "jurus",
+    "price": 0,
+    "baseMove": "medium",
+    "damage": 85,
+    "hitOffsets": [
+      0
+    ],
+    "sequence": [
+      "medium"
+    ]
+  },
+  {
+    "id": "kdm:sapu",
+    "fighterId": "kdm",
+    "name": "Sapu Leuweung",
+    "kind": "jurus",
+    "price": 150,
+    "baseMove": "special2",
+    "damage": 155,
+    "hitOffsets": [
+      0
+    ],
+    "sequence": [
+      "special2"
+    ]
+  },
+  {
+    "id": "kdm:tri-maung",
+    "fighterId": "kdm",
+    "name": "Tiga Cakar Maung",
+    "kind": "kombo",
+    "price": 400,
+    "baseMove": "special2",
+    "damage": 240,
+    "hitOffsets": [
+      0,
+      6,
+      12
+    ],
+    "sequence": [
+      "light",
+      "medium",
+      "special3"
+    ]
+  },
+  {
+    "id": "zeus:tinju",
+    "fighterId": "zeus",
+    "name": "Tinju Awan",
+    "kind": "jurus",
+    "price": 0,
+    "baseMove": "medium",
+    "damage": 85,
+    "hitOffsets": [
+      0
+    ],
+    "sequence": [
+      "medium"
+    ]
+  },
+  {
+    "id": "zeus:guntur",
+    "fighterId": "zeus",
+    "name": "Hantam Guntur",
+    "kind": "jurus",
+    "price": 150,
+    "baseMove": "special2",
+    "damage": 155,
+    "hitOffsets": [
+      0
+    ],
+    "sequence": [
+      "special2"
+    ]
+  },
+  {
+    "id": "zeus:tri-olympus",
+    "fighterId": "zeus",
+    "name": "Trilogi Olympus",
+    "kind": "kombo",
+    "price": 400,
+    "baseMove": "special2",
+    "damage": 240,
+    "hitOffsets": [
+      0,
+      6,
+      12
+    ],
+    "sequence": [
+      "light",
+      "heavy",
+      "special2"
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kdm:default",
+    "fighterId": "kdm",
+    "assetFolder": "characters/kdm/default",
+    "name": "Pangsi Putih",
+    "price": 0,
+    "unlockedByDefault": true,
+    "cosmeticOnly": true
+  },
+  {
+    "id": "kdm:maung-emas",
+    "fighterId": "kdm",
+    "assetFolder": "characters/kdm/maung-emas",
+    "name": "Dinas Gubernur",
+    "price": 300,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true
+  },
+  {
+    "id": "kdm:wengi-pajajaran",
+    "fighterId": "kdm",
+    "assetFolder": "characters/kdm/wengi-pajajaran",
+    "name": "Loreng TNI",
+    "price": 500,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true
+  },
+  {
+    "id": "zeus:default",
+    "fighterId": "zeus",
+    "assetFolder": "characters/zeus/default",
+    "name": "Olympian Gold",
+    "price": 0,
+    "unlockedByDefault": true,
+    "cosmeticOnly": true
+  },
+  {
+    "id": "zeus:olympus-royal",
+    "fighterId": "zeus",
+    "assetFolder": "characters/zeus/olympus-royal",
+    "name": "Hoplites Perunggu",
+    "price": 300,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true
+  },
+  {
+    "id": "zeus:storm-king",
+    "fighterId": "zeus",
+    "assetFolder": "characters/zeus/storm-king",
+    "name": "Jubah Badai",
+    "price": 500,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true
+  }
+]

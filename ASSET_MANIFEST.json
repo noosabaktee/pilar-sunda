@@ -1,0 +1,1776 @@
+{
+  "version": 1,
+  "root": "public/assets",
+  "origin": "Original generated and authored game art, effects, icons and synthesized audio. The user supplied the main menu MP3 and selected the original KDM chest portrait. Character provenance and review: references/ART_LOG.md.",
+  "files": [
+    {
+      "path": "audio/bgm/defeat.wav",
+      "bytes": 588044,
+      "sha256": "a77e5954e275540df0b72b0f1a9eded8a784a148b4d52e01c917026bc019b242",
+      "durationSeconds": 13.333,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/bgm/fight.wav",
+      "bytes": 588044,
+      "sha256": "bc42bb7775953a1e7e3042e8fdd539dd7991055daffd7828578011e3b0c5048b",
+      "durationSeconds": 13.333,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/bgm/menu.mp3",
+      "bytes": 2924203,
+      "sha256": "0bb4d7afb3705d222ee17efda9c90df46807ee1c48e76b26beb0c0039685a6e1"
+    },
+    {
+      "path": "audio/bgm/select.wav",
+      "bytes": 756044,
+      "sha256": "9377c9d4aedcb52f44a6f95e86388244ac4821f385f2fa8a28a12eb2f67e4ec3",
+      "durationSeconds": 17.143,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/bgm/victory.wav",
+      "bytes": 320770,
+      "sha256": "a62db9f2d5098c279914f0e8630d05ee120fb457f4b2294721e765024dd7d1a2",
+      "durationSeconds": 7.273,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/block.wav",
+      "bytes": 6658,
+      "sha256": "90520e3c8245dbb3c2b65dd31bfc57acb39000e532b462c48e9c425e27444abb",
+      "durationSeconds": 0.15,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/coin.wav",
+      "bytes": 8864,
+      "sha256": "a24a043c74c521e73c7e1ebacc1e378ba12009b4ce9e96eeae3ffa5b136b7a48",
+      "durationSeconds": 0.2,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/countdown.wav",
+      "bytes": 7982,
+      "sha256": "c77e98efce764a1614edd73f6904c653eca9357533e91e4bb54631839bc2e7f4",
+      "durationSeconds": 0.18,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/fight_start.wav",
+      "bytes": 24298,
+      "sha256": "0f8b69743fd42080ef44b764149edc495fe7c36edb17dfc36deac87f86674b32",
+      "durationSeconds": 0.55,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/heavy_hit.wav",
+      "bytes": 15478,
+      "sha256": "9438f889eaac7a7cba4851ca37afa3f8f509212bacabac8fab735fc7810f465c",
+      "durationSeconds": 0.35,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/jump.wav",
+      "bytes": 7100,
+      "sha256": "317e771a6b30951c99f419adedf34c75665298352cb0026ad5b3f84112acbd5c",
+      "durationSeconds": 0.16,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/ko.wav",
+      "bytes": 39734,
+      "sha256": "f08d9e9a05e94db726a45de906ff49d5d921bca64cce73d96ebeb915d17ada77",
+      "durationSeconds": 0.9,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/land.wav",
+      "bytes": 6658,
+      "sha256": "0f4c5012c0caabb022fdb9d7ed793af4fcd68faf95c36de6e669c637f76ba616",
+      "durationSeconds": 0.15,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/light_hit.wav",
+      "bytes": 5336,
+      "sha256": "49f38307ce191706531e2e6306cb108137582d814deff8297c903653aa30940c",
+      "durationSeconds": 0.12,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/lightning.wav",
+      "bytes": 28708,
+      "sha256": "12356c475394f06fb0622231e94945a1042c04256adf6f59a78e5aa07bb286af",
+      "durationSeconds": 0.65,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/maung.wav",
+      "bytes": 24298,
+      "sha256": "567fe791494a738e70b83c4971b8c1056ccf3288774cb5a5c9e5a6ce10396dc9",
+      "durationSeconds": 0.55,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/medium_hit.wav",
+      "bytes": 8422,
+      "sha256": "3c68070a2692c0d208a4a39502ceacbfd25a728713d84385b509d912b096db77",
+      "durationSeconds": 0.19,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/perfect_block.wav",
+      "bytes": 13274,
+      "sha256": "4523ffd6f70b97a7bc17bdad9646a94e9d9d36280429eb5fa828927132da126c",
+      "durationSeconds": 0.3,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/super_kdm.wav",
+      "bytes": 59578,
+      "sha256": "0d4e2f4c8e445f93cac988c1c15fb455f312f83201a49bf2f885c41a9597411d",
+      "durationSeconds": 1.35,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/super_zeus.wav",
+      "bytes": 61782,
+      "sha256": "b22ee392cfab6636fbf7432af80a54b7f90bc4bed1b5939915be3e4de389963a",
+      "durationSeconds": 1.4,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/ui_back.wav",
+      "bytes": 5336,
+      "sha256": "968d07778290f6e9e53380b6fa3a97bfef8f663f4deeae1c58261c1db6246c76",
+      "durationSeconds": 0.12,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/ui_confirm.wav",
+      "bytes": 6658,
+      "sha256": "2a8dec46f8b0856ca3bf3653e8dc242723c03492b45c0504d0c09e7a07238cb7",
+      "durationSeconds": 0.15,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/ui_move.wav",
+      "bytes": 4012,
+      "sha256": "9bbae841243ac7f690c810666ee0226569a4b0a2bece73c17995172024eefa5a",
+      "durationSeconds": 0.09,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "audio/sfx/whoosh.wav",
+      "bytes": 7982,
+      "sha256": "f0ebdf583e13b1ff23c148b0f6ea8b53d11b167f219ca56df8eb70d6ae663a00",
+      "durationSeconds": 0.18,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
+      "path": "characters/kdm/default/air.png",
+      "bytes": 24381,
+      "sha256": "9ec91d17c85c853e3154f9113d72c60836325c71bf01537c99cd478461929392",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/kdm/default/backwalk.png",
+      "bytes": 27517,
+      "sha256": "324079c9b160d77c8fd163d213fcbfdc1d5dd58448470d2ad8f067ccb0578ddd",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/block.png",
+      "bytes": 12076,
+      "sha256": "1574bb8c24fc24da80aca333327a03676d808aae019668cc9a6e42618fa3a2cb",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/crouch.png",
+      "bytes": 18119,
+      "sha256": "c7f20754d0f283ac8159bcc42d06f4b9470402d24ef5d6aaf010951c3e1131b7",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/dash.png",
+      "bytes": 43549,
+      "sha256": "b5bcb3d4aa3f795b0d4df5033ba608b1b0596aa90cb254e5aaba145534add8fc",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/defeat.png",
+      "bytes": 24710,
+      "sha256": "b818f1d646f08e479d8368c08a257bac266f0a21bd40d9e34e200c7a47488e0d",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/getup.png",
+      "bytes": 40745,
+      "sha256": "5feea37bd53604f24ded78a1a6f24e984dafc0717988bdded619c515d9dc4c0b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/heavy.png",
+      "bytes": 27268,
+      "sha256": "6d86fc49aff8fcfec2b53612eeb7bdf7e6603f0b5abe15ad30b16c7255987f0b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/hit.png",
+      "bytes": 13404,
+      "sha256": "ff49282e3ecf1b1acc7794cc5c86899383a1fa1f857c98a42403fb5c8bbe5ae1",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/idle.png",
+      "bytes": 12389,
+      "sha256": "076bddce44566f7d70187adbef331537a2a90f8b777f279649f9fac2fe7e9659",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/jump.png",
+      "bytes": 24872,
+      "sha256": "915ad0c2727ca8ba94f6ddae8d9301288269610b7b4793dd7654feb87d430861",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/knockdown.png",
+      "bytes": 26749,
+      "sha256": "6ca25dab5f18c170439d088538ed8fcfd5ef7d2911ca1ddd0868835485a6b572",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/light.png",
+      "bytes": 25687,
+      "sha256": "e838b911f4a472d666bc9c97cd5b32fc43cc7bf405e3a9ac0d2ab9aba7b6e7b4",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/low.png",
+      "bytes": 26110,
+      "sha256": "3737d8848f6135b0cda0282e8d1c8d7640d6048f121efcdf495a882eab03c0b2",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/medium.png",
+      "bytes": 27267,
+      "sha256": "278361d86edf1748a4d0269230bcbe86ff9916defcedd442aed5964983984cf9",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/selection.png",
+      "bytes": 26953,
+      "sha256": "da08e8d041d8dd15eb4e660d59c545ede0d2f3342b779fce3fd1f46befe559eb",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/kdm/default/special1.png",
+      "bytes": 30628,
+      "sha256": "53ffb48af077329d0f3d931e419ba41a0706034d5f0df937a9a7b8f6938cc81a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/special2.png",
+      "bytes": 30120,
+      "sha256": "09493759a3ee2d3df1ef523004deec3d482d0fe65b3ecd26eb14d63c8d8e7931",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/special3.png",
+      "bytes": 30038,
+      "sha256": "85af4c2e5994f2a6aba861be39bd72872809f780b08e997f88ef23cc3fc0fddf",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/special4.png",
+      "bytes": 30310,
+      "sha256": "77c95b83fc7fc813b9fed6e3bbac0248e50f2046b69f9b4043e6aedeeb6207c6",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/special5.png",
+      "bytes": 28420,
+      "sha256": "77ef001fa9bf0a0ca86453cddfb238cd53f20e280b502f0f51f96710c3c3c3e7",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/super.png",
+      "bytes": 31800,
+      "sha256": "5cf9af948d3142f43cc488df67d990ad10ce8aa747f18efadf573f2cbe09f214",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/throw.png",
+      "bytes": 28624,
+      "sha256": "6766e73a98fb6db15550f8ddd4e56a4c3ed4b8c87bf3c640e94e1da4203535cd",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/victory.png",
+      "bytes": 30781,
+      "sha256": "34f58e39a86eaca5d12d094adeadf81a7b6b6b4b7fba34f8d4a444523192e528",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/default/walk.png",
+      "bytes": 27431,
+      "sha256": "3b4ce68ef066fe2678a2c184537622063d795e25971a3086955594f93b887f1e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/air.png",
+      "bytes": 23080,
+      "sha256": "f0c3c3034d45492274a207bbda3fec4e8971ad3dbfd9a92fd8673e30c7ccefbb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/kdm/maung-emas/backwalk.png",
+      "bytes": 24456,
+      "sha256": "1c398298cb45c16ee748169358d5c82868c7e4a2dd76338e459475431a6d1b9c",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/block.png",
+      "bytes": 10294,
+      "sha256": "1fec4736959146031397c37db45731b33066c59ef82af437965c9eb6582e645c",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/crouch.png",
+      "bytes": 15488,
+      "sha256": "c10721f1cd9f27625900ac0f93da33c40bde3babbb198bb6d442fb71158a8ed0",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/dash.png",
+      "bytes": 30035,
+      "sha256": "4f9ce2d46b9656378f3ef3c4720ec9f4a19726fedf1d35d69545728e18824df4",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/defeat.png",
+      "bytes": 21101,
+      "sha256": "c5faf7401ea48a37bd92a6c4cb726a72bb46aa8431b92e475cfe0b2b4dab63e4",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/getup.png",
+      "bytes": 28142,
+      "sha256": "9e3dd5fd17ec34c40d45abbec8a5c06deece2e339ade48bacb3dc613d182d91c",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/heavy.png",
+      "bytes": 25863,
+      "sha256": "cf2ac4e09131c58f43eeaab2d8196b0435b67a9c1a34be336ef2bcdc91903176",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/hit.png",
+      "bytes": 11830,
+      "sha256": "34785acd437fff3a1f75679d14dc5f8135a603e76f9f1b14eb07087bb5611576",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/idle.png",
+      "bytes": 11780,
+      "sha256": "eb9cedb7c887a74cf0bff87b2ca67125c2bd0aa6f7a205f7e7782d8f0dfe17e1",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/jump.png",
+      "bytes": 21926,
+      "sha256": "ccdb6e360539523262dc746f4cb833a760dc84b9cee8208a331ee56af26c555c",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/knockdown.png",
+      "bytes": 22972,
+      "sha256": "4b507c678da5c1f1dc7a30bd9f8576735a7d9ab7a7a81d162d8045189781c63b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/light.png",
+      "bytes": 23715,
+      "sha256": "54b14fb8ae5476c8c6e3356c414f6d60a77dda7b7ae2768cc0db0f5122be9ce6",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/low.png",
+      "bytes": 22787,
+      "sha256": "c3b9d99d7a9d09c47451851300ad4c50ef10c316b092a9e1a69f729ac90508d3",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/medium.png",
+      "bytes": 24384,
+      "sha256": "e8f0e526c711f19356dfee24bdfbcb2b78da19a5181dd96f0300b7d035e46c62",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/selection.png",
+      "bytes": 26261,
+      "sha256": "89f0563497610bc0e573998c58c204fd381d0f8159e509e86b323a54cd64246f",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/special1.png",
+      "bytes": 27253,
+      "sha256": "576034379704db82ae11d1baff667d5de0bf529423e82876d66e641f9003eec0",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/special2.png",
+      "bytes": 28030,
+      "sha256": "99e3204980a0efd7307c9c5435de7878d033de6e128b024b268a3ce4f7a5e261",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/special3.png",
+      "bytes": 26348,
+      "sha256": "a63b8fd77fc97d8a6c7a438102d359bbe7b309b2a93fb12faa2ab95aab5e26db",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/special4.png",
+      "bytes": 28371,
+      "sha256": "72cd5742b49d5c62bd788193f482933f1b92e4624ff906a1541e8473db0b7582",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/special5.png",
+      "bytes": 25352,
+      "sha256": "794e26a6705308d8a09210d70da7d56d1414828f2b6e72eca0cc2d8e7a3caed9",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/super.png",
+      "bytes": 28920,
+      "sha256": "1af2565d35ac506f3aba29074229c0eef88ab638a91ca23bb781fd07b6089da3",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/throw.png",
+      "bytes": 25533,
+      "sha256": "b68caddfeb8c7c20bde8ba8562f67a29e6ce68708db74d457c0f4b5c5e5664ce",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/victory.png",
+      "bytes": 19996,
+      "sha256": "d81afdeae7255ab002b9d77b2e5ca54808e8372e00a8a3a8cadeb74495577851",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/maung-emas/walk.png",
+      "bytes": 24388,
+      "sha256": "d5f4e2ec6d6f0ce3aea9a331711827db40e082f52cb880aa6f0841d9aee731a7",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/air.png",
+      "bytes": 24977,
+      "sha256": "808fcb265a674b6a5476d0cea0952f180532ff42ce0dee26d96e1fd796020939",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/backwalk.png",
+      "bytes": 27572,
+      "sha256": "1fb369b334a731223c28b93cdbb47694974628574e90f2530eb45a8b4f771a17",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/block.png",
+      "bytes": 12118,
+      "sha256": "03cf24df02c0140f1fb0592a8129ebb51d122444a86465268904ba5936c43624",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/crouch.png",
+      "bytes": 17365,
+      "sha256": "60d7fa5676258cf24776a0dc60df465241efc628cee7b89aab8874901f9dc5cc",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/dash.png",
+      "bytes": 34342,
+      "sha256": "8654d3d6a766844cb870403502d7cf320d5597001d78dea3d74d127990166864",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/defeat.png",
+      "bytes": 24257,
+      "sha256": "9f91a6a7f3147b0f0f2993958fd876d6146e14fc85db9f6edc66a47d6c45d4f7",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/getup.png",
+      "bytes": 31805,
+      "sha256": "6d13250d2c99229d4805e855ef3922d78f6b7bd31c14782f30e59172729c9e9c",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/heavy.png",
+      "bytes": 28852,
+      "sha256": "5cbad8fe8e8f271785e7040d04243be2bdea7aab55c9397ce945b41d40231f49",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/hit.png",
+      "bytes": 13160,
+      "sha256": "29b6ff6f11ba852b65778855362f1253d74b3c65e23bedc5ccac456ba8e9d7c5",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/idle.png",
+      "bytes": 12920,
+      "sha256": "5a25978caa7f812cb5ac8ee713e72ee93fc0a3c221f2063222e224b21155a747",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/jump.png",
+      "bytes": 23444,
+      "sha256": "8ec65007280173d8625ddc1975a877b52a3334bf616c66580ea1ee84a82c5c69",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/knockdown.png",
+      "bytes": 26775,
+      "sha256": "4db25f91a5f3799cc8664d5ccb137dd47418df4dd4ea5a5b135fd9ae5ebbcd4c",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/light.png",
+      "bytes": 27160,
+      "sha256": "475b51cb63bc6eeba7fe7707e43e0ea7adb9d62316c1f8f854d591930837caa9",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/low.png",
+      "bytes": 26559,
+      "sha256": "1d5680b8711ad80502d4d796627cc8bc70d69e58e98b418764c1042d099dc789",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/medium.png",
+      "bytes": 27976,
+      "sha256": "b533ee7a796edf55ef1d17119b24f67e2c2970aa659968e963c2fa67a3a86ec1",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/selection.png",
+      "bytes": 29975,
+      "sha256": "1db573f5c9be6bf7be4c6b11ab3e9edeb63d5ec6d640c3ddd00d2d1fb664feaf",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/special1.png",
+      "bytes": 30993,
+      "sha256": "7cabc5a7fb6ff9c695bde54e330b13af91c72cba44e62033dadb5417d4bcd92f",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/special2.png",
+      "bytes": 31564,
+      "sha256": "c03182bda05233248a473f7dd9d7523c73465536c12791998c032449be788877",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/special3.png",
+      "bytes": 30265,
+      "sha256": "59bed730e189312f0907626da521b63aba599e6459b3d94de802f9d1038ef295",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/special4.png",
+      "bytes": 32276,
+      "sha256": "4d1e2b03557587d1e8db904b9d8d7aa24a187778024b1e2aa194f1c352b185f9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/special5.png",
+      "bytes": 28878,
+      "sha256": "13d6571f9f77058724d475f678d511bfea5554e3b7f54aa190043a60054114cf",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/super.png",
+      "bytes": 32800,
+      "sha256": "1337eeed27a7096a90f6fe89891a20ff02f8a9ad69a73413b2dd1ac681654c39",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/throw.png",
+      "bytes": 29284,
+      "sha256": "5ef2010613d10ca893130c3adb725351ae96547dfc3f4db248c9605941fd9105",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/victory.png",
+      "bytes": 22213,
+      "sha256": "7b5dbce6f11495582bf9603757863fee596a108a3de99b7c48bd6bbb4f628965",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/kdm/wengi-pajajaran/walk.png",
+      "bytes": 27757,
+      "sha256": "111e347989eae26058a4aeccd7d0e8cc0185470fcb69297a5ca36a23be4cf7c5",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/air.png",
+      "bytes": 28425,
+      "sha256": "68a2ed00af44f9eeac28b729894638f06bab7e080f3bb4c23bf11e1e5f3ecb83",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/zeus/default/backwalk.png",
+      "bytes": 31227,
+      "sha256": "d716e30cfa0cf183133c0d2d833108170cbef94bb53c94df60cfbf559864204f",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/block.png",
+      "bytes": 11408,
+      "sha256": "10a85bdbcd5f64709399ba326b533085fae0605c1710047762d074ab170bb2ed",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/crouch.png",
+      "bytes": 19783,
+      "sha256": "2aefb55830fad54f6fe8a8e95072ec43d1de61b939414eba81c01f8f738f2745",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/dash.png",
+      "bytes": 46878,
+      "sha256": "cd72c7d90de1dcfcf60e79b2e92b3761e481d38ecd4742099d3ac2f906e60d03",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/defeat.png",
+      "bytes": 28126,
+      "sha256": "4ebeb6b870feacab53fce91fb287e88288ad88727b50947943e33cd239ffa85e",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/getup.png",
+      "bytes": 45566,
+      "sha256": "b2ce5628fe571b7ba249856a590e66b26d87d823902814537c9105e1af0ca684",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/heavy.png",
+      "bytes": 27512,
+      "sha256": "20b4aac3cfc7b08c0785c8222ca7d024b7fbe8da15cb06ff3e7581f631e99ad5",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/hit.png",
+      "bytes": 12857,
+      "sha256": "a385c904448eb9057b5f651cbfc719041a309881c1b22aa59205f876d56e3ae4",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/idle.png",
+      "bytes": 12083,
+      "sha256": "be2f56fae312ed348863a413676a06cdcb93d279685778022a75ad7a70864d46",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/jump.png",
+      "bytes": 29393,
+      "sha256": "43b0c8c6c5f9e12a0c04e7148470a5b7540cd0f1aaefd518704aab0e0b39fb12",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/knockdown.png",
+      "bytes": 30209,
+      "sha256": "cdafcaac4d3106578eba86deb7d664f17e63d80f0bced3a3853816bd70189605",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/light.png",
+      "bytes": 29520,
+      "sha256": "a49e288b5487d17362be12a99dfee30e9b80c3644f1dfac450204b2a739f49e0",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/low.png",
+      "bytes": 31310,
+      "sha256": "1b958787d23cfa4ac8a3ec8b1c09ed144d9f4f3ed0dd4cbac1da46cd8c97f0b8",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/medium.png",
+      "bytes": 29739,
+      "sha256": "409b306e9016e9155c1e0bc78ab047abcf9e220fbf6f1d9e4a2ff0df7caeb46b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/selection.png",
+      "bytes": 35954,
+      "sha256": "f62929515c212fac7696af95fc9060c7ce69f3daa6a2dc916a5cf060cc9826dd",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/zeus/default/special1.png",
+      "bytes": 33269,
+      "sha256": "0d1e1403c75b62c0d0e306c1367100b2ae7b4dd719a9a11d028316802a9ff872",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/special2.png",
+      "bytes": 34308,
+      "sha256": "000b7b92dacd1a5208b0d73ff25ce10bbb6d108845ba0425697748572e9724b4",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/special3.png",
+      "bytes": 31829,
+      "sha256": "9d6f5610aa72236ec0b0c7eef910e93c19eea1fc73c72eddc1bc10808227fb4a",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/special4.png",
+      "bytes": 31438,
+      "sha256": "9fc55c0cd3b2850898aedb2e612406fd26e7f3a1d2b6b18e2517009385cb31fe",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/special5.png",
+      "bytes": 28932,
+      "sha256": "8e3b3bbd259e081829246f6baa32a08c819afff7cd639ee1784cf6cff76846e7",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/super.png",
+      "bytes": 34478,
+      "sha256": "de0f6a45f7be4124868c5b141165b91d01f7db96d52aea982fc5050bca0f5f87",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/throw.png",
+      "bytes": 32554,
+      "sha256": "9d9bb5a516f6aee562efe63fae96c610c2e584d731fa5e41b5924d5be3897fee",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/victory.png",
+      "bytes": 31416,
+      "sha256": "bb5c0a1ec02b93c415ade027d716a002c7707d6d696c9658f6e54cc2a671c9e3",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/default/walk.png",
+      "bytes": 31224,
+      "sha256": "08fb2102d91b2182e5c44cb6c25a3cf81f228c3693b1addd63e0679d00daddc4",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/air.png",
+      "bytes": 31211,
+      "sha256": "f13adc7445a2e59e8bfaabeb6c535575693410a673cad9274d2e293bd6a1e1a9",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/zeus/olympus-royal/backwalk.png",
+      "bytes": 32391,
+      "sha256": "365a6d5ebaf962bcf3dc316cb4b6f639fc9f201b5716316d4958ce4580fa549e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/block.png",
+      "bytes": 14599,
+      "sha256": "5925bfeb2c866eea015d54fc986d5c1a0e7d043525090d40e8ede3759dbfe3f1",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/crouch.png",
+      "bytes": 21008,
+      "sha256": "a3bf8b31c7582f58a9c0b5b626e0f796b9a808c182263ab957bb03849af58e07",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/dash.png",
+      "bytes": 40383,
+      "sha256": "931b227c237c2c04666973b5e4afe0ed10ca552f38e649621174f2499ae873a8",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/defeat.png",
+      "bytes": 29484,
+      "sha256": "b1e180d04d680eb1a6f5dbe6c44b846c5b340ac5f46b990a116f28c2190e885e",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/getup.png",
+      "bytes": 39424,
+      "sha256": "59cd05b9231f0618815e928e28ffce4e11d389c1791390816dbd146bccf86b6d",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/heavy.png",
+      "bytes": 30497,
+      "sha256": "fd071b99268744207fd8a85fe753f72ced2bdfaeb085765d931d7ce135baa74e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/hit.png",
+      "bytes": 14773,
+      "sha256": "d73842e24dd4526d9e46addb10b580fd6d6e9e5d5f177a65c54d09e329ccb118",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/idle.png",
+      "bytes": 15004,
+      "sha256": "c469f597332b3f61d39ea38dfee52e9f98ab3115efad52b6e6ce09ea9e013df9",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/jump.png",
+      "bytes": 29567,
+      "sha256": "edc865ce321d83268f1a608153a700a0a725a870e307a081336a10b2b9ec5dfe",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/knockdown.png",
+      "bytes": 32740,
+      "sha256": "86c49f1dcc633ecb55d9a313278f5741a05bf6169578b851b6873c9fa8243dc7",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/light.png",
+      "bytes": 32874,
+      "sha256": "8f722b5da553404d67429ec4a6f2507c1c21f7a5d2e8c206ee9ec92ac61ae7da",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/low.png",
+      "bytes": 32050,
+      "sha256": "8c882605336d02f6b848278d87a2fc47f96d6acf0768b9834bdb3380eddd5d38",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/medium.png",
+      "bytes": 33172,
+      "sha256": "fe5e11e21df183a94df6c0449cfc94d287b848f406a084d2f0da721d38eb1131",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/selection.png",
+      "bytes": 36851,
+      "sha256": "6ef9645ea363747609a229916396931d901fcc2c1b5618fa8582ccc77d629897",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/special1.png",
+      "bytes": 35991,
+      "sha256": "920b18ceb142433314286a2a9d3578b5a42fc5193cf958129bbe8f0a9d7510d9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/special2.png",
+      "bytes": 35243,
+      "sha256": "2f45a0f8f986a502c26e8530d95184644e4d060b88d50ebac26e940fcd205713",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/special3.png",
+      "bytes": 34640,
+      "sha256": "e15f5830ce76d0d2411a17da6d3968e14713afd0b5c8ff9a497773496b4331df",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/special4.png",
+      "bytes": 35361,
+      "sha256": "11a150d7aab242164b34238dba0a669c552371c33cbefe30ddfb74a52dc1d79d",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/special5.png",
+      "bytes": 34509,
+      "sha256": "b72eec124943052f972b6d5d22f96ea0b8c7e1f67f9f4215e6e2bd7207664200",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/super.png",
+      "bytes": 38340,
+      "sha256": "88d1696d2d9ef9eae25a83ebbfcc6d553677a397233a206cab323f0798147f3c",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/throw.png",
+      "bytes": 35891,
+      "sha256": "1a6eabbed38e27a44d5f8d959b21a067a5428abc300cc8481470d8dbfff67c94",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/victory.png",
+      "bytes": 27217,
+      "sha256": "1506ea626c8d1db26ade37109573002223bd3a3f689214bd0e93e15e755aa11d",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/olympus-royal/walk.png",
+      "bytes": 32272,
+      "sha256": "4c23c2156bb760e6fc99c8c5438c9a7247d51dcbc7c0e1b4467c7462fd69d4b1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/air.png",
+      "bytes": 42302,
+      "sha256": "ccbe1c0f07c710e34abc03a1f63be8162a06ae5f43ccd6d3135234d8c93e65a3",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/zeus/storm-king/backwalk.png",
+      "bytes": 47326,
+      "sha256": "131b60b2d4b80a14edb2523d4a71890ab807b806344ef2080b98407f2fcff69e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/block.png",
+      "bytes": 17418,
+      "sha256": "6a9c7ca2d2fea2a279e5730a6d3e5077c83f64ab8e89e7db38865109e7d9df8e",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/crouch.png",
+      "bytes": 28917,
+      "sha256": "4f25ab96962f235fda020e5955cd85778e1d5fb47c3d97a71fc1f31dc09e36d6",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/dash.png",
+      "bytes": 57820,
+      "sha256": "77cc8c1d1c1097cf8e565472cf90b3ef39f7856bdaff21fdf78f50bd1f5365d6",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/defeat.png",
+      "bytes": 37469,
+      "sha256": "a296535cb8ab466f9c87727208204e5711ea0ba2b55ba6a552955c2234c68026",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/getup.png",
+      "bytes": 50071,
+      "sha256": "144732752324cae8dc4fdc7b8de88acba7f2026807339b062f37acb366177293",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/heavy.png",
+      "bytes": 43844,
+      "sha256": "87bf7b8c3429954ede707119637bf4d676230f36bb10d67826d544b3c6ce4f7b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/hit.png",
+      "bytes": 20302,
+      "sha256": "caf16a003518cb279445fcd4881cd31acbe15fb8429574dcca4087fecc4f76d7",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/idle.png",
+      "bytes": 20600,
+      "sha256": "83d186c3af1a44f7471897878beb283e6029c4ced71367cab10dff872bb4fc24",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/jump.png",
+      "bytes": 37962,
+      "sha256": "a072245a1da4eda2b2cc6e9c6cdd0131705ad7660facceb142466e38e3e81c5f",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/knockdown.png",
+      "bytes": 41105,
+      "sha256": "8ab3a08127cf729f07652aedfadf94a03a81c9965eb4e738ca1653d8d84d75ae",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/light.png",
+      "bytes": 47082,
+      "sha256": "77ed886c0b79595e2c78bc36ea25cd6fb1adda6dbb583e60220d6b1fbb5b9767",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/low.png",
+      "bytes": 44832,
+      "sha256": "5b5dc7b4c9c219e6c7d95ff20e1aa87f02db17ec488e612c7f1fc704d0dc5bd6",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/medium.png",
+      "bytes": 47456,
+      "sha256": "10b196851d33d6fa113f2a0c15fb33de19ff689cb3a7f836521d213bbdff4e05",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/selection.png",
+      "bytes": 41979,
+      "sha256": "88f965bab7b9fe080fe56a5c6861be689f4cfd0eb735a48d79c32194dd766858",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/special1.png",
+      "bytes": 53822,
+      "sha256": "afb7b07917f89737a86df506091d2d608312a0de7ed3bb51b9181dd3bd1271ed",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/special2.png",
+      "bytes": 47857,
+      "sha256": "b439a766a40c82f99fb395e014ab4dc7187a52a8ae9f2ae8d9c454080d427c67",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/special3.png",
+      "bytes": 46703,
+      "sha256": "9a49503be8644dcb6faf576c015e3b7735525b6d218a4c17d514e9ae582dc44e",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/special4.png",
+      "bytes": 51046,
+      "sha256": "6d7f5f5de532a41797eaf871ece6472aa671ba8777b0e220339693546caa08b6",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/special5.png",
+      "bytes": 47019,
+      "sha256": "c70e4319c6b74774077e7a85d75223f68deb69de7f3fa9d158eb38f9a0780efe",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/super.png",
+      "bytes": 50014,
+      "sha256": "b97474192e7c0ee74cb3093ff9ce2be614a4a984b9004d771e84d14418fbc21e",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/throw.png",
+      "bytes": 48513,
+      "sha256": "8e29e044b648c8297674d6c1e614aa90c804ace7e406df909f6f0034b19429c1",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/victory.png",
+      "bytes": 34270,
+      "sha256": "53b3f4789307b2f4a5d36807b02944617062f61f9ba488c07044ed87f43081b7",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/storm-king/walk.png",
+      "bytes": 47232,
+      "sha256": "07c9931b409a1cad096140713331ad5e957d028ef0ec59726602fed9ad51f183",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "effects/dust.png",
+      "bytes": 1753,
+      "sha256": "d80de7cdf77e1496a34c41388391657ee1ccb9ef731810894125df08a1b615df",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "effects/guard.png",
+      "bytes": 2654,
+      "sha256": "3257c11ad9b55b6eaff929ca510961c0d5b9efa87ee436d4c762ff6c0a1ab34c",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "effects/hit.png",
+      "bytes": 3020,
+      "sha256": "fb52e5fcd3c1507e3701d61750f1f07cf7bb32c50599026df3e427f366b17183",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "effects/lightning.png",
+      "bytes": 3209,
+      "sha256": "cffa4d00c26434f03ccd85bac66b201b82183f20bcb4bd5cfbb166857c42de54",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "effects/maung.png",
+      "bytes": 2850,
+      "sha256": "055b2fc10f565b7fc97729f35d53e88bd3f9902c5010001771f664cc4787c147",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "effects/projectile.png",
+      "bytes": 3218,
+      "sha256": "297f8f709e4d1fd485edc5313cacd583cbaa090c363a8349f2dc1d386e13d2ff",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "effects/super.png",
+      "bytes": 3020,
+      "sha256": "ed1b00da5871a6865ba8ab2e7ca306a5754dfbabe7b5d23ef1dce99248d7efac",
+      "dimensions": [
+        768,
+        96
+      ]
+    },
+    {
+      "path": "stages/olympus/marble.png",
+      "bytes": 78919,
+      "sha256": "2ca4f0b42cc736ae5577673b9175419a3d85f80b18f75f9c8a14b2b9066bfa5d",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/olympus/sanctuary.png",
+      "bytes": 380664,
+      "sha256": "aaa98a3d95cbf68e921e4bef0965fc1405682967993bdb961c41ee1dda2c5dd1",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/tatar-pasundan/foreground.png",
+      "bytes": 7486,
+      "sha256": "e83be102712b1be915a0166efd27da1c22ad4cc831bdb10e6f4320837bff0248",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/tatar-pasundan/ground.png",
+      "bytes": 92029,
+      "sha256": "961b82aa9e2efd7a490a77c4c7eb146f2cbf018160972ba5e7ec216de8a79593",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/tatar-pasundan/mountains.png",
+      "bytes": 26803,
+      "sha256": "9439126d3546ddfaed29ab7367ae7e4acc246caf9a6e5631dfdb80994becf505",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/tatar-pasundan/sky.png",
+      "bytes": 66207,
+      "sha256": "9ee6d89b545410ed63bd87f2a40287b2427e97075ee16a2448cacf3c618749af",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/tatar-pasundan/title.png",
+      "bytes": 2848361,
+      "sha256": "3357eebecfcd2925c3df3d45c51c370a5437c4c659a7b0c01137b782d2755d0a",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "stages/tatar-pasundan/village.png",
+      "bytes": 212888,
+      "sha256": "d265c4cb1c8c11c6b2b5ffb078c6dadcaa760f917d86de0e8e59083a08d3e519",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "ui/bolt.png",
+      "bytes": 267,
+      "sha256": "92ba167b534672b993cd594f83098f5fe4e41991e71ae37e4fa8e692875f9a11",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "ui/coin.png",
+      "bytes": 359,
+      "sha256": "e7fe2f0fb392bb6fd45711018d7112008f242f150aa54c48ab43f3f881589245",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "ui/lock.png",
+      "bytes": 212,
+      "sha256": "9adf968ac0a2b6349b2a186ff857d720a0a7dd1a9c9bfe64486c4b990d15257d",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "ui/maung.png",
+      "bytes": 313,
+      "sha256": "34b1b283a0bd4d324e162bce9d749efa9fcb7c9e4b6db0ed9cd1181bc968c30c",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "ui/shield.png",
+      "bytes": 250,
+      "sha256": "6b3fa45aebb7ff0e5aada0be6ae2b5ba53b68936f8a2f991fd05c1573145b3d2",
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "ui/sword.png",
+      "bytes": 385,
+      "sha256": "888e9027de79a6de20542fa83e6414ccb3aee88c37d4e21f1e8dc8f3d8d07c22",
+      "dimensions": [
+        32,
+        32
+      ]
+    }
+  ],
+  "characterArtStatus": {
+    "kdm": "USER_APPROVED",
+    "zeus": "REFERENCE_REVIEWED",
+    "kdmCanonical": "USER_APPROVED",
+    "kdmPortraitAndGameplayRecognition": "USER_APPROVED",
+    "chestUpSelectionPortraits": "REFERENCE_REVIEWED",
+    "kdmApprovalScope": "Canonical face and iket, plus unlabeled portrait and native idle sprite, 2026-12-09. Animation and costume continuity reviewed separately.",
+    "likenessSpec": "docs/CHARACTER_LIKENESS.md",
+    "review": "references/ART_LOG.md",
+    "referencePhotosIncluded": false
+  }
+}

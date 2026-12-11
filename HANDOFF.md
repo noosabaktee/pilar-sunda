@@ -1,0 +1,72 @@
+﻿# PILAR SUNDA v0.1 — handoff
+
+Updated 11 December 2026, Asia/Jakarta. The game runs in the extracted repository root. No Git history was supplied. The starter specification, original README instructions, initial preview and original character files have been preserved.
+
+## Implemented milestones
+
+| Milestone | Implementation and evidence |
+| --- | --- |
+| M1 · Scaffold | Vite, React, Tailwind, Zustand, Zod, Phaser, Vitest and Playwright are pinned with a lockfile. The content registry validates stable IDs, costumes, assets, hit intervals, cancels and combo references at boot. |
+| M2 · Simulation | One 60 Hz, seeded, engine-independent core drives two fighters. Startup, active frames, recovery, hitstop, defense, throws, buffs, projectiles, targeted strikes, juggle cap, rounds and CPU difficulty have command-driven tests. All seven named routes have verified damage and hit counts. [Balance evidence](docs/BALANCE.md) |
+| M3 · Arena | One Phaser host renders the 640×360 five-layer arena, registered sprite strips, HUD, pooled effects, confirmed super cut-ins and reduced-motion subtitles. Keyboard, touch and two standard controller slots feed the same simulation. Blur, rotation and scene teardown clear input. |
+| M4 · Screens and economy | Indonesian menus connect fighter/stage selection, VS, single-player and local two-player fights, training, results, rematch, settings, collection and shop. Purchases and match rewards use the versioned local repository with recovery and bounded receipts. Adventure is visibly locked. |
+| M5 · Presentation and QA | All six costumes use reference-informed production sprites and matching portraits. Desktop and landscape browser evidence covers the menu, fighters, VS, active arena, super, results and shop. The mobile result fits the score, currency award and rematch controls on the same screen. [QA record and captures](docs/QA.md) |
+
+## Shop techniques and fighter loadouts · 11 December
+
+The selected fighter's name is plain text between the previous and next buttons for each side. The name announces roster changes to assistive technology. Browser tests now navigate with the arrows for CPU, training and local mirror matches.
+
+Each side now shows its equipped technique and opens a native modal containing the three visual cards. Closing the modal with Escape or Tutup keeps that player's selection. A single press equips an owned technique. Locked cards show their shop price. A fresh-profile browser check verified visible cards, locked purchases and matching card rows at 390×844, 844×390 and 1280×720. [Phone capture](docs/qa/technique-picker-mobile.png)
+
+For the direct card selection revision, strict typecheck, lint, production build, 201-asset validation, 56 unit tests and all 16 browser scenarios passed. The browser suite completed in 5.1 minutes.
+
+The subsequent modal revision passed the same checks, with 16 browser scenarios in 5.5 minutes. The purchase-to-combat case also checks Escape, restored keyboard focus and independent picks in a mirror match.
+
+The shop has separate costume and technique categories. KDM and Zeus each have one free technique, one 150-coin strike and one 400-coin three-hit combo. The selection cards show the equipped costume performing the attack. Both sides choose independently, including mirror matches. Purchased techniques and the last preferred technique per fighter are saved locally. The match config records each side's choice through rounds and rematches.
+
+Combat, CPU, touch shortcuts, move lists and the arena renderer resolve the same equipped move. The physical command is facing-relative `214+H`. Training tests measure 85, 155 and 216 HP of damage against a stationary opponent. Existing v1 profiles gain both free starters when read. [Balance and technique names](docs/BALANCE.md) · [Shop](docs/qa/technique-shop.png) · [Mobile picker](docs/qa/technique-picker-mobile.png)
+
+The technique revision passed strict TypeScript, lint, 56 unit tests, Vite production build and the 201-entry asset validation. All 16 end-to-end scenarios passed in 4.4 minutes. The new browser case purchases both KDM techniques, equips one side of a mirror match and lands the paid combo in Training after reloading. Landscape shop and portrait picker captures were reviewed. [QA record](docs/QA.md)
+
+## Visual acceptance
+
+- **KDM · USER_APPROVED within the reviewed scope.** The user approved the face and iket on the original canonical sheet with “Setujui sebagai acuan”. On the unlabeled portrait and native-size idle, the user answered “Keduanya saya kenali”. Codex reviewed the full costume and pose sets against that model. [KDM evidence](references/ART_LOG.md)
+- **Zeus · REFERENCE_REVIEWED.** An original bearded Olympian model is consistent across the three costumes. The initial image-tool rate limit was resolved. Dedicated original normal and special atlases now join the movement atlas for both fighters. [Zeus contact sheet](references/review/zeus-all-states.png)
+- The final assets contain **144 animation strips, 972 transparent cels, six shared chest-up costume portraits**. Each 128×128 frame registers at (64,112). Runtime move timing and hitboxes are independent of artwork. The 156 starter character files are archived in [the original backup](references/starter-characters-v1.zip). Research photographs stay outside the shipping game.
+- `tools/pack_fighters.py --pack --check` reconstructs the strips with Pillow 11.3.0. Run `python tools/build_manifest.py` afterward. The historical `tools/generate_assets.py` recreates starter art and should be run only in a separate project copy. [Source credits, approvals and briefs](references/ART_LOG.md)
+
+## Costume and HUD revision
+
+KDM now wears Dinas Gubernur or Loreng TNI alongside Pangsi Putih. Zeus now has Hoplites Perunggu and Jubah Badai alongside Olympian Gold. Both paid slots retain their original IDs and prices for existing saves. The packer reads a chest portrait and three edited pose sheets per alternate outfit from the corresponding reference folder. Combat uses the registered animation timing and simulation geometry. The HUD samples a face crop of the selection texture once per skin. The selected KDM master remains the source for Pangsi Putih. [Packed costume comparison](references/review/costumes.png) · [Live HUD capture](docs/qa/kdm-hud.png)
+
+## December 10 revision
+
+Collection now equips owned costumes from fighter wardrobes. The shop shows four animated costume cards with filters, prices and coin shortfalls. The fighter screen previews the six costumes, continues via **Lanjut** to a single-arena carousel with arrows, keyboard navigation and horizontal swiping. Quick Fight difficulty is selected on the venue screen. The supplied KDM portrait is sampled onto the arcade pixel grid. Fighter selection, VS, collection, results, HUD and cut-ins share one 208×154 PNG per costume. Every menu and result screen uses one looping menu.mp3 player. Entering combat releases it. Fighter-specific selection cues have been removed. The new playable Olympus stage uses a 640×360 indexed sanctuary painting and a separate marble floor.
+
+Rebuild the stage with `python tools/pack_olympus.py` and selection art with `python tools/pack_fighters.py --selection`. Refresh the manifest after packing. [Olympus fight](docs/qa/olympus-fight.png) · [Shop](docs/qa/shop-desktop.png) · [Collection](docs/qa/collection-desktop.png)
+
+The shared menu design uses stepped arcade borders and locally bundled Press Start 2P headings. Its SIL Open Font License is included in `public/licenses/PressStart2P-OFL.txt`.
+
+## Verification
+
+For the four replacement outfits and the HUD crop, typecheck, lint, all 48 unit tests, the production build and the 201-asset manifest validation passed. The packer verified 972 cels, six portraits and distinct per-costume silhouettes. One browser capture initially missed its scheduled Playwright clock pause. After increasing the lead time before training input, all 15 browser tests passed in 4.1 minutes, including confirmed supers in every costume and ten consecutive rematches.
+
+Three targeted browser cases passed again in 1.6 minutes. Both Quick Fights verified active MP3 playback and the shared costume portrait on the results page. Navigation from Collection through VS reused one music player.
+
+The selection cards use dedicated chest-up portraits with both shoulders fully drawn. All six costume images have at least eight transparent columns at each side and meet the card baseline at the chest. The packer can recreate them independently with `python tools/pack_fighters.py --selection`. [Desktop selection](docs/qa/select-desktop.png) · [Portrait selection](docs/qa/select-portrait.png)
+
+The arena uses five layers and a 112-color scene. In Quick Fight, automatic opponent selection stops after a manual opponent choice. Training records physical key presses at the input adapter. The command list uses current bindings and facing, with a separate touch guide. A browser regression exercises D/L/J, jab/heavy labels, both fighter slots and a mirror choice. [Arena](docs/qa/hit-native.png)
+
+- Windows 11 Pro x64, Node.js 24.13.0, npm 11.6.2, Python 3.9.5, Chromium headless 159.0.8154.6. Runtime and tooling pins include Phaser 3.90.0, TypeScript 5.9.3, React 19.2.7, Vite 7.3.7, Tailwind 4.3.5, Zustand 5.0.14, Zod 3.25.76, Vitest 3.2.7 and Playwright 1.65.1.
+- `npm run typecheck`, `npm run lint`, `npm test` (**48 passed**), `npm run build`, `npm run validate:assets` (**201 verified assets**) and `python tools/pack_fighters.py --check` (**972 cels and six selection portraits**) passed. The Phaser chunk is approximately 332 kB gzipped and triggers Vite's size advisory.
+- The fifteen production-browser cases passed in 4.5 minutes, including menu MP3 playback after leaving a fight and touchscreen arena navigation. The shipped KDM portrait derives from the user-selected chest-up source. The suite covers chest-up selection previews at four viewport sizes, real CPU matches with both fighters, all six costume-specific super portraits, D/L/J keyboard feedback, simultaneous touch at 844×390 and 740×360, two simulated gamepads and ten consecutive rematches using the Canvas fallback. Eleven separate receipts survived without a duplicate arena or currency gain in Local Versus. A loaded training session completed a confirmed Zeus super while offline.
+- Two earlier interaction tests depended on elapsed wall time and could attack before the fighters met on a busy renderer. They now wait for the actual simulated phase and distance. A frozen browser clock captures the confirmed super while its portrait is visible. The accessible combat summary reports phase, distance and the cut-in caption alongside HP and meter.
+- Codebase Memory MCP indexed the starter before implementation (498 nodes, 716 edges). When its transport closed mid-project the installed MCP CLI refreshed the graph. Native MCP access was restored. The graph identifies `openArena` as the inbound production caller of `CombatCore`. Exact source, read-only state and generated-asset metadata were checked directly.
+- After the chest-up selection revision, the full Codebase Memory index contained 1,006 nodes and 2,567 edges. It reported zero partially parsed or skipped source files.
+
+## Run, distribute and resume
+
+1. For local play use `npm ci` and `npm run dev`. Open the localhost address printed by Vite. The [README](README.md) includes both players' commands and a starter combo.
+2. For static distribution serve the contents of `dist/` produced by `npm run build`. Check public/commercial rights for the name and likeness before publishing. The project has local virtual currency and single-browser storage.
+3. For future changes read `AGENTS.md`, `MASTER_PROMPT.md`, the relevant reference documents and the current QA matrix first. Update the JSON, source, assets, tests and handoff together when a registered move, costume or stage changes.
+4. Physical Safari/iOS, physical Android devices, controller hardware and device-specific frame rates remain unverified. Chromium emulation covers the tested landscape layouts and browser adapter behavior. There is no service worker for a cold offline launch.
