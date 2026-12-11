@@ -241,6 +241,7 @@ select {cursor:pointer;background:#252923;color:var(--cream);border:1px solid #5
 .levels {padding:0;border:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.levels legend {font:12px var(--mono);color:var(--muted);margin-bottom:7px}.levels button {display:grid;gap:3px;min-width:85px;text-align:left;padding:7px 12px}.levels button span {font-size:10px;color:var(--gold)}.levels strong {font:italic 21px var(--display)}.levels small,.market-details small,.loadout-hero small {font:11px var(--mono);color:var(--muted)}
 .market-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:15px}
 .market-item,.loadout {min-width:0;border:1px solid #5d6152;background:#212620;--cloth:#625137;--edge-glow:#cda75c}
+.theme-prabu {--cloth:#233c33;--edge-glow:#d4b368}
 .theme-zeus {--cloth:#384464;--edge-glow:#90cbdb}
 .costume-art,.loadout-hero {background:radial-gradient(ellipse at 48% 90%,var(--cloth),#222722 80%);border-bottom:2px solid var(--edge-glow)}
 .costume-art {height:175px;display:grid;place-items:center}.costume-art .idle-strip {height:100%;max-width:100%}
@@ -295,7 +296,7 @@ select {cursor:pointer;background:#252923;color:var(--cream);border:1px solid #5
 @media(max-width:640px) {.wordmark {font-size:clamp(32px,9vw,50px)}.inner-page h1 {font-size:clamp(17px,5vw,25px)}.contender h1 {font-size:14px}.brand {font-size:12px}.entry-info p {overflow-wrap:anywhere}}
 @media(max-height:480px) and (orientation:landscape) {.wordmark {font-size:34px}.inner-page h1,.draft-head h1,.result h1 {font-size:20px}.contender h1,.mode-name {font-size:12px}}
 .store-categories {display:flex;gap:8px;margin:0 0 14px}
-.store-categories button {padding:9px 16px;background:#20232b;color:#eedfbf;border:2px solid #575b64;font-weight:700}
+.store-categories button {display:grid;place-items:center;width:48px;height:46px;padding:6px;background:#20232b;color:#eedfbf;border:2px solid #575b64;font-weight:700}
 .store-categories button[aria-pressed=true] {border-color:#edbd62;color:#211e19;background:#edbd62}
 .technique-art {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);place-items:center;min-width:0;width:100%;height:100%}
 .technique-art .idle-strip {width:min(100%,var(--pose-size,128px));height:auto;aspect-ratio:1;min-width:0}

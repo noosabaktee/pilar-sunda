@@ -91,5 +91,18 @@
     "condition": "close, meter 100",
     "expectedHits": 8,
     "verifiedDamage": 389
+  },
+  {
+    "fighterId": "prabu",
+    "name": "Terjangan Lodaya",
+    "steps": [
+      "light",
+      "medium",
+      "special1"
+    ],
+    "difficulty": "easy",
+    "condition": "close, all hit; use cancel windows",
+    "expectedHits": 3,
+    "verifiedDamage": 198
   }
 ]

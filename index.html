@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="#181b1a">
     <title>PILAR SUNDA — The Legend of Pasundan</title>
+    <style>
+      body {margin:0;background:#11151e}
+      .startup-screen {box-sizing:border-box;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;color:#f9eac7;background:repeating-linear-gradient(0deg,#11151e 0 3px,#151925 3px 4px);font:600 14px/1.4 Consolas,monospace}
+      .startup-screen img {width:56px;height:56px;image-rendering:pixelated}
+      .startup-screen h1 {margin:0;font:900 clamp(32px,7vw,56px)/1.1 Impact,"Arial Black",sans-serif;letter-spacing:.08em;color:#ffce72;text-shadow:3px 3px #804521}
+      .startup-screen p {margin:0}
+      .startup-screen progress {width:192px;height:10px;accent-color:#f4bd56}
+    </style>
     <link rel="icon" href="%BASE_URL%assets/ui/maung.png">
   </head>
-  <body><div id="root"><p>Memuat PILAR SUNDA…</p></div><script type="module" src="/src/main.tsx"></script></body>
+  <body>
+    <div id="root"><main class="startup-screen" aria-busy="true">
+      <img alt="" width="56" height="56" src="%BASE_URL%assets/ui/maung.png">
+      <h1>PILAR SUNDA</h1><p role="status">Menyiapkan permainan…</p><progress aria-label="Memuat permainan"></progress>
+    </main></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

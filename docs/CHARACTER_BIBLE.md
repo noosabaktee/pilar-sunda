@@ -40,3 +40,10 @@ Create new stable fighter ID, define stats/boxes, all required states/animations
 
 ## Canonical design gate
 Both fighters require a consistent canonical sheet, portraits, idle sprite and animation/skin continuity checks per CHARACTER_LIKENESS.md. For Zeus, use original mythology iconography rather than a modern franchise. Final art is not optional; engineering may proceed while art review is pending.
+
+
+## Prabu Siliwangi
+
+Prabu is an original legend-inspired interpretation of the Raja Pajajaran for this game. The royal costume has an emerald-set diadem, a jade drape and a maroon hip cloth. The Senapati costume has a folded burgundy headwrap, bronze shoulder scales and crossed ivory straps. Both keep his long black hair, narrow moustache and pointed goatee. A single portrait per costume feeds selection, VS, HUD, results and super cut-ins.
+
+His five specials are Langkah Lodaya (advancing palm), Gelombang Pakuan (long-reach palm), Cakar Sang Raja (three strikes), Wibawa Karaton (temporary damage buff) and Gema Mandala (telegraphed ground strike). Auman Pajajaran spends a full meter for a four-hit super.

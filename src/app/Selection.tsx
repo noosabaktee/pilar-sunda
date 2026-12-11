@@ -15,22 +15,18 @@ export function Fighters({ config: draft, update, next, back }: SelectionProps) 
       ? pick : {...pick, techniqueId:profile.equippedTechniqueByFighter[pick.fighterId]}
   }
   const config = {...draft, p1:ownedPick(draft.p1), p2:ownedPick(draft.p2)}
-  const [customRival, setCustomRival] = useState(false)
   const [preview, setPreview] = useState({p1:'',p2:''})
   const roster = registry.fighters.filter(f => f.unlocked)
   const backdrop = [...registry.stage(config.stageId).layers].reverse().map(layer=>'url("'+assetUrl(layer.file)+'")').join(',')
   const bindings = { ...defaultBindings, ...profile.settings.bindings }
   const label = (id:keyof typeof defaultBindings)=>keyLabel(bindings[id])
   function selectFighter(side:'p1'|'p2', fighterId:string) {
-    if (side==='p2') setCustomRival(true)
-    const pick = (id:string)=>({ fighterId:id, skinId:profile.equippedSkinByFighter[id], techniqueId:profile.equippedTechniqueByFighter[id] })
-    const updated = { ...config, [side]:pick(fighterId) }
-    if (side==='p1' && config.mode==='quick' && !customRival && updated.p2.fighterId===fighterId) {
-      const rival = roster.find(f=>f.id!==fighterId)
-      if (rival) updated.p2=pick(rival.id)
-    }
-    setPreview(current=>({...current,[side]:'',...(updated.p2.fighterId!==config.p2.fighterId?{p2:''}:{})}))
-    update(updated)
+    update({...config, [side]:{
+      fighterId,
+      skinId:profile.equippedSkinByFighter[fighterId],
+      techniqueId:profile.equippedTechniqueByFighter[fighterId],
+    }})
+    setPreview(current=>({...current, [side]:''}))
   }
   return <section className="inner-page selection-room">
     <div className="draft-head"><div><p className="overline">{modes[config.mode].name}</p><h1>Pilih petarung</h1></div><Back onClick={back}/></div>

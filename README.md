@@ -1,6 +1,6 @@
 # PILAR SUNDA — The Legend of Pasundan
 
-Gim tarung arcade lokal untuk browser. Pilih Kang Dedi Mulyadi atau Zeus, lalu bertarung di Tatar Pasundan atau Olympus — Kuil Halilintar. **Quick Fight** melawan CPU dengan tiga tingkat kesulitan. **Local Versus** untuk dua pemain di satu perangkat. **Training** menyediakan lawan latihan, riwayat input, daftar jurus, pengaturan HP dan tenaga, serta tampilan hitbox. Adventure terkunci dan ditandai *Segera hadir*.
+Gim tarung arcade lokal untuk browser. Pilih Kang Dedi Mulyadi, Zeus, atau Prabu Siliwangi, lalu bertarung di Tatar Pasundan atau Olympus — Kuil Halilintar. **Quick Fight** melawan CPU dengan tiga tingkat kesulitan. **Local Versus** untuk dua pemain di satu perangkat. **Training** menyediakan lawan latihan, riwayat input, daftar jurus, pengaturan HP dan tenaga, serta tampilan hitbox. Adventure terkunci dan ditandai *Segera hadir*.
 
 ## Mainkan
 
@@ -15,7 +15,7 @@ Buka alamat yang ditampilkan Vite, biasanya [127.0.0.1 port 5173](http://127.0.0
 
 ## Kontrol bawaan
 
-Di layar **Pilih petarung**, potret KDM dan Zeus saling menghadap. Wajah terlihat besar, kedua bahu tampak utuh, dan bingkai berakhir di dada. Gunakan panah kiri dan kanan di samping nama untuk mengganti petarung di salah satu sisi. Klik kartu kostum untuk melihatnya pada potret. Kostum bergembok dapat dipratinjau dan tersedia di Toko. Setelah memilih kostum yang dimiliki, tekan **Lanjut**, geser slide untuk memilih arena, lalu atur kesulitan CPU untuk Quick Fight. Gunakan panah di layar, tombol arah pada panel arena, atau usap ke samping di ponsel. Layar VS, HUD, dan hasil memakai potret pixel dan kostum yang sama dengan pilihan pemain. Musik seluruh menu, dari beranda hingga hasil pertandingan, memakai `public/assets/audio/bgm/menu.mp3`. Di Quick Fight, memilih petarung yang sama dengan CPU akan mengganti lawan secara otomatis sampai Anda memilih lawan secara manual. Anda juga bisa memilih petarung yang sama di kedua sisi.
+Di layar **Pilih petarung**, potret kedua petarung saling menghadap. Wajah terlihat besar, kedua bahu tampak utuh, dan bingkai berakhir di dada. Gunakan panah kiri dan kanan di samping nama untuk mengganti petarung di salah satu sisi. Klik kartu kostum untuk melihatnya pada potret. Kostum bergembok dapat dipratinjau dan tersedia di Toko. Setelah memilih kostum yang dimiliki, tekan **Lanjut**, geser slide untuk memilih arena, lalu atur kesulitan CPU untuk Quick Fight. Gunakan panah di layar, tombol arah pada panel arena, atau usap ke samping di ponsel. Layar VS, HUD, dan hasil memakai potret pixel dan kostum yang sama dengan pilihan pemain. Musik seluruh menu, dari beranda hingga hasil pertandingan, memakai `public/assets/audio/bgm/menu.mp3`. Panah Pemain 1 dan panah lawan bekerja secara terpisah sejak pilihan pertama. Kedua sisi boleh memakai petarung yang sama, termasuk saat melawan CPU.
 
 | Aksi | Pemain 1 | Pemain 2 |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Di layar **Pilih petarung**, potret KDM dan Zeus saling menghadap. Wajah terliha
 | Super pada 100 tenaga | U | Num 5 atau T |
 | Jeda | Esc | Esc |
 
-**Contoh kombo.** Dekati lawan hingga pukulan ringan bisa mengenai. Saat menghadap kanan, tekan J, K, lalu bawah → serong kanan bawah → kanan + J untuk *Maung Rush*. Sambungkan setiap bagian setelah pukulan sebelumnya mengenai lawan. Dengan Zeus, ganti tombol terakhir menjadi K untuk *Thunder Rush*. Arah jurus terbalik ketika menghadap kiri. Daftar **Jurus** di arena menampilkan semua perintah dan jumlah hit yang teruji. [Pengukuran tujuh kombo](docs/BALANCE.md)
+**Contoh kombo.** Dekati lawan hingga pukulan ringan bisa mengenai. Saat menghadap kanan, tekan J, K, lalu bawah → serong kanan bawah → kanan + J untuk *Maung Rush*. Sambungkan setiap bagian setelah pukulan sebelumnya mengenai lawan. Dengan Zeus, ganti tombol terakhir menjadi K untuk *Thunder Rush*. Arah jurus terbalik ketika menghadap kiri. Daftar **Jurus** di arena menampilkan semua perintah dan jumlah hit yang teruji. [Pengukuran delapan kombo](docs/BALANCE.md)
 
 Riwayat **Tombol** di Training mencatat tombol fisik sesuai urutan penekanan. Dengan pengaturan awal, **D** menggerakkan petarung ke kanan, **L** menyerang berat, dan **J** menyerang ringan. Daftar **Jurus** dapat menampilkan tombol keyboard yang sedang terpasang atau simbol pad sentuh. Petunjuk arah mengikuti posisi hadap petarung saat daftar dibuka.
 
@@ -34,7 +34,9 @@ Pada layar sentuh, mainkan dalam orientasi lanskap. Gunakan pad arah bersama tom
 
 ## Profil dan kostum
 
-Di Koleksi, klik kostum milikmu untuk memakainya. Toko menampilkan pratinjau animasi, harga dan kekurangan koin untuk setiap kostum. Profil baru membawa 150 Koin Pasundan. Quick Fight memberi 100 koin untuk menang, 25 untuk kalah, dan 40 untuk seri. Hadiah diberikan sekali per pertandingan selesai. Di Toko, kategori **Kostum** berisi empat kostum seharga 300 atau 500 koin. Kategori **Jurus & kombo** menyediakan dua pembelian per petarung. Jurus dasar gratis menghasilkan 85 DMG, jurus 150 koin menghasilkan 155 DMG, dan kombo 400 koin menghasilkan 216 DMG jika ketiga pukulan mengenai lawan tanpa tangkisan. Pada layar **Pilih petarung**, tekan **Pilih jurus** di bawah kostum, lalu klik kartu teknik milikmu di modal. Tekan **Tutup** atau **Esc** untuk kembali dengan pilihan semula. Saat menghadap kanan, tekan bawah, serong kiri bawah, kiri + serangan berat. Untuk P1 dengan tombol bawaan, urutannya **S → S+A → A+L**. Di layar sentuh, pilih nama teknik pada daftar jurus cepat lalu ketuk **Jurus**. Koleksi, pengaturan dan riwayat disimpan di browser pada alamat tempat bermain. Jika penyimpanan gagal, pesan di layar menjelaskan progres sesi dan menyediakan tombol coba lagi. [Skema dan pemulihan simpanan](docs/DATABASE_SCHEMA.md)
+Prabu Siliwangi tersedia sejak awal bersama KDM dan Zeus. Gunakan panah pemilihan hingga muncul **Prabu Siliwangi**. Kostum awalnya **Mahkota Pakuan**. Di toko, ikon baju membuka kostum, termasuk **Senapati Pakuan** seharga 300 koin. Ikon pedang membuka jurus dan kombo.
+
+Di Koleksi, klik kostum milikmu untuk memakainya. Toko menampilkan pratinjau animasi, harga dan kekurangan koin untuk setiap kostum. Profil baru membawa 150 Koin Pasundan. Quick Fight memberi 100 koin untuk menang, 25 untuk kalah, dan 40 untuk seri. Hadiah diberikan sekali per pertandingan selesai. Di Toko, kategori **Kostum** berisi lima kostum seharga 300 atau 500 koin. Kategori **Jurus & kombo** menyediakan dua pembelian per petarung. Jurus dasar gratis menghasilkan 85 DMG, jurus 150 koin menghasilkan 155 DMG, dan kombo 400 koin menghasilkan 216 DMG jika ketiga pukulan mengenai lawan tanpa tangkisan. Pada layar **Pilih petarung**, tekan **Pilih jurus** di bawah kostum, lalu klik kartu teknik milikmu di modal. Tekan **Tutup** atau **Esc** untuk kembali dengan pilihan semula. Saat menghadap kanan, tekan bawah, serong kiri bawah, kiri + serangan berat. Untuk P1 dengan tombol bawaan, urutannya **S → S+A → A+L**. Di layar sentuh, pilih nama teknik pada daftar jurus cepat lalu ketuk **Jurus**. Koleksi, pengaturan dan riwayat disimpan di browser pada alamat tempat bermain. Jika penyimpanan gagal, pesan di layar menjelaskan progres sesi dan menyediakan tombol coba lagi. [Skema dan pemulihan simpanan](docs/DATABASE_SCHEMA.md)
 
 ## Build dan verifikasi
 
@@ -59,7 +61,7 @@ Validator aset memakai Python 3 dan pustaka standar. Playwright menjalankan buil
 | Mode, antarmuka dan penyimpanan | `src/modes.ts` mendefinisikan mode aktif dan status Adventure. React dan Zustand ada di `src/app/`. `src/repositories/profile.ts` menangani transaksi dan migrasi profil. |
 | Gambar dan audio | Sumber karakter, lembar pose dan bukti tinjauan ada di `references/`. Dengan Pillow 11.3.0, `python tools/pack_fighters.py --pack --check` menyusun ulang strip dari sumber gambar, kemudian `python tools/build_manifest.py` memperbarui hash. `tools/generate_assets.py` membuat **aset starter** dan hanya semestinya dijalankan dalam salinan proyek tersendiri. File `ASSET_PREVIEW.png` adalah pratinjau starter. |
 
-Pengguna menyetujui wajah dan iket pada desain KDM serta mengenali potret dan sprite kecil tanpa label pada 9 Desember 2026. Desain Zeus merujuk ikonografi Yunani kuno. Jurus dan dialog kedua tokoh merupakan fiksi. Distribusi publik atau komersial masih memerlukan peninjauan izin penggunaan nama dan kemiripan tokoh. [Sumber dan lingkup persetujuan visual](references/ART_LOG.md)
+Pengguna menyetujui wajah dan iket pada desain KDM serta mengenali potret dan sprite kecil tanpa label pada 9 Desember 2026. Desain Zeus merujuk ikonografi Yunani kuno. Prabu Siliwangi tampil sebagai interpretasi fantasi dari legenda Pajajaran. Jurus dan dialog ketiga tokoh merupakan fiksi. Distribusi publik atau komersial masih memerlukan peninjauan izin penggunaan nama dan kemiripan tokoh. [Sumber dan lingkup persetujuan visual](references/ART_LOG.md)
 
 <details>
 <summary>Petunjuk asli paket starter v1.1 sebelum implementasi</summary>

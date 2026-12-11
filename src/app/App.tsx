@@ -107,7 +107,7 @@ export default function App() {
     })
   }, [])
   const retrySave = () => void commit(repository.retrySave()).then(r => setRetryMessage(r.ok ? '' : r.message))
-  if (!ready) return <main className="boot"><ItemIcon name="maung" size={42}/><h1>PILAR SUNDA</h1>{boot.error ? <><p role="alert">{boot.error}</p><button className="primary" onClick={boot.retry}>Coba lagi</button></> : <><p>Menyiapkan permainan…</p><progress max={boot.total} value={boot.loaded} aria-label="Memuat permainan"/></>}</main>
+  if (!ready) return <main className="startup-screen" aria-busy={!boot.error}><ItemIcon name="maung" size={56}/><h1>PILAR SUNDA</h1>{boot.error ? <><p role="alert">{boot.error}</p><button className="primary" onClick={boot.retry}>Coba lagi</button></> : <><p role="status">Menyiapkan permainan…</p><progress max={boot.total} value={boot.loaded} aria-label="Memuat permainan"/></>}</main>
   if (screen==='fight') return <Suspense fallback={<main className="boot"><h1>Memuat arena…</h1></main>}><MatchHost key={config.matchId} config={config} settings={settings} onResult={complete} onQuit={goHome}/></Suspense>
   const selectProps = {config,update:configure,back}
   const winner = finished?.winner === 2 ? config.p2 : config.p1

@@ -11,6 +11,7 @@ At 60 fixed ticks per second, each sequence below starts at close range against 
 | Zeus | Thunder Rush | 3 | 228 |
 | Zeus | Olympian Ascension | 7 | 382 |
 | Zeus | God King Judgment | 8 | 389 |
+| Prabu Siliwangi | Terjangan Lodaya | 3 | 198 |
 
 The starter hit counts and move values were retained. `content/combos.json` adds measured damage. A twelve-hit route scales each hit separately and therefore does less damage than a shorter launcher-to-super. Damage is split deterministically across multi-hit moves and rounded down per scaled hit.
 
@@ -23,10 +24,10 @@ Combat uses feet-relative boxes in arena pixels. The cinematic hit region reache
 
 Each fighter can bring one extra technique using the facing-relative command `214+H`. Original moves and combo routes remain available. The per-side selection is part of the match configuration and replay. The single strikes use the base pose and frame data identified in `content/techniques.json`. The three-hit combos use three existing attack strips and hit on active offsets 0, 6 and 12. The bonus slot cannot cancel into itself.
 
-| Koin Pasundan | KDM | Zeus | Hits | Damage from neutral |
-| ---: | --- | --- | ---: | ---: |
-| 0 | Tapak Pamuka | Tinju Awan | 1 | 85 |
-| 150 | Sapu Leuweung | Hantam Guntur | 1 | 155 |
-| 400 | Tiga Cakar Maung | Trilogi Olympus | 3 | 216 |
+| Koin Pasundan | KDM | Zeus | Prabu Siliwangi | Hits | Damage from neutral |
+| ---: | --- | --- | --- | ---: | ---: |
+| 0 | Tapak Pamuka | Tinju Awan | Tapak Raja | 1 | 85 |
+| 150 | Sapu Leuweung | Hantam Guntur | Hentak Pakuan | 1 | 155 |
+| 400 | Tiga Cakar Maung | Trilogi Olympus | Tri Lodaya | 3 | 216 |
 
 The three-hit technique deals 80 + 72 + 64 after normal combo scaling. The catalog and combat use the same damage calculation. Buffs, counter hits, guard, misses and earlier hits in a combo affect the observed HP change.

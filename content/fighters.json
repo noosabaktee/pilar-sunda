@@ -685,5 +685,347 @@
       "FACE THE STORM!"
     ],
     "victory": "OLYMPUS STANDS!"
+  },
+  {
+    "id": "prabu",
+    "name": "Prabu Siliwangi",
+    "title": "Raja Pajajaran",
+    "unlocked": true,
+    "hp": 1020,
+    "walk": 2.0,
+    "backwalk": 1.55,
+    "dash": 4.3,
+    "jumpVelocity": -8.6,
+    "gravity": 0.39,
+    "pushbox": [
+      -14,
+      -83,
+      28,
+      83
+    ],
+    "hurtbox": [
+      -19,
+      -97,
+      38,
+      97
+    ],
+    "palette": "#63b393",
+    "moves": [
+      {
+        "id": "light",
+        "name": "Patuk Elang",
+        "input": "L",
+        "animation": "light",
+        "startup": 5,
+        "active": 3,
+        "recovery": 9,
+        "damage": 40,
+        "hitstun": 16,
+        "blockstun": 10,
+        "reach": 38,
+        "level": "mid",
+        "cancel": [
+          "medium",
+          "special1",
+          "special2",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -75,
+          26,
+          53
+        ]
+      },
+      {
+        "id": "medium",
+        "name": "Telapak Karaton",
+        "input": "M",
+        "animation": "medium",
+        "startup": 7,
+        "active": 4,
+        "recovery": 12,
+        "damage": 65,
+        "hitstun": 23,
+        "blockstun": 13,
+        "reach": 57,
+        "level": "mid",
+        "cancel": [
+          "heavy",
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "medium_hit",
+        "hitbox": [
+          12,
+          -75,
+          45,
+          53
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "Power strike",
+        "input": "H",
+        "animation": "heavy",
+        "startup": 12,
+        "active": 4,
+        "recovery": 21,
+        "damage": 100,
+        "hitstun": 28,
+        "blockstun": 17,
+        "reach": 61,
+        "level": "mid",
+        "cancel": [
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          12,
+          -75,
+          49,
+          53
+        ]
+      },
+      {
+        "id": "low",
+        "name": "Sweep",
+        "input": "2+H",
+        "animation": "low",
+        "startup": 9,
+        "active": 4,
+        "recovery": 20,
+        "damage": 75,
+        "hitstun": 22,
+        "blockstun": 14,
+        "reach": 58,
+        "level": "low",
+        "knockdown": true,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          12,
+          -22,
+          46,
+          22
+        ]
+      },
+      {
+        "id": "air",
+        "name": "Jump strike",
+        "input": "air+H",
+        "animation": "air",
+        "startup": 7,
+        "active": 5,
+        "recovery": 12,
+        "damage": 75,
+        "hitstun": 19,
+        "blockstun": 14,
+        "reach": 55,
+        "level": "overhead",
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -92,
+          43,
+          77
+        ]
+      },
+      {
+        "id": "throw",
+        "name": "Throw",
+        "input": "L+M",
+        "animation": "throw",
+        "startup": 5,
+        "active": 2,
+        "recovery": 23,
+        "damage": 105,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 32,
+        "level": "throw",
+        "knockdown": true,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "hitbox": [
+          0,
+          -75,
+          32,
+          53
+        ]
+      },
+      {
+        "id": "special1",
+        "name": "Langkah Lodaya",
+        "input": "236+L",
+        "animation": "special1",
+        "startup": 11,
+        "active": 5,
+        "recovery": 19,
+        "damage": 125,
+        "hitstun": 30,
+        "blockstun": 16,
+        "reach": 95,
+        "level": "mid",
+        "forward": 29,
+        "chip": 7,
+        "fx": "maung",
+        "sfx": "maung",
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          83,
+          53
+        ]
+      },
+      {
+        "id": "special2",
+        "name": "Gelombang Pakuan",
+        "input": "236+M",
+        "animation": "special2",
+        "startup": 15,
+        "active": 5,
+        "recovery": 24,
+        "damage": 138,
+        "hitstun": 30,
+        "blockstun": 18,
+        "reach": 108,
+        "level": "mid",
+        "chip": 9,
+        "fx": "dust",
+        "sfx": "heavy_hit",
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          96,
+          53
+        ]
+      },
+      {
+        "id": "special3",
+        "name": "Cakar Sang Raja",
+        "input": "236+H",
+        "animation": "special3",
+        "startup": 12,
+        "active": 13,
+        "recovery": 25,
+        "damage": 155,
+        "hitstun": 29,
+        "blockstun": 16,
+        "reach": 79,
+        "level": "mid",
+        "hitOffsets": [
+          0,
+          6,
+          12
+        ],
+        "chip": 9,
+        "fx": "maung",
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          67,
+          53
+        ]
+      },
+      {
+        "id": "special4",
+        "name": "Wibawa Karaton",
+        "input": "214+L",
+        "animation": "special4",
+        "startup": 19,
+        "active": 1,
+        "recovery": 20,
+        "damage": 0,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 0,
+        "level": "buff",
+        "buff": {
+          "duration": 260,
+          "damageMultiplier": 1.17
+        },
+        "meterCost": 25,
+        "fx": "super",
+        "dialog": "PAJAJARAN!"
+      },
+      {
+        "id": "special5",
+        "name": "Gema Mandala",
+        "input": "214+M",
+        "animation": "special5",
+        "startup": 24,
+        "active": 4,
+        "recovery": 28,
+        "damage": 142,
+        "hitstun": 28,
+        "blockstun": 17,
+        "reach": 0,
+        "level": "targeted",
+        "target": {
+          "telegraphFrames": 24,
+          "width": 52,
+          "maxDistance": 165
+        },
+        "chip": 9,
+        "fx": "dust"
+      },
+      {
+        "id": "super",
+        "name": "Auman Pajajaran",
+        "input": "S",
+        "animation": "super",
+        "startup": 10,
+        "active": 19,
+        "recovery": 35,
+        "damage": 310,
+        "hitstun": 38,
+        "blockstun": 22,
+        "reach": 100,
+        "level": "mid",
+        "hitOffsets": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "chip": 18,
+        "knockdown": true,
+        "cinematic": true,
+        "meterCost": 100,
+        "fx": "maung",
+        "sfx": "maung",
+        "dialog": "AUMAN PAJAJARAN!",
+        "hitbox": [
+          12,
+          -165,
+          88,
+          165
+        ]
+      }
+    ],
+    "taunts": [
+      "PAKUAN SIAGA!"
+    ],
+    "victory": "PAJAJARAN JAYA!"
   }
 ]

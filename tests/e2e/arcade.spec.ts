@@ -1,11 +1,29 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
+import fighters from '../../content/fighters.json' with { type: 'json' }
 import skinCatalog from '../../content/skins.json' with { type: 'json' }
 const PROFILE_KEY = 'pilar-sunda:profile'
 
 const qa = 'docs/qa'
 const button = (p:Page,name:string) => p.getByRole('button',{name,exact:true})
 const status = (p:Page) => p.getByLabel('Status pertarungan')
+test('first paint shows the centered arcade loader before JavaScript starts',async({page})=>{
+  let resume!:()=>void
+  const gate=new Promise<void>(resolve=>{resume=resolve})
+  await page.route('**/*.js',async route=>{await gate;await route.continue()})
+  try {
+    await page.goto('/',{waitUntil:'commit'})
+    const splash=page.locator('.startup-screen')
+    await expect(splash.getByRole('status')).toHaveText('Menyiapkan permainan…')
+    await expect(splash).toHaveCSS('display','grid')
+    const title=await splash.getByRole('heading').boundingBox()
+    const viewport=page.viewportSize()!
+    expect(Math.abs(title!.x+title!.width/2-viewport.width/2)).toBeLessThan(2)
+    expect(title!.y).toBeGreaterThan(viewport.height/3)
+    await screenshot(page,'first-paint')
+  } finally {resume()}
+  await expect(button(page,'Mulai bertarung')).toBeVisible()
+})
 async function screenshot(p:Page,name:string) { await mkdir(qa,{recursive:true}); await p.screenshot({path: qa+'/'+name+'.png'}) }
 async function pauseBeforeTrainingInput(page:Page) {
   // Leave enough simulated time for the protocol round trip on a busy browser.
@@ -46,7 +64,9 @@ async function choose(p:Page, mode:'Quick Fight'|'Training'|'Local Versus', sele
   await expect(p.getByRole('heading',{name:'Pilih petarung'})).toBeVisible()
   if (select) {
     const name=p.locator('.side-p1 .fighter-name')
-    if (await name.textContent()!==select) await button(p,'Petarung berikutnya untuk Pemain 1').click()
+    for (let i=0;i<fighters.length && await name.textContent()!==select;i++) {
+      await button(p,'Petarung berikutnya untuk Pemain 1').click()
+    }
     await expect(name).toHaveText(select)
   }
 }
@@ -227,12 +247,23 @@ test('independent fighter slots, physical training keys and facing-aware keyboar
   await expect(button(page,'Lanjut')).toBeEnabled()
   await expect(page.locator('.entry-picker select')).toHaveCount(0)
   const first=page.locator('.side-p1 .fighter-name'), second=page.locator('.side-p2 .fighter-name')
+  const cpuCostumes=page.getByRole('group',{name:'Kostum Lawan CPU'})
+  await cpuCostumes.getByRole('button',{name:'Hoplites Perunggu'}).click()
   await button(page,'Petarung berikutnya untuk Pemain 1').click()
-  await expect(first).toHaveText('Zeus'); await expect(second).toHaveText('Kang Dedi Mulyadi')
+  await expect(first).toHaveText('Zeus')
+  await expect(second).toHaveText('Zeus')
+  await expect(cpuCostumes.getByRole('button',{name:'Hoplites Perunggu'})).toHaveAttribute('aria-pressed','true')
+  await expect(button(page,'Lanjut')).toBeDisabled()
   await button(page,'Petarung berikutnya untuk Lawan CPU').click()
+  await expect(first).toHaveText('Zeus')
+  await expect(second).toHaveText('Prabu Siliwangi')
   await button(page,'Petarung sebelumnya untuk Pemain 1').click()
+  await expect(first).toHaveText('Kang Dedi Mulyadi')
+  await expect(second).toHaveText('Prabu Siliwangi')
+  await button(page,'Petarung sebelumnya untuk Lawan CPU').click()
   await button(page,'Petarung berikutnya untuk Pemain 1').click()
   await expect(second).toHaveText('Zeus')
+  await expect(button(page,'Lanjut')).toBeEnabled()
   await choose(page,'Training');await enter(page)
   for (const key of ['d','l','j']) await page.keyboard.press(key)
   await expect(status(page)).toContainText('Tombol D · L · J')
@@ -247,7 +278,7 @@ test('independent fighter slots, physical training keys and facing-aware keyboar
   await expect(tiger.locator('kbd')).toHaveText('↓↘→ + L')
 })
 
-for (const fighter of ['Kang Dedi Mulyadi','Zeus']) test.describe(fighter,()=>{
+for (const {id,name:fighter} of fighters) test.describe(fighter,()=>{
   if (fighter==='Zeus') test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1})
   test('Quick Fight reaches a real first-to-two result and settles once',async({page})=>{
   test.setTimeout(180000)
@@ -262,10 +293,8 @@ for (const fighter of ['Kang Dedi Mulyadi','Zeus']) test.describe(fighter,()=>{
   page.on('pageerror',e=>errors.push(e.message))
   await choose(page,'Quick Fight',fighter)
   if (fighter==='Kang Dedi Mulyadi') await screenshot(page,'select-desktop')
-  if(fighter==='Zeus') {
-    await expect(page.locator('.side-p2 .fighter-name')).toHaveText('Kang Dedi Mulyadi')
-  }
-  await enter(page,fighter==='Zeus'?'vs-mobile':'vs-desktop')
+  await expect(page.locator('.side-p2 .fighter-name')).toHaveText('Zeus')
+  await enter(page,id==='prabu'?'vs-prabu':id==='zeus'?'vs-mobile':'vs-desktop')
   // Repeated key edges and physical movement traverse two or more complete rounds.
   const hitKey = fighter==='Zeus'?'k':'l'
   for(let i=0;i<800 && !(await page.locator('.result').count());i++) {
@@ -282,11 +311,12 @@ for (const fighter of ['Kang Dedi Mulyadi','Zeus']) test.describe(fighter,()=>{
     return music && !music.paused && music.src
   })).toEqual(expect.stringContaining('/bgm/menu.mp3'))
   if (fighter==='Zeus') await expect(page.locator('.result .scoreline')).toBeInViewport()
-  await screenshot(page,fighter==='Kang Dedi Mulyadi'?'result-desktop':'result-mobile')
+  await screenshot(page,id==='prabu'?'result-prabu':id==='zeus'?'result-mobile':'result-desktop')
   const save = await page.evaluate(k=>JSON.parse(localStorage.getItem(k)!),PROFILE_KEY)
   expect(save.history).toHaveLength(1)
   const receipt=save.history[0]
-  expect(receipt.p1).toBe(fighter==='Zeus'?'zeus':'kdm')
+  expect(receipt.p1).toBe(id)
+  expect(receipt.p2).toBe('zeus')
   expect(Math.max(...receipt.rounds)).toBe(2)
   expect(receipt.coinsAwarded).toBe(receipt.winner===1?100:receipt.winner===2?25:40)
   expect(save.coins).toBe(150+receipt.coinsAwarded)
@@ -359,7 +389,7 @@ test('training continues offline with a reduced-motion Zeus super and persistent
   await quit(page)
 })
 
-test('all six costumes carry the selected artwork into the arena and confirmed super',async({page})=>{
+test('all roster costumes carry the selected artwork into the arena and confirmed super',async({page})=>{
   test.setTimeout(180_000)
   await page.clock.install()
   await page.goto('/'); await button(page,'Senyapkan audio').click()
@@ -372,16 +402,18 @@ test('all six costumes carry the selected artwork into the arena and confirmed s
   const evidence=qa+'/supers'
   await mkdir(evidence,{recursive:true})
   for (const skin of skinCatalog) {
-    const kdm=skin.fighterId==='kdm'
-    await choose(page,'Training',kdm?'Kang Dedi Mulyadi':'Zeus')
+    const fighter=fighters.find(f=>f.id===skin.fighterId)!
+    await choose(page,'Training',fighter.name)
     await page.getByRole('group',{name:'Kostum Pemain 1',exact:true}).getByRole('button',{name:skin.name,exact:true}).click()
     await expect(page.locator('.side-p1 .entry-figure img')).toHaveAttribute('src',new RegExp(skin.assetFolder+'/selection\\.png$'))
+    if (skin.id==='prabu:default') await screenshot(page,'prabu-selection')
     await button(page,'Lanjut').click();await button(page,'Masuk arena').click()
     await expect(page.locator('.contender-0 .portrait')).toHaveAttribute('src',new RegExp(skin.assetFolder+'/selection.png'))
     await button(page,'Mulai sekarang').click()
     await expect(status(page)).toContainText('Bertarung',{timeout:30_000})
+    if (skin.id==='prabu:default') await screenshot(page,'prabu-fight')
     await page.keyboard.down('d')
-    await expect(status(page)).toContainText(kdm?'Jarak 30 px':'Jarak 32 px')
+    await expect(status(page)).toContainText(fighter.id==='zeus'?'Jarak 32 px':'Jarak 30 px')
     await page.keyboard.up('d')
     if (skin.id==='kdm:default') {
       await button(page,'Latihan').click();await page.getByLabel('Tampilkan hitbox').check();await button(page,'Kembali bertarung').click()
@@ -395,7 +427,7 @@ test('all six costumes carry the selected artwork into the arena and confirmed s
       await page.keyboard.down('d');await expect(status(page)).toContainText('Jarak 30 px');await page.keyboard.up('d')
     }
     await pauseBeforeTrainingInput(page)
-    await captureCutIn(page,kdm?'MODARR SIA!!!':'OLYMPUS SHALL PREVAIL!',evidence+'/'+skin.id.replace(':','-')+'.png')
+    await captureCutIn(page,fighter.moves.find(m=>m.id==='super')!.dialog!,evidence+'/'+skin.id.replace(':','-')+'.png')
     await page.clock.resume(); await quit(page)
   }
 })
@@ -494,7 +526,12 @@ test('buy a combo, equip it independently and land three hits with the saved loa
   },PROFILE_KEY)
   await page.reload()
   await button(page,'Toko').click()
-  await button(page,'Jurus & kombo').click()
+  const categories=page.getByRole('group',{name:'Kategori toko'})
+  await expect(categories.getByRole('button',{name:'Kostum'})).toHaveText('')
+  const techniques=categories.getByRole('button',{name:'Jurus & kombo'})
+  await expect(techniques).toHaveText('')
+  await techniques.click()
+  await expect(techniques).toHaveAttribute('aria-pressed','true')
   await screenshot(page,'technique-shop')
   await page.getByRole('article').filter({hasText:'Sapu Leuweung'}).getByRole('button',{name:'Beli jurus'}).click()
   await button(page,'Konfirmasi pembelian').click()

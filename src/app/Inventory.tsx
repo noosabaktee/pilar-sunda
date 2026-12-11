@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { registry } from '../content/registry'
 import { TechniqueArt, TechniqueStats } from './Techniques'
 import { uiSound } from '../game/audio'
-import { Back, Coin, Confirm, Idle, Portrait } from './arcade'
+import { Back, Coin, Confirm, Glyph, Idle, ItemIcon, Portrait } from './arcade'
 import { commit, repository, useProfile } from './profileStore'
 
 export function Inventory({ shop, back }: { shop: boolean; back(): void }) {
@@ -30,8 +30,8 @@ export function Inventory({ shop, back }: { shop: boolean; back(): void }) {
     <div className="page-head"><h1>{shop ? 'Toko' : 'Koleksi'}</h1>{shop ? <Coin value={profile.coins}/> : <span>{profile.ownedSkinIds.length} / {registry.skins.length} kostum</span>}</div>
     {shop ? <>
       <div className="store-categories" role="group" aria-label="Kategori toko">
-        <button aria-pressed={category==='skin'} onClick={()=>{setCategory('skin'); report('')}}>Kostum</button>
-        <button aria-pressed={category==='technique'} onClick={()=>{setCategory('technique'); report('')}}>Jurus &amp; kombo</button>
+        <button aria-label="Kostum" title="Kostum" aria-pressed={category==='skin'} onClick={()=>{setCategory('skin'); report('')}}><Glyph name="wardrobe" size={23}/></button>
+        <button aria-label="Jurus &amp; kombo" title="Jurus &amp; kombo" aria-pressed={category==='technique'} onClick={()=>{setCategory('technique'); report('')}}><ItemIcon name="sword" size={26}/></button>
       </div>
       <div className="filter-row" role="group" aria-label="Filter petarung">{[{id:'',name:'Semua'},...registry.fighters].map(f=><button key={f.id} aria-pressed={f.id===filter} onClick={()=>setFilter(f.id)}>{f.name}</button>)}</div>
       <div className="market-grid">{category==='skin' ? registry.skins.filter(s=>s.price>0 && (!filter || s.fighterId===filter)).map(s=>{

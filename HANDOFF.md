@@ -7,10 +7,24 @@ Updated 11 December 2026, Asia/Jakarta. The game runs in the extracted repositor
 | Milestone | Implementation and evidence |
 | --- | --- |
 | M1 · Scaffold | Vite, React, Tailwind, Zustand, Zod, Phaser, Vitest and Playwright are pinned with a lockfile. The content registry validates stable IDs, costumes, assets, hit intervals, cancels and combo references at boot. |
-| M2 · Simulation | One 60 Hz, seeded, engine-independent core drives two fighters. Startup, active frames, recovery, hitstop, defense, throws, buffs, projectiles, targeted strikes, juggle cap, rounds and CPU difficulty have command-driven tests. All seven named routes have verified damage and hit counts. [Balance evidence](docs/BALANCE.md) |
+| M2 · Simulation | One 60 Hz, seeded, engine-independent core drives two fighters. Startup, active frames, recovery, hitstop, defense, throws, buffs, projectiles, targeted strikes, juggle cap, rounds and CPU difficulty have command-driven tests. All eight named routes have verified damage and hit counts. [Balance evidence](docs/BALANCE.md) |
 | M3 · Arena | One Phaser host renders the 640×360 five-layer arena, registered sprite strips, HUD, pooled effects, confirmed super cut-ins and reduced-motion subtitles. Keyboard, touch and two standard controller slots feed the same simulation. Blur, rotation and scene teardown clear input. |
 | M4 · Screens and economy | Indonesian menus connect fighter/stage selection, VS, single-player and local two-player fights, training, results, rematch, settings, collection and shop. Purchases and match rewards use the versioned local repository with recovery and bounded receipts. Adventure is visibly locked. |
-| M5 · Presentation and QA | All six costumes use reference-informed production sprites and matching portraits. Desktop and landscape browser evidence covers the menu, fighters, VS, active arena, super, results and shop. The mobile result fits the score, currency award and rematch controls on the same screen. [QA record and captures](docs/QA.md) |
+| M5 · Presentation and QA | All eight costumes use production sprites and matching portraits. Desktop and landscape browser evidence covers the menu, fighters, VS, active arena, super, results and shop. The mobile result fits the score, currency award and rematch controls on the same screen. [QA record and captures](docs/QA.md) |
+
+## Independent fighter selection
+
+The player and opponent arrows each update a single side. Selecting Zeus as Player 1 from the default Quick Fight lineup leaves Zeus selected for the CPU, including its costume preview and technique. Both players can use the same fighter from their first selection.
+
+Typecheck, lint, the production build, all 66 unit tests and 253 asset validations passed. All 18 Playwright scenarios passed in 5.3 minutes, including a complete Zeus versus Zeus Quick Fight with both fighter IDs verified in the match receipt. [Selection capture](docs/qa/quick-fight-mirror.png)
+
+## Prabu Siliwangi, shop icons and first paint
+
+Prabu is the third playable fighter, unlocked on existing and new profiles. Mahkota Pakuan is the starter costume. Senapati Pakuan costs 300 coins and has its own headwrap, jacket, shoulder armour and animations. Each costume shares its selection portrait with the HUD, VS, super and result screens. Prabu has five specials, a four-hit super and three selectable techniques. [Balance](docs/BALANCE.md) | [Costume artwork](references/review/prabu-all-states.png)
+
+The shop now uses a garment and a sword for its two category buttons. Both have accessible names, tooltips and pressed states. Static HTML paints the centered title, maung icon and loading indicator before scripts arrive. React uses the same layout and reports asset progress as it loads the menu. [First paint](docs/qa/first-paint.png)
+
+Verification passed strict TypeScript, ESLint, 66 unit tests, production build, 253 asset validations and 18 browser scenarios in 5.2 minutes. The packer checked 1,296 cels on eight costumes. Chromium played a full Quick Fight as Prabu, confirmed his super in both outfits and verified the shared portrait. A separate mobile shop check purchased and equipped Prabu's paid costume and techniques after reload. [QA evidence](docs/QA.md)
 
 ## Shop techniques and fighter loadouts · 11 December
 
@@ -32,7 +46,7 @@ The technique revision passed strict TypeScript, lint, 56 unit tests, Vite produ
 
 - **KDM · USER_APPROVED within the reviewed scope.** The user approved the face and iket on the original canonical sheet with “Setujui sebagai acuan”. On the unlabeled portrait and native-size idle, the user answered “Keduanya saya kenali”. Codex reviewed the full costume and pose sets against that model. [KDM evidence](references/ART_LOG.md)
 - **Zeus · REFERENCE_REVIEWED.** An original bearded Olympian model is consistent across the three costumes. The initial image-tool rate limit was resolved. Dedicated original normal and special atlases now join the movement atlas for both fighters. [Zeus contact sheet](references/review/zeus-all-states.png)
-- The final assets contain **144 animation strips, 972 transparent cels, six shared chest-up costume portraits**. Each 128×128 frame registers at (64,112). Runtime move timing and hitboxes are independent of artwork. The 156 starter character files are archived in [the original backup](references/starter-characters-v1.zip). Research photographs stay outside the shipping game.
+- The final assets contain **192 animation strips, 1,296 transparent cels and eight shared chest-up costume portraits**. Each 128×128 frame registers at (64,112). Runtime move timing and hitboxes are independent of artwork. The 156 starter character files are archived in [the original backup](references/starter-characters-v1.zip). Research photographs stay outside the shipping game.
 - `tools/pack_fighters.py --pack --check` reconstructs the strips with Pillow 11.3.0. Run `python tools/build_manifest.py` afterward. The historical `tools/generate_assets.py` recreates starter art and should be run only in a separate project copy. [Source credits, approvals and briefs](references/ART_LOG.md)
 
 ## Costume and HUD revision
@@ -55,7 +69,7 @@ Three targeted browser cases passed again in 1.6 minutes. Both Quick Fights veri
 
 The selection cards use dedicated chest-up portraits with both shoulders fully drawn. All six costume images have at least eight transparent columns at each side and meet the card baseline at the chest. The packer can recreate them independently with `python tools/pack_fighters.py --selection`. [Desktop selection](docs/qa/select-desktop.png) · [Portrait selection](docs/qa/select-portrait.png)
 
-The arena uses five layers and a 112-color scene. In Quick Fight, automatic opponent selection stops after a manual opponent choice. Training records physical key presses at the input adapter. The command list uses current bindings and facing, with a separate touch guide. A browser regression exercises D/L/J, jab/heavy labels, both fighter slots and a mirror choice. [Arena](docs/qa/hit-native.png)
+The arena uses five layers and a 112-color scene. Training records physical key presses at the input adapter. The command list uses current bindings and facing, with a separate touch guide. A browser regression exercises D/L/J, jab/heavy labels, both fighter slots and a mirror choice. [Arena](docs/qa/hit-native.png)
 
 - Windows 11 Pro x64, Node.js 24.13.0, npm 11.6.2, Python 3.9.5, Chromium headless 159.0.8154.6. Runtime and tooling pins include Phaser 3.90.0, TypeScript 5.9.3, React 19.2.7, Vite 7.3.7, Tailwind 4.3.5, Zustand 5.0.14, Zod 3.25.76, Vitest 3.2.7 and Playwright 1.65.1.
 - `npm run typecheck`, `npm run lint`, `npm test` (**48 passed**), `npm run build`, `npm run validate:assets` (**201 verified assets**) and `python tools/pack_fighters.py --check` (**972 cels and six selection portraits**) passed. The Phaser chunk is approximately 332 kB gzipped and triggers Vite's size advisory.

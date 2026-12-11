@@ -1,0 +1,338 @@
+{
+  "idle": {
+    "file": "idle.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 10,
+    "loop": true
+  },
+  "walk": {
+    "file": "walk.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 10,
+    "loop": true
+  },
+  "backwalk": {
+    "file": "backwalk.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 10,
+    "loop": true
+  },
+  "dash": {
+    "file": "dash.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": true
+  },
+  "crouch": {
+    "file": "crouch.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 3,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "jump": {
+    "file": "jump.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "light": {
+    "file": "light.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 5,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 2,
+      "recover": 4
+    }
+  },
+  "medium": {
+    "file": "medium.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 2,
+      "recover": 4
+    }
+  },
+  "heavy": {
+    "file": "heavy.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 3,
+      "recover": 6
+    }
+  },
+  "low": {
+    "file": "low.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 2,
+      "recover": 4
+    }
+  },
+  "air": {
+    "file": "air.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 2,
+      "recover": 4
+    }
+  },
+  "block": {
+    "file": "block.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 4,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "hit": {
+    "file": "hit.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 4,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "knockdown": {
+    "file": "knockdown.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "getup": {
+    "file": "getup.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "throw": {
+    "file": "throw.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 7,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 2,
+      "recover": 5
+    }
+  },
+  "special1": {
+    "file": "special1.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 3,
+      "recover": 6
+    }
+  },
+  "special2": {
+    "file": "special2.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 3,
+      "recover": 6
+    }
+  },
+  "special3": {
+    "file": "special3.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 10,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 3,
+      "recover": 7
+    }
+  },
+  "special4": {
+    "file": "special4.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 3,
+      "recover": 6
+    }
+  },
+  "special5": {
+    "file": "special5.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 6,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 2,
+      "recover": 4
+    }
+  },
+  "super": {
+    "file": "super.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 12,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false,
+    "phases": {
+      "impact": 4,
+      "recover": 8
+    }
+  },
+  "victory": {
+    "file": "victory.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 8,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "defeat": {
+    "file": "defeat.png",
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "frames": 5,
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "fps": 12,
+    "loop": false
+  }
+}

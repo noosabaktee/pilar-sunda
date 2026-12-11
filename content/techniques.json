@@ -96,5 +96,54 @@
       "heavy",
       "special2"
     ]
+  },
+  {
+    "id": "prabu:tapak-raja",
+    "fighterId": "prabu",
+    "name": "Tapak Raja",
+    "kind": "jurus",
+    "price": 0,
+    "baseMove": "medium",
+    "damage": 85,
+    "hitOffsets": [
+      0
+    ],
+    "sequence": [
+      "medium"
+    ]
+  },
+  {
+    "id": "prabu:hentak-pakuan",
+    "fighterId": "prabu",
+    "name": "Hentak Pakuan",
+    "kind": "jurus",
+    "price": 150,
+    "baseMove": "special2",
+    "damage": 155,
+    "hitOffsets": [
+      0
+    ],
+    "sequence": [
+      "special2"
+    ]
+  },
+  {
+    "id": "prabu:tri-lodaya",
+    "fighterId": "prabu",
+    "name": "Tri Lodaya",
+    "kind": "kombo",
+    "price": 400,
+    "baseMove": "special2",
+    "damage": 240,
+    "hitOffsets": [
+      0,
+      6,
+      12
+    ],
+    "sequence": [
+      "light",
+      "medium",
+      "special3"
+    ]
   }
 ]

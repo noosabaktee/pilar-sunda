@@ -52,5 +52,23 @@
     "price": 500,
     "unlockedByDefault": false,
     "cosmeticOnly": true
+  },
+  {
+    "id": "prabu:default",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/default",
+    "name": "Mahkota Pakuan",
+    "price": 0,
+    "unlockedByDefault": true,
+    "cosmeticOnly": true
+  },
+  {
+    "id": "prabu:senapati",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/senapati",
+    "name": "Senapati Pakuan",
+    "price": 300,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true
   }
 ]

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "references"
 LIVE = ROOT / "public/assets/characters"
 PIXEL = Image.Resampling.NEAREST
-FIGHTERS = ("kdm", "zeus")
+MODEL_SHEETS = ("kdm", "zeus")
 CANON = {
     "kdm": {"portrait": (24, 6, 582, 570), "idle": (570, 106, 1200, 909), "height": 98},
     "zeus": {"portrait": (2, 7, 474, 606), "idle": (467, 151, 981, 898), "height": 103},
@@ -82,7 +82,7 @@ def canonical(fighter):
 def review():
     out = REF/"review"
     out.mkdir(exist_ok=True)
-    for fighter in FIGHTERS:
+    for fighter in MODEL_SHEETS:
         portrait, idle = canonical(fighter)
         sheet = Image.new("RGB", (780, 585), "#282b2b")
         for image, x, y, zoom in [(portrait,20,20,1),(idle,160,20,1),(portrait,8,170,3),(idle,387,170,3)]:
@@ -139,7 +139,7 @@ def breathe(frame, pixels):
 def keyframes(fighter, skin):
     tall = 4 if fighter=="zeus" else 0
     motion = atlas_cels(fighter,"motion",MOTION_HEIGHTS,skin,tall)
-    idle = canonical(fighter)[1] if skin == "default" else motion[0]
+    idle = canonical(fighter)[1] if skin == "default" and fighter in CANON else motion[0]
     movement = {
         "idle":[breathe(idle,n) for n in (0,0,-1,-2,-1,0)],
         "walk":[motion[i] for i in (0,0,1,1,2,2,0,0)],
@@ -154,8 +154,8 @@ def keyframes(fighter, skin):
         "victory":[idle,motion[0],motion[11],breathe(motion[11],-1),motion[11],motion[11],motion[11],motion[11]],
         "defeat":[motion[7],motion[8],motion[9],breathe(motion[9],-1),motion[9]],
     }
-    normal_heights = NORMAL_HEIGHTS if fighter=='kdm' else (101,101,101,96,101,100,75,74,91,78,101,90)
-    special_heights = SPECIAL_HEIGHTS if fighter=='kdm' else (101,101,88,84,77,106,102,99,101,104,80,107)
+    normal_heights = NORMAL_HEIGHTS if fighter!='zeus' else (101,101,101,96,101,100,75,74,91,78,101,90)
+    special_heights = SPECIAL_HEIGHTS if fighter!='zeus' else (101,101,88,84,77,106,102,99,101,104,80,107)
     normals = atlas_cels(fighter,'normal',normal_heights,skin)
     specials = atlas_cels(fighter,'special',special_heights,skin)
     attacks = dict(zip(["light","medium","heavy","low","air","throw"],zip(normals[::2],normals[1::2])))
@@ -180,22 +180,26 @@ def attack_strip(move, n, idle, poses):
             poses.append(idle if i==n-1 else bend(windup,2*(n-i)/n))
     return poses,{"impact":peak,"recover":recover}
 
-def pack_selection_portraits():
+def pack_selection_portraits(fighter_id=None):
     skins = json.loads((ROOT/"content/skins.json").read_text(encoding="utf-8"))
     for skin in skins:
+        if fighter_id and skin["fighterId"] != fighter_id:
+            continue
         folder = ROOT/"public/assets"/skin["assetFolder"]
         master = art_root(skin["fighterId"], folder.name)/"selection-chest.png"
         with Image.open(master) as source:
             bust = cel(matte(source, "alpha"), height=146, width=192, portrait=True)
         register(bust, width=208, height=154, foot=154).save(folder/"selection.png", optimize=True)
 
-def pack():
+def pack(fighter_id=None):
     if not (REF/"starter-characters-v1.zip").is_file():
         raise RuntimeError("Preserve the supplied character archive before replacing runtime strips.")
     fighters = json.loads((ROOT/"content/fighters.json").read_text())
     skins = json.loads((ROOT/"content/skins.json").read_text())
     for fighter in fighters:
         fid = fighter["id"]
+        if fighter_id and fid != fighter_id:
+            continue
         moves = {m["animation"]:m for m in fighter["moves"]}
         for skin in (s for s in skins if s["fighterId"]==fid):
             folder = ROOT/"public/assets"/skin["assetFolder"]
@@ -271,14 +275,15 @@ def check_frames():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pack",action="store_true",help="Write reviewed poses into the registered game sheets")
-    parser.add_argument("--selection",action="store_true",help="Rebuild the six chest-up selection portraits")
+    parser.add_argument("--selection",action="store_true",help="Rebuild chest-up selection portraits")
     parser.add_argument("--check",action="store_true",help="Read runtime frames and verify their transparency and foot registration")
+    parser.add_argument("--fighter", choices=[f["id"] for f in json.loads((ROOT/"content/fighters.json").read_text(encoding="utf-8"))], help="Pack only this fighter")
     options = parser.parse_args()
-    if options.pack or not (options.check or options.selection):
+    if not options.fighter and (options.pack or not (options.check or options.selection)):
         review()
     if options.pack:
-        pack()
+        pack(options.fighter)
     if options.pack or options.selection:
-        pack_selection_portraits()
+        pack_selection_portraits(options.fighter)
     if options.check:
         check_frames()

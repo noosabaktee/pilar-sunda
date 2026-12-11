@@ -19,10 +19,12 @@ describe('single-envelope offline profile',()=>{
   it('upgrades legacy saves and buys and equips fighter-specific techniques atomically',async()=>{
     const {repo,storage}=open()
     const {ownedTechniqueIds, equippedTechniqueByFighter, ...legacy}=freshProfile()
-    storage.setItem(PROFILE_KEY, JSON.stringify({...legacy,coins:400}))
+    const olderRoster = {ownedSkinIds:['kdm:default','zeus:default'], equippedSkinByFighter:{kdm:'kdm:default',zeus:'zeus:default'}}
+    storage.setItem(PROFILE_KEY, JSON.stringify({...legacy,...olderRoster,coins:400}))
     const loaded=(await repo.load()).profile
     expect(loaded.ownedTechniqueIds).toEqual(ownedTechniqueIds)
     expect(loaded.equippedTechniqueByFighter).toEqual(equippedTechniqueByFighter)
+    expect(loaded.equippedSkinByFighter.prabu).toBe('prabu:default')
     expect((await repo.equipTechnique('kdm','kdm:tri-maung')).ok).toBe(false)
     const purchases=await Promise.all([repo.purchaseTechnique('kdm:tri-maung'),repo.purchaseTechnique('kdm:tri-maung')])
     expect(purchases.map(p=>p.ok)).toEqual([true,false])
@@ -31,13 +33,13 @@ describe('single-envelope offline profile',()=>{
     expect((await repo.equipTechnique('zeus','kdm:tri-maung')).ok).toBe(false)
     expect((await repo.equipTechnique('kdm','kdm:tri-maung')).ok).toBe(true)
     const restored=(await new LocalPlayerRepository(()=>storage).load()).profile
-    expect(restored.equippedTechniqueByFighter).toEqual({kdm:'kdm:tri-maung',zeus:'zeus:tinju'})
+    expect(restored.equippedTechniqueByFighter).toEqual({kdm:'kdm:tri-maung',zeus:'zeus:tinju',prabu:'prabu:tapak-raja'})
     expect(restored.ownedSkinIds).toEqual(legacy.ownedSkinIds)
   })
-  it('starts both fighters with default costumes and 150 coins; incomplete purchases leave all fields intact',async()=>{
+  it('starts all fighters with default costumes and 150 coins; incomplete purchases leave all fields intact',async()=>{
     const {repo}=open()
     const base=(await repo.load()).profile
-    expect(base.coins).toBe(150);expect(base.ownedSkinIds).toEqual(['kdm:default','zeus:default'])
+    expect(base.coins).toBe(150);expect(base.ownedSkinIds).toEqual(['kdm:default','zeus:default','prabu:default'])
     for (const id of ['kdm:default','kdm:maung-emas','removed']) expect((await repo.purchaseSkin(id)).ok).toBe(false)
     expect((await repo.equipSkin('zeus:storm-king')).ok).toBe(false)
     expect((await repo.load()).profile).toEqual(base)
@@ -78,7 +80,7 @@ describe('single-envelope offline profile',()=>{
     const raw=JSON.stringify({schemaVersion:0,coins:380,ownedSkinIds:['kdm:maung-emas','old']})
     storage.setItem(PROFILE_KEY,raw)
     const p=(await repo.load()).profile
-    expect(p.coins).toBe(380);expect(p.ownedSkinIds).toEqual(['kdm:default','zeus:default','kdm:maung-emas'])
+    expect(p.coins).toBe(380);expect(p.ownedSkinIds).toEqual(['kdm:default','zeus:default','prabu:default','kdm:maung-emas'])
     expect(storage.getItem(BACKUP_KEY)).toBe(raw)
     const future=JSON.stringify({schemaVersion:9,coins:20})
     storage.setItem(PROFILE_KEY,future)

@@ -6,6 +6,7 @@ import {InputBuffer} from '../src/core/input'
 import {keyboardCommand, touchCommand} from '../src/game/bindings'
 import {attackFrame, type AnimationSet} from '../src/game/animation'
 import kdmStrips from '../public/assets/characters/kdm/default/animations.json'
+import prabuStrips from '../public/assets/characters/prabu/default/animations.json'
 import zeusStrips from '../public/assets/characters/zeus/default/animations.json'
 import fighters from '../content/fighters.json'
 import stages from '../content/stages.json'
@@ -53,7 +54,7 @@ describe('content and input',()=>{
     expect(touchCommand('623+H',-1)).toBe('←↓↙ + H')
   })
   it('aligns authored anticipation, impact and recovery to every registered move',()=>{
-    for (const [fighterId,metadata] of [['kdm',kdmStrips],['zeus',zeusStrips]] as const) {
+    for (const [fighterId,metadata] of [['kdm',kdmStrips],['zeus',zeusStrips],['prabu',prabuStrips]] as const) {
       for (const move of registry.fighter(fighterId).moves) {
         const strip=(metadata as unknown as AnimationSet)[move.animation]
         const {impact,recover}=strip.phases!
@@ -66,7 +67,7 @@ describe('content and input',()=>{
     }
   })
   it('validates catalogs, frame intervals, references and skin ownership',()=>{
-    expect(registry.fighters).toHaveLength(2)
+    expect(registry.fighters.map(f=>f.id)).toEqual(['kdm','zeus','prabu'])
     const raw={fighters,skins,stages,combos}
     expect(()=>buildRegistry({...raw,skins:[...skins,skins[0]]},manifest.files)).toThrow(/Duplicate/)
     expect(()=>buildRegistry({...raw,combos:[{...combos[0],steps:['missing']}]},manifest.files)).toThrow(/Unknown/)

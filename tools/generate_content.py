@@ -17,6 +17,25 @@ for m in zb:
 for m in [*base,*zb]:
     if m['id'] in ['light','medium','heavy','low','air','throw']: m.setdefault('fx','hit'); m.setdefault('sfx', 'heavy_hit' if m['id'] in ('heavy','throw','low') else 'medium_hit' if m['id']=='medium' else 'light_hit')
 fighters=[dict(id='kdm',name='Kang Dedi Mulyadi',title='The Guardian of Sunda',unlocked=True,hp=1000,walk=2.2,backwalk=1.7,dash=4.7,jumpVelocity=-8.9,gravity=.39,pushbox=[-14,-83,28,83],hurtbox=[-19,-95,38,95],palette='#e5ba63',moves=base+k,taunts=['HAYU ATUH!','SING WANI!'],victory='JAGA TANAH SUNDA!'),dict(id='zeus',name='Zeus',title='The King of Olympus',unlocked=True,hp=1050,walk=1.8,backwalk=1.4,dash=3.9,jumpVelocity=-8.3,gravity=.39,pushbox=[-16,-85,32,85],hurtbox=[-21,-99,42,99],palette='#8edfff',moves=zb+z,taunts=['FACE THE STORM!'],victory='OLYMPUS STANDS!')]
+# The royal fighter trades walking speed for forward reach and a delayed ground strike.
+prabu_normals = copy.deepcopy(base)
+for attack in prabu_normals:
+    if attack['id'] == 'light':
+        attack.update(name='Patuk Elang', damage=40, startup=5)
+    if attack['id'] == 'medium':
+        attack.update(name='Telapak Karaton', reach=57)
+prabu_specials = [
+    move('special1','Langkah Lodaya','236+L','special1',11,5,19,125,30,16,95,forward=29,chip=7,fx='maung',sfx='maung',cancel=['super']),
+    move('special2','Gelombang Pakuan','236+M','special2',15,5,24,138,30,18,108,chip=9,fx='dust',sfx='heavy_hit',cancel=['super']),
+    move('special3','Cakar Sang Raja','236+H','special3',12,13,25,155,29,16,79,hitOffsets=[0,6,12],chip=9,fx='maung',cancel=['super']),
+    move('special4','Wibawa Karaton','214+L','special4',19,1,20,0,0,0,0,'buff',buff={'duration':260,'damageMultiplier':1.17},meterCost=25,fx='super',dialog='PAJAJARAN!'),
+    move('special5','Gema Mandala','214+M','special5',24,4,28,142,28,17,0,'targeted',target={'telegraphFrames':24,'width':52,'maxDistance':165},chip=9,fx='dust'),
+    move('super','Auman Pajajaran','S','super',10,19,35,310,38,22,100,hitOffsets=[0,6,12,18],chip=18,knockdown=True,cinematic=True,meterCost=100,fx='maung',sfx='maung',dialog='AUMAN PAJAJARAN!'),
+]
+fighters.append(dict(id='prabu',name='Prabu Siliwangi',title='Raja Pajajaran',unlocked=True,hp=1020,
+    walk=2.0,backwalk=1.55,dash=4.3,jumpVelocity=-8.6,gravity=.39,pushbox=[-14,-83,28,83],
+    hurtbox=[-19,-97,38,97],palette='#63b393',moves=prabu_normals+prabu_specials,
+    taunts=['PAKUAN SIAGA!'],victory='PAJAJARAN JAYA!'))
 for fighter in fighters:
     for attack in fighter['moves']:
         if not attack['reach']:
@@ -29,7 +48,7 @@ for fighter in fighters:
             top, bottom = -165, 0
         attack['hitbox'] = [near,top,attack['reach']-near,bottom-top]
 dump('fighters.json',fighters)
-dump('skins.json',[{'id':f'{cid}:{sid}','fighterId':cid,'assetFolder':f'characters/{cid}/{sid}','name':name,'price':price,'unlockedByDefault':price==0,'cosmeticOnly':True} for cid,skins in [('kdm',[('default','Pangsi Putih',0),('maung-emas','Dinas Gubernur',300),('wengi-pajajaran','Loreng TNI',500)]),('zeus',[('default','Olympian Gold',0),('olympus-royal','Hoplites Perunggu',300),('storm-king','Jubah Badai',500)])] for sid,name,price in skins])
+dump('skins.json',[{'id':f'{cid}:{sid}','fighterId':cid,'assetFolder':f'characters/{cid}/{sid}','name':name,'price':price,'unlockedByDefault':price==0,'cosmeticOnly':True} for cid,skins in [('kdm',[('default','Pangsi Putih',0),('maung-emas','Dinas Gubernur',300),('wengi-pajajaran','Loreng TNI',500)]),('zeus',[('default','Olympian Gold',0),('olympus-royal','Hoplites Perunggu',300),('storm-king','Jubah Badai',500)]),('prabu',[('default','Mahkota Pakuan',0),('senapati','Senapati Pakuan',300)])] for sid,name,price in skins])
 pasundan = {'id':'tatar-pasundan','name':'Tatar Pasundan — The Sacred Land','unlocked':True,'width':640,'height':360,'groundY':282,'bounds':[36,604],'spawn':[205,435],'layers':[{'file':f'stages/tatar-pasundan/{name}.png','depth':i,'parallax':parallax} for i,(name,parallax) in enumerate([('sky',0),('mountains',.1),('village',.25),('ground',1),('foreground',1.1)])],'bgm':'audio/bgm/fight.wav'}
 olympus = dict(pasundan, id='olympus', name='Olympus — Kuil Halilintar', layers=[
     dict(file='stages/olympus/sanctuary.png', depth=0, parallax=0),
@@ -45,4 +64,6 @@ combos = [
 {'fighterId':'zeus','name':'God King Judgment','steps':['light','medium','special2','super'],'difficulty':'advanced','condition':'close, meter 100','expectedHits':8}]
 for combo,damage in zip(combos,[185,189,294,349,228,382,389]):
     combo['verifiedDamage'] = damage
+combos.append(dict(fighterId='prabu',name='Terjangan Lodaya',steps=['light','medium','special1'],
+    difficulty='easy',condition='close, all hit; use cancel windows',expectedHits=3,verifiedDamage=198))
 dump('combos.json',combos)

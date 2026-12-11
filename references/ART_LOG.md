@@ -22,6 +22,12 @@ The [Zeus model sheet](zeus/canonical-v1.png) establishes the portrait, stance, 
 
 Zeus is **REFERENCE_REVIEWED** by Codex as of 9 December 2026. The swept hair, beard, bracers, greaves and shoulder brooch carry across all three costumes. The alternate outfits now use a crested bronze helmet and cuirass, or a layered storm mantle. The final regular and special attacks use two dedicated original pose atlases drawn from the Zeus model sheet. [All Zeus states and costumes](review/zeus-all-states.png)
 
+## Prabu Siliwangi
+
+The two costumes use original game artwork generated with ImageGen. Mahkota Pakuan pairs a gold diadem and jade drape with the fighter's long black hair, narrow moustache and pointed goatee. Senapati Pakuan gives the same fighter a folded burgundy headwrap, quilted jacket, bronze shoulder scales and crossed straps. The portraits are fantasy interpretations of the legendary king.
+
+The [royal portrait](prabu/selection-chest.png) and [Senapati portrait](prabu/senapati/selection-chest.png) guided the movement, normal-attack and special-attack sheets for each costume. Each outfit supplies one chest-up portrait shared by the selection, VS, result, HUD and super screens. The packed pose comparison was visually reviewed for headgear, silhouette, costume continuity and movement registration. [Both costumes in all 24 animation states](review/prabu-all-states.png)
+
 ## Production sources
 
 The model sheets, pose atlases, title landscape and revised fighting courtyard use the built-in image generator. The title and the playable stage have separate paintings. The revised Tatar Pasundan arena depicts a sunset highland valley, tiled timber houses, bamboo, terraced fields, water and a weathered stone courtyard. Its 640×360 indexed composition uses 112 colors. The five registered layers retain a fixed fighting plane at y=282. Run `python tools/pack_stage.py` to rebuild them from the original painting, then refresh the manifest. Original effects, UI icons and synthesized audio retain their source in `tools/generate_assets.py`. [Court artwork](stages/tatar-pasundan/courtyard.png) · [Native gameplay](../docs/qa/hit-native.png)
