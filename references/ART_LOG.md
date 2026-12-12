@@ -62,7 +62,7 @@ Claude reviewed all 24 packed states on 12 December 2026. The medium-punch impac
 
 ## Adventure world map · 12 December 2026
 
-`public/assets/ui/adventure-map.png` (320×180) is painted entirely by `tools/generate_adventure_map.py` from seeded noise and hand-written pixel sprites (peaks, volcano, trees, houses, karaton, split gate, watchtower, city, glass tower). No reference image, photograph or third-party map was used. Place names and geography are fictional (docs/ADVENTURE_STORY.md, section 4).
+`public/assets/ui/adventure-map.png` (640×360) is painted entirely by `tools/generate_adventure_map.py` from seeded noise (height field with west-north-west sunset hillshade) and drawn shapes (peaks, volcano, trees, houses, karaton, split gate, watchtower, city, glass tower), then quantised to the colours of the Tatar Pasundan arena layers so it matches the game's palette. No reference image, photograph or third-party map was used. A first, flatter 320×180 version was replaced the same day at the user's request for a consistent pixel style. Place names and geography are fictional (docs/ADVENTURE_STORY.md, section 4).
 
 ## First Seragam Linmas recolour · 12 December 2026
 

@@ -2217,11 +2217,11 @@
     },
     {
       "path": "ui/adventure-map.png",
-      "bytes": 22206,
-      "sha256": "b265b1d84c22f9d24b31d77ecc70d213f72941eaa90ee098ff36aad697ca85fa",
+      "bytes": 210856,
+      "sha256": "775c98cd52186ff76ae0b5af544c229da626b21ca17f0662b2f1091424b968ee",
       "dimensions": [
-        320,
-        180
+        640,
+        360
       ]
     },
     {
