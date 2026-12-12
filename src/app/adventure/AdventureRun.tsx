@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { conditionProgress, describeCondition, isFight, judge, starCount, type Verdict } from '../../adventure/progress'
+import { conditionProgress, describeCondition, isFight, judge, nodeOpen, starCount, type Verdict } from '../../adventure/progress'
 import { adventure, NO_MUSIC, type ScreenMusic } from '../../content/adventure'
 import { playSting } from '../../game/audio'
 import { defaultBindings, keyLabel } from '../../game/bindings'
@@ -7,6 +7,7 @@ import type { CompletedMatch, GameSettings } from '../../game/contracts'
 import type { AdventureReceipt } from '../../repositories/profile'
 import { loadMatchHost, matchIds } from '../matchSetup'
 import { commit, repository, useProfile } from '../profileStore'
+import { testTools } from '../testTools'
 import { Stars } from './Stars'
 import { heroSelection, storyFight, storyPlan } from './storyFights'
 
@@ -52,6 +53,7 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
   const hero = useMemo(() => heroSelection(chapter, profile), [chapter, profile])
   const lastNode = index === chapter.nodes.length - 1
   const [openingScenes] = useState(() => {
+    if (testTools.skipScenes) return []
     const firstVisit = !profile.adventure.nodes[nodeId]?.clear
     return [...(index === 0 && firstVisit && chapter.intro ? [chapter.intro] : []), ...(node.intro ? [node.intro] : [])]
   })
@@ -59,6 +61,8 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
     openingScenes.length || !isFight(node) ? { at: 'opening' } : node.tutorial ? { at: 'tutorial' } : fightStage(0))
   const [receipt, setReceipt] = useState<AdventureReceipt | null>(null)
   const [settleError, setSettleError] = useState('')
+  /** Test mode played a node the save has not opened yet; its result is not stored. */
+  const [unsaved, setUnsaved] = useState(false)
   const run = useRef({ id: newRunId(), retried: false, fights: [] as CompletedMatch[], verdict: null as Verdict | null })
 
   // Scenes pick the mood; menu-style screens have their own track; the arena plays its stage music.
@@ -78,6 +82,7 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
 
   const settle = (verdict: Verdict) => {
     setSettleError('')
+    if (testTools.unlockAll && !nodeOpen(adventure, useProfile.getState().profile.adventure, nodeId)) return setUnsaved(true)
     void commit(repository.settleAdventure(nodeId, run.current.id, verdict.record)).then(r => {
       if (r.ok && r.value) setReceipt(r.value)
       else setSettleError(r.message)
@@ -86,7 +91,8 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
 
   const afterClear = (after?: AfterClear) => {
     const wanted: Record<AfterClear, boolean> = {
-      closing: Boolean(node.outro), fact: Boolean(node.factCard), chapterEnd: lastNode && Boolean(chapter.outro), summary: true,
+      closing: Boolean(node.outro) && !testTools.skipScenes, fact: Boolean(node.factCard),
+      chapterEnd: lastNode && Boolean(chapter.outro) && !testTools.skipScenes, summary: true,
     }
     const start = after ? AFTER_CLEAR.indexOf(after) + 1 : 0
     setStage({ at: AFTER_CLEAR.slice(start).find(at => wanted[at]) ?? 'summary' })
@@ -128,7 +134,9 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
     case 'fight': {
       const previous = run.current.fights[stage.index - 1]
       const carried = stage.index > 0 && previous?.stats ? previous.stats.hp[0] : undefined
-      const { config, decor } = storyFight(chapter, node, stage.index, hero, stage.ids, carried)
+      const story = storyFight(chapter, node, stage.index, hero, stage.ids, carried)
+      const { decor } = story
+      const config = testTools.enemyHp ? { ...story.config, bestOf: 1, startHp: { ...story.config.startHp, p2: testTools.enemyHp } } : story.config
       return <Suspense fallback={loading}>
         <MatchHost key={stage.ids.matchId} config={config} decor={decor} settings={settings} onResult={fightOver(stage.index)}
           onQuit={exit} quitNote="Kemajuan titik ini tidak disimpan."/>
@@ -156,7 +164,7 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
     </section>}
     {stage.at === 'fact' && node.factCard && <FactCardView id={node.factCard} next={() => afterClear('fact')}/>}
     {stage.at === 'summary' && <Summary nodeId={nodeId} verdict={run.current.verdict} receipt={receipt} error={settleError}
-      retrySettle={() => { if (run.current.verdict) settle(run.current.verdict) }} exit={exit} proceed={proceed}/>}
+      retrySettle={() => { if (run.current.verdict) settle(run.current.verdict) }} exit={exit} proceed={proceed} unsaved={unsaved}/>}
   </main>
 }
 
@@ -191,13 +199,13 @@ function FactCardView({ id, next }: { id: string; next(): void }) {
   </section>
 }
 
-function Summary({ nodeId, verdict, receipt, error, retrySettle, exit, proceed }: {
+function Summary({ nodeId, verdict, receipt, error, retrySettle, exit, proceed, unsaved }: {
   nodeId: string; verdict: Verdict | null; receipt: AdventureReceipt | null; error: string; retrySettle(): void; exit(): void
-  proceed(nodeId: string): void
+  proceed(nodeId: string): void; unsaved: boolean
 }) {
   const { chapter, node, index } = adventure.node(nodeId)
   // The next node opens once this clear is saved; the chapter's last node leads back to the map.
-  const following = receipt ? chapter.nodes[index + 1] : undefined
+  const following = receipt || unsaved ? chapter.nodes[index + 1] : undefined
   return <section className="adventure-card" aria-labelledby="summary-title">
     <p className="overline">{node.place}</p>
     <h1 id="summary-title">{node.name} selesai</h1>
@@ -216,8 +224,9 @@ function Summary({ nodeId, verdict, receipt, error, retrySettle, exit, proceed }
       : <p>Hadiah titik ini sudah pernah diterima.</p>)}
     {receipt?.relic && <p className="relic-award">Pusaka baru: <b>{receipt.relic.name}</b>. {receipt.relic.detail}</p>}
     {error && <p role="alert">{error} <button className="secondary" onClick={retrySettle}>Simpan ulang</button></p>}
-    {!receipt && !error && <p role="status">Menyimpan kemajuan…</p>}
-    {receipt && !following && <p className="chapter-done">{chapter.title} · {chapter.subtitle} selesai.</p>}
+    {unsaved && <p className="test-note">Mode uji: titik ini belum terbuka di simpanan, jadi kemajuan dan hadiahnya tidak disimpan.</p>}
+    {!receipt && !error && !unsaved && <p role="status">Menyimpan kemajuan…</p>}
+    {(receipt || unsaved) && !following && <p className="chapter-done">{chapter.title} · {chapter.subtitle} selesai.</p>}
     <div className="action-row">
       {following
         ? <><button className="primary" autoFocus onClick={() => proceed(following.id)}>Lanjut: {following.name}</button>

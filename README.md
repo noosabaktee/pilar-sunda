@@ -44,7 +44,21 @@ Di Koleksi, klik kostum milikmu untuk memakainya. Toko menampilkan pratinjau ani
 
 Pilih **Adventure** di beranda. Setelah membaca catatan fiksi, peta Tatar Pasundan **Lima Pilar** menampilkan papan tiap bab dan titik-titiknya di lokasi masing-masing. Satu bab dimainkan berurutan tanpa kembali ke peta: setelah satu titik selesai, tekan **Lanjut** untuk langsung ke titik berikutnya, dan peta muncul lagi setelah babnya tamat. Titik terbuka berurutan: *Lembur* (berjalan dan berbicara dengan warga), *Tarung*, *Ujian* (menang dengan syarat tertentu), *Rentetan* (beberapa lawan, HP terbawa) dan *Bos*. Setiap titik tarung memberi hingga tiga bintang: menang, menang tanpa mengulang, dan syarat bonus. Koin dibayar sekali saat titik pertama kali selesai, ditambah 50 koin saat syarat bonus pertama kali tercapai.
 
-Di adegan dan lembur, berjalanlah dengan ← → atau A/D. Tekan J, Enter, Spasi, atau E untuk melanjutkan dialog dan berbicara dengan orang yang diberi tanda "!". Esc atau **Lewati** melompati adegan. Di layar sentuh, pakai tombol ◀ ▶ dan **Bicara**. Musuh cerita saat ini masih memakai sprite petarung lain yang diberi warna, sampai gambar mereka sendiri dibuat.
+Di adegan dan lembur, berjalanlah dengan ← → atau A/D. Tekan J, Enter, Spasi, atau E untuk melanjutkan dialog dan berbicara dengan orang yang diberi tanda "!". Esc atau **Lewati** melompati adegan. Di layar sentuh, pakai tombol ◀ ▶ dan **Bicara**. Musuh cerita saat ini masih memakai sprite petarung lain yang diberi warna, sampai gambar mereka sendiri dibuat. Pesanan gambarnya ada di [spesifikasi gambar musuh](docs/ENEMY_ART_SPEC.md).
+
+### Mode uji
+
+Untuk mencoba satu titik tanpa memainkan semua titik sebelumnya, salin `.env.example` menjadi `.env.local`, isi nilainya, lalu jalankan ulang `npm run dev`:
+
+```sh
+VITE_TEST_TOOLS=true
+VITE_TEST_NODE=babak1-5
+VITE_TEST_UNLOCK_ALL=true
+VITE_TEST_ENEMY_HP=1
+VITE_TEST_SKIP_SCENES=false
+```
+
+`VITE_TEST_NODE` langsung membuka titik itu setelah memuat. `VITE_TEST_UNLOCK_ALL` membuka semua titik di peta. `VITE_TEST_ENEMY_HP` membuat musuh cerita mulai dengan HP tersebut dan pertarungannya satu ronde. `VITE_TEST_SKIP_SCENES` melewati adegan. Selama mode uji aktif, lencana merah **MODE UJI** tampil di kiri bawah. Titik yang dimainkan lewat jalan pintas, padahal belum terbuka di simpanan, tidak menyimpan kemajuan maupun hadiah. Daftar lengkapnya ada di `.env.example`. File `.env.local` tidak masuk git. Jangan membuat build untuk publik dengan `VITE_TEST_TOOLS=true`.
 
 ## Build dan verifikasi
 

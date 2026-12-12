@@ -11,6 +11,7 @@ import { Fighters, Stages, Versus } from './Selection'
 import { Settings } from './Settings'
 import { AdventureMap } from './adventure/AdventureMap'
 import { AdventureRun } from './adventure/AdventureRun'
+import { testTools } from './testTools'
 import { AppFooter } from './shell/AppFooter'
 import { AppHeader } from './shell/AppHeader'
 import { ResultScreen } from './shell/ResultScreen'
@@ -81,6 +82,14 @@ export default function App() {
   const closeControls = useCallback(() => showControls(false), [])
 
   useWindowListeners()
+  // Playtest shortcut: open the configured Adventure node once the game has loaded.
+  const testStarted = useRef(false)
+  useEffect(() => {
+    if (!boot.ready || !testTools.startNode || testStarted.current) return
+    testStarted.current = true
+    setStoryRun({ nodeId: testTools.startNode, attempt: 1 })
+    navigate('adventure-run')
+  }, [boot.ready])
   useMusic(!boot.ready || screen === 'fight' ? null : screen === 'adventure-run' ? storyMusic : MENU_MUSIC)
   useMenuKeyboard({
     enabled: !fullScreen(screen), body, page: screen + boot.ready,

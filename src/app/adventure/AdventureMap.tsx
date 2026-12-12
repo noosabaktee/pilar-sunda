@@ -4,6 +4,7 @@ import { adventure, type Chapter, type NodeKind, type StoryNode } from '../../co
 import { assetUrl } from '../../game/contracts'
 import { Back, Coin, ItemIcon, Portrait } from '../arcade'
 import { commit, repository, useProfile } from '../profileStore'
+import { testTools } from '../testTools'
 import { Stars } from './Stars'
 
 const KIND_LABEL: Record<NodeKind, string> = { lembur: 'Lembur', tarung: 'Tarung', ujian: 'Ujian', rentetan: 'Rentetan', bos: 'Bos' }
@@ -59,7 +60,7 @@ function Routes({ progress }: { progress: AdventureProgress }) {
 
 function ChapterSign({ chapter }: { chapter: Chapter }) {
   const progress = useProfile(s => s.profile.adventure)
-  const open = chapterOpen(adventure, progress, chapter.id)
+  const open = chapterOpen(adventure, progress, chapter.id) || (testTools.unlockAll && chapter.available)
   const fights = chapter.nodes.filter(isFight)
   const stars = fights.reduce((total, n) => total + starCount(progress.nodes[n.id]), 0)
   const status = !chapter.available ? 'Segera hadir' : open ? `${stars}/${fights.length * 3} bintang` : 'Terkunci'
@@ -74,7 +75,7 @@ function ChapterSign({ chapter }: { chapter: Chapter }) {
 function NodeMarker({ chapter, node, next, select }: { chapter: Chapter; node: StoryNode; next: boolean; select(id: string): void }) {
   const profile = useProfile(s => s.profile)
   const record = profile.adventure.nodes[node.id]
-  const reachable = nodeOpen(adventure, profile.adventure, node.id)
+  const reachable = nodeOpen(adventure, profile.adventure, node.id) || testTools.unlockAll
   const icon = reachable ? KIND_ICON[node.kind] : 'lock'
   return <button className={'map-node ' + node.kind + (record?.clear ? ' cleared' : '') + (next ? ' next' : '')} style={at(node.map)}
     disabled={!reachable} onClick={() => select(node.id)} aria-label={`${KIND_LABEL[node.kind]}: ${node.name}${reachable ? '' : ' (terkunci)'}`}>

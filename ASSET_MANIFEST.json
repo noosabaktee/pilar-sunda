@@ -45,6 +45,11 @@
       "sha256": "0e5903d9e74346d2768b4efb05d94f7d24ed29ab5f9944c7f654cf5232d67b0d"
     },
     {
+      "path": "audio/bgm/KO.mp3",
+      "bytes": 52224,
+      "sha256": "c86ee6aedffad3046462facefb2640e4146474c4a2b6cf19192f0922061ed09e"
+    },
+    {
       "path": "audio/bgm/mendapatkan-kartu-fakta-dan-membaca.mp3",
       "bytes": 732672,
       "sha256": "e7f63a95b0fe03e85e6893704822674cbca035502640c6baff0db7928970a01d"

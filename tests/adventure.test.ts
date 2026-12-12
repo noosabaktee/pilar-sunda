@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import adventureData from '../content/adventure.json'
 import manifest from '../ASSET_MANIFEST.json'
 import { LemburWalk, TALK_RANGE } from '../src/adventure/lembur'
@@ -8,6 +8,7 @@ import {
 } from '../src/adventure/progress'
 import { SceneRunner, type Director, type Wait } from '../src/adventure/scene'
 import { storyFight, storyPlan } from '../src/app/adventure/storyFights'
+import { describeTestTools, readTestTools } from '../src/app/testTools'
 import { adventure, buildAdventure, type Step } from '../src/content/adventure'
 import { registry } from '../src/content/registry'
 import { CombatCore, type MatchConfig, type MatchStats } from '../src/core'
@@ -288,5 +289,28 @@ describe('story progress in the profile', () => {
     const { profile } = await repo.load()
     expect(profile.adventure.relics).toEqual(['kujang-pilar'])
     expect((await repo.markAdventureIntroSeen()).profile.adventure.introSeen).toBe(true)
+  })
+})
+
+describe('playtest shortcuts', () => {
+  it('stay off without the master switch, whatever else is set', () => {
+    const tools = readTestTools({ VITE_TEST_NODE: 'babak1-5', VITE_TEST_UNLOCK_ALL: 'true', VITE_TEST_ENEMY_HP: '1', VITE_TEST_SKIP_SCENES: 'true' })
+    expect(tools).toEqual({ enabled: false, startNode: null, unlockAll: false, enemyHp: null, skipScenes: false })
+    expect(describeTestTools(tools)).toEqual([])
+  })
+
+  it('read a start node, unlock, enemy HP and scene skipping when switched on', () => {
+    const tools = readTestTools({ VITE_TEST_TOOLS: 'true', VITE_TEST_NODE: ' babak1-5 ', VITE_TEST_UNLOCK_ALL: '1', VITE_TEST_ENEMY_HP: '1', VITE_TEST_SKIP_SCENES: 'true' })
+    expect(tools).toEqual({ enabled: true, startNode: 'babak1-5', unlockAll: true, enemyHp: 1, skipScenes: true })
+    expect(describeTestTools(tools)).toEqual(['mulai: babak1-5', 'semua titik terbuka', 'HP musuh 1', 'tanpa adegan'])
+  })
+
+  it('ignore an unknown node and an invalid HP', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    const tools = readTestTools({ VITE_TEST_TOOLS: 'true', VITE_TEST_NODE: 'babak9-9', VITE_TEST_ENEMY_HP: '0.5' })
+    expect(tools.startNode).toBeNull()
+    expect(tools.enemyHp).toBeNull()
+    expect(warn).toHaveBeenCalledOnce()
+    warn.mockRestore()
   })
 })

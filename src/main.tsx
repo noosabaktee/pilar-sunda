@@ -13,6 +13,6 @@ function Failure() {
 }
 registerServiceWorker()
 const root = createRoot(document.getElementById('root')!)
-void import('./app/App').then(({default: App}) => {
-  root.render(<StrictMode><StartupBoundary><App/></StartupBoundary></StrictMode>)
+void Promise.all([import('./app/App'), import('./app/TestBadge')]).then(([{default: App}, {default: TestBadge}]) => {
+  root.render(<StrictMode><StartupBoundary><App/><TestBadge/></StartupBoundary></StrictMode>)
 }).catch(() => root.render(<Failure/>))

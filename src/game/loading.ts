@@ -42,11 +42,13 @@ export function queueSkinSheets(scene: Phaser.Scene, skin: Skin): string | null 
 
 /** The spoken three-two-one-fight call that opens every round (user-supplied). */
 export const ROUND_CALL = { key: 'round_call', file: 'audio/bgm/hitungan-fight.mp3' } as const
+/** The knockout call (user-supplied, ~1.6 s). */
+export const KO_CALL = { key: 'ko_call', file: 'audio/bgm/KO.mp3' } as const
 
-/** Every bundled sound effect, keyed by its file name without folder or extension, plus the round call. */
+/** Every bundled sound effect, keyed by its file name without folder or extension, plus the round and KO calls. */
 export function queueSoundEffects(load: Phaser.Loader.LoaderPlugin) {
   for (const file of manifest.files) {
     if (file.path.startsWith('audio/sfx/')) load.audio(file.path.slice(10, -4), assetUrl(file.path))
   }
-  load.audio(ROUND_CALL.key, assetUrl(ROUND_CALL.file))
+  for (const call of [ROUND_CALL, KO_CALL]) load.audio(call.key, assetUrl(call.file))
 }

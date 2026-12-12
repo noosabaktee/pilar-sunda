@@ -385,3 +385,6 @@ select {cursor:pointer;background:#252923;color:var(--cream);border:1px solid #5
 .star-list li::before {content:'☆ ';color:#6c6a59}.star-list li.met::before {content:'★ ';color:#ffd36b}
 .relic-award b,.adventure-card .award b,.chapter-done {color:var(--gold)}
 .adventure-card .stars {font-size:28px}
+/* Playtest badge (VITE_TEST_TOOLS) */
+.test-badge {position:fixed;left:8px;bottom:8px;z-index:1000;padding:4px 8px;background:#a8322a;color:#fff6e0;font:700 11px var(--mono);letter-spacing:.05em;border:2px solid #fff6e0;box-shadow:2px 2px #0e0d10;pointer-events:none}
+.test-note {color:#ffb59a}

@@ -6,3 +6,5 @@ playwright-report/
 .codebase-memory/
 .vite/
 __pycache__/
+# Local playtest settings (see .env.example)
+*.local

@@ -4,7 +4,7 @@ import { HUD_FACE } from '../content/schemas'
 import { Rules, type CombatCore, type CombatEvent, type FighterView, type ReadonlyView } from '../core'
 import { attackFrame, type AnimationSet, type AnimationStrip } from './animation'
 import type { GameSettings, MatchConfig, MatchDecor } from './contracts'
-import { ROUND_CALL, textureKey } from './loading'
+import { KO_CALL, ROUND_CALL, textureKey } from './loading'
 import { downsampleBox } from './pixels'
 
 export { textureKey } from './loading'
@@ -154,7 +154,9 @@ export class ArenaPresentation {
         const taunts = registry.fighter(fighter.id).taunts
         return this.say(taunts[(this.core.state.round - 1) % taunts.length])
       }
-      case 'ko': return this.sound('ko')
+      case 'ko':
+        this.call(KO_CALL.key, 'ko')
+        return
       case 'roundEnd':
         this.roundBanner = event.text ?? (this.core.state.seconds === 0 ? 'WAKTU HABIS' : 'K.O.')
         if (event.player === 0 && this.decor?.possessed && !this.possessedShown) return this.possess(this.decor.possessed)
@@ -218,16 +220,23 @@ export class ArenaPresentation {
 
   /** Starts the spoken countdown, or falls back to the synthesised tick when it is muted or missing. */
   private callRound() {
-    const { mute, sfx, master } = this.settings
     this.roundCall?.stop()
-    this.roundCall = null
-    if (mute || !sfx || !master) return
-    if (!this.scene.cache.audio.exists(ROUND_CALL.key)) return this.sound('countdown')
-    const call = this.scene.sound.add(ROUND_CALL.key, { volume: master * sfx })
-    call.once(Phaser.Sound.Events.COMPLETE, () => call.destroy())
-    call.play()
-    this.roundCall = call
+    this.roundCall = this.call(ROUND_CALL.key, 'countdown')
     this.roundCallTick = this.core.state.tick
+  }
+
+  /**
+   * Plays a spoken call once, outside the effect cap so it is never dropped, or
+   * the synthesised fallback when the call did not load. Returns the call's sound.
+   */
+  private call(key: string, fallback: string): Phaser.Sound.BaseSound | null {
+    const { mute, sfx, master } = this.settings
+    if (mute || !sfx || !master) return null
+    if (!this.scene.cache.audio.exists(key)) { this.sound(fallback); return null }
+    const sound = this.scene.sound.add(key, { volume: master * sfx })
+    sound.once(Phaser.Sound.Events.COMPLETE, () => sound.destroy())
+    sound.play()
+    return sound
   }
 
   sound(id: string) {
