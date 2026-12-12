@@ -1,0 +1,32 @@
+.story-line {
+  position: absolute; z-index: 3; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(760px, calc(100% - 24px)); display: flex; gap: 14px; align-items: stretch;
+  padding: 12px 16px; background: #1c1a21f2; border: 2px solid var(--arena-gold); box-shadow: 4px 4px #0f0d12; cursor: pointer;
+}
+.story-line.narration { top: 50%; bottom: auto; transform: translate(-50%, -50%); justify-content: center; text-align: center; background: #120f16e6; border-color: #b9a27a }
+.story-line.narration p { font-style: italic; font-size: 16px; color: #ffefc4 }
+.story-portrait { position: relative; flex: 0 0 auto; width: 104px; aspect-ratio: 208/154; align-self: center }
+.story-portrait img, .story-portrait i { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
+.story-portrait i { mix-blend-mode: multiply; mask-size: 100% 100%; -webkit-mask-size: 100% 100% }
+.story-text { display: grid; gap: 4px; min-width: 0; flex: 1 }
+.story-text b { color: var(--arena-gold); font-size: 13px; letter-spacing: .08em; text-transform: uppercase }
+.story-text p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--arena-text) }
+.story-text p span { opacity: 0; animation: story-char .01s linear forwards }
+.story-text small { justify-self: end; color: #b9a98c; font-size: 11px }
+@keyframes story-char { to { opacity: 1 } }
+
+.story-prompt {
+  position: absolute; z-index: 3; left: 50%; top: 58px; transform: translateX(-50%); margin: 0;
+  max-width: calc(100% - 24px); padding: 7px 12px; font-size: 13px; background: #1c1a21e6; border: 1px solid #8e7960; text-align: center;
+}
+.story-pad { position: absolute; z-index: 3; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); display: flex; gap: 6px; pointer-events: none }
+.story-pad button { pointer-events: auto; touch-action: none; user-select: none; min-width: 52px; min-height: 44px; font-size: 16px; -webkit-tap-highlight-color: transparent }
+.story-pad .story-talk { margin-left: auto; min-width: 92px }
+
+@media (max-width: 700px) {
+  .story-portrait { width: 72px }
+  .story-text p { font-size: 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-text p span { animation: none; opacity: 1 }
+}

@@ -1,6 +1,8 @@
 import type { Fighter, Skin, Stage } from '../content/schemas'
 
-export type Mode = 'quick' | 'versus' | 'training'
+export type Mode = 'quick' | 'versus' | 'training' | 'adventure'
+/** Modes in which the CPU controls the second fighter. */
+export const cpuControlsP2 = (mode: Mode) => mode === 'quick' || mode === 'adventure'
 export type Difficulty = 'easy' | 'normal' | 'hard'
 export type Player = 0 | 1
 export type Facing = -1 | 1
@@ -28,8 +30,23 @@ export interface MatchConfig {
   difficulty: Difficulty
   roundSeconds?: number
   bestOf?: number
+  /** Health at the start of round one, capped at the fighter's maximum. Story gauntlets carry damage between fights. */
+  startHp?: { p1?: number; p2?: number }
 }
-export interface MatchResult { matchId: string; winner: 1 | 2 | 'draw'; rounds: [number, number]; reason: 'ko' | 'timeout' }
+/** Per-match tallies indexed by player, used by story challenges. */
+export interface MatchStats {
+  hitsTaken: [number, number]
+  projectileHitsTaken: [number, number]
+  perfectBlocks: [number, number]
+  /** Simulated fight ticks (60 per second), excluding intros, round breaks and hitstop. */
+  fightTicks: number
+  /** Health when the match ended. */
+  hp: [number, number]
+  maxHp: [number, number]
+}
+export interface MatchResult {
+  matchId: string; winner: 1 | 2 | 'draw'; rounds: [number, number]; reason: 'ko' | 'timeout'; stats: MatchStats
+}
 
 /**
  * Training dummy behaviour. `record` hands Player 1's controls to the dummy and

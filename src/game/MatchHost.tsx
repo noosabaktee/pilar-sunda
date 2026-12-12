@@ -1,24 +1,33 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { registry } from '../content/registry'
-import type { CompletedMatch, GameSettings, MatchConfig, TrainingOptions } from './contracts'
+import type { CompletedMatch, GameSettings, MatchConfig, MatchDecor, TrainingOptions } from './contracts'
 import { CommandList } from './match/CommandList'
 import { TrainingPanel } from './match/TrainingPanel'
 import { useArenaSession, type Panel } from './match/useArenaSession'
 import { TouchControls } from './TouchControls'
 import './arena.css'
 
-interface Props { config: MatchConfig; settings: GameSettings; onResult: (value: CompletedMatch) => void; onQuit: () => void }
+interface Props {
+  config: MatchConfig
+  settings: GameSettings
+  onResult: (value: CompletedMatch) => void
+  onQuit: () => void
+  /** Story fights: enemy name, tint and toolbar title. */
+  decor?: MatchDecor
+  /** Replaces the quit warning, which otherwise mentions forfeited coins. */
+  quitNote?: string
+}
 
 const TRAINING_DEFAULTS: TrainingOptions = { dummy: 'idle', refillHp: true, refillMeter: true, debug: false }
-const MODE_LABEL = { quick: 'QUICK FIGHT', versus: 'LOCAL VERSUS', training: 'TRAINING' } as const
+const MODE_LABEL = { quick: 'QUICK FIGHT', versus: 'LOCAL VERSUS', training: 'TRAINING', adventure: 'ADVENTURE' } as const
 const PANEL_TITLE: Record<Exclude<Panel, null>, string> = {
   pause: 'Jeda', commands: 'Daftar jurus', training: 'Pengaturan latihan', quit: 'Keluar dari arena?',
 }
 
 /** Hosts one match: toolbar, Phaser surface, touch controls and the pause/training dialogs. */
-export default function MatchHost({ config, settings, onResult, onQuit }: Props) {
+export default function MatchHost({ config, settings, onResult, onQuit, decor, quitNote }: Props) {
   const [training, setTraining] = useState(TRAINING_DEFAULTS)
-  const session = useArenaSession(config, settings, onResult, training)
+  const session = useArenaSession(config, settings, onResult, training, decor)
   const { ready, panel, portrait, showPanel } = session
   const dialog = useRef<HTMLDialogElement>(null)
   const needsDialog = ready && (Boolean(panel) || portrait)
@@ -36,7 +45,7 @@ export default function MatchHost({ config, settings, onResult, onQuit }: Props)
 
   return <main className={'arena-shell' + (settings.crt ? ' arena-crt' : '')} style={{ '--touch-scale': settings.touchScale } as CSSProperties}>
     <header className="arena-toolbar">
-      <div><span className="arena-mode">{MODE_LABEL[config.mode]}</span><span className="arena-place">{registry.stage(config.stageId).name.split(' — ')[0]}</span></div>
+      <div><span className="arena-mode">{decor?.title ?? MODE_LABEL[config.mode]}</span><span className="arena-place">{registry.stage(config.stageId).name.split(' — ')[0]}</span></div>
       <nav aria-label="Menu pertandingan">
         {isTraining && <button disabled={!ready} onClick={() => showPanel('training')}>Latihan</button>}
         <button disabled={!ready} onClick={() => showPanel('commands')}>Jurus</button>
@@ -68,7 +77,7 @@ export default function MatchHost({ config, settings, onResult, onQuit }: Props)
             ? <TrainingPanel options={training} onChange={setTraining}
               onReset={() => { session.game.current?.reset(); showPanel(null) }} onClose={() => showPanel(null)}/>
             : panel === 'quit'
-              ? <><p>Pertandingan ini berakhir tanpa hadiah.</p><button onClick={() => showPanel('pause')}>Batal</button><button onClick={onQuit}>Ya, keluar</button></>
+              ? <><p>{quitNote ?? 'Pertandingan ini berakhir tanpa hadiah.'}</p><button onClick={() => showPanel('pause')}>Batal</button><button onClick={onQuit}>Ya, keluar</button></>
               : <PauseMenu training={isTraining} show={showPanel}/>}
     </dialog>
   </main>

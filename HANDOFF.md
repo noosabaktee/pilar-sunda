@@ -2,32 +2,78 @@
 
 Updated 12 December 2026, Asia/Jakarta. The game runs in the extracted repository root. No Git history was supplied. The starter specification, original README instructions, initial preview and original character files have been preserved.
 
-## Gameplay and maintainability revision · 12 December
-
-The user asked to fix every gameplay/design and technical weakness found in the analysis and to keep the code maintainable. Nothing has been committed.
-
-| Weakness | Change | Status |
-| --- | --- | --- |
-| Shallow CPU | `src/core/cpu/`: delayed perception ring, data-driven `MoveBook`, plan runner with hit-confirm, difficulty profiles. Guards by height, techs throws, anti-airs, punishes recovery within the opening, breaks guard, zones, jumps in and dashes. The old `src/core/ai.ts` was removed. | Done; unit-tested (hard beats easy, determinism, tactic variety, classification). Human play-feel not measured. |
-| Prabu had one route | Cakar Karaton (230), Gelombang Raja (389), Pamungkas Pakuan (352) added with measured damage. | Done; tested. |
-| Shared English normals | Per-fighter Indonesian/Sundanese names and frame data for Zeus and Prabu; KDM numbers kept. | Done. |
-| Barrage ≈ Maung Rush | KDM special3 150→200 (Barrage 189→223); Prabu special3 155→190. | Done. |
-| 400-coin technique dominant | Kombo tier costs 30 meter; cost shown on cards. | Done; tested. |
-| Shared fight.wav | Original stdlib-synthesised `audio/bgm/olympus.wav` (`tools/generate_olympus_bgm.py`, seed 1907, ~34 s loop). | Done; listening test by the user still pending. |
-| No record/playback or frame data | Training dummy record (10 s, facing-relative) / playback / CPU; frame data in the move list and a live readout; `advantage` on hit/block events. | Done; tested. |
-| Core coupled to registry | `new CombatCore(config, content)`; constants in `src/core/rules.ts`. | Done. |
-| Hardcoded move IDs | Move contract in `src/core/moves.ts`, enforced by the registry. | Done; tested. |
-| HUD face crop | `skin.hudFace` in content plus box-filter downsample (`src/game/pixels.ts`). | Done; unit-tested. Visual check only in automated browser captures. |
-| Bundle/offline | Service worker plugin and arena prefetch from fighter selection. Phaser stays ~332 kB gzip (engine size, not reducible without replacing Phaser). | Done; offline e2e below. |
-| Dense React | `App.tsx` split into `shell/*`, `useBoot`, `useMenuKeyboard`, `matchSetup`; `Selection`, `Inventory`, `Settings` split into small components. Labels unchanged. `arcade.tsx` was left as is. | Done. |
-| Mobile Local Versus | Two compact touch clusters (P1 left, P2 right). | Done in emulation; **physical devices still untested**. |
-
-Content workflow: edit `tools/generate_content.py`, run it, then `python tools/build_manifest.py`, `npm run validate:assets` and `npm test`. [Balance](docs/BALANCE.md) · [Combat notes](docs/COMBAT_SYSTEM.md) · [Module map](docs/TECHNICAL_ARCHITECTURE.md)
-
-Verification on this revision: `npm run typecheck` and `npm run lint` passed; `npm test` **87 passed** (3 files, including the new `tests/systems.test.ts`); `npm run build` passed (run from PowerShell — under Git Bash the lowercase `c:` working directory makes Vite's HTML proxy fail, unrelated to the code); `npm run validate:assets` **254 assets PASS**. `npx playwright test` **19 of 19 browser scenarios passed in 4.6 minutes**, including the new offline launch (`tests/e2e/offline.spec.ts`) and the move-list check using the new names Peupeuh Gancang / Gebug Maung. Codebase Memory re-indexed after the work (fast mode, 1,509 nodes, 4,381 edges).
-
-Open items not fixable in code: the user still needs to review the KDM costumes "Dinas Gubernur" and "Loreng TNI" and the super name "MODARR SIA!!!" against AGENTS.md (a real sitting official, no political or endorsement content) and to verify rights before any public release. Physical iOS/Android, controller hardware and real-device FPS remain unverified.
-
+## Seragam Linmas costume | 12 December 2026
+
+KDM now wears a sage-green buttoned shirt with flap pockets, epaulettes, navy undershirt and yellow LINMAS tab. The bust and three original pose sheets were edited using the user's uniform photograph as a clothing reference. Broad folds replace the traced camouflage lines of the previous recolour. The existing costume ID, 500-coin price and single shared portrait still serve existing saves and every screen.
+
+Verification passed the production build, strict typecheck, lint, 87 unit tests, 19 Chromium scenarios (7.3 minutes) and all 254 asset validations. The desktop and emulated landscape phone captures show the updated outfit in Training. [Browser captures](docs/QA.md)
+
+Rebuild the current source sheets with `python tools/pack_fighters.py --fighter kdm --pack --check`, then `python tools/build_manifest.py`. The old recolour utility now writes only into the art archive. The comparison shows the actual shipped portrait and idle at game scale. [Before and after](references/review/kdm-linmas-comparison.png) | [All states](references/review/kdm-all-states.png) | [Provenance](references/ART_LOG.md)
+
+Claude review, same day: the medium punch impact cel showed a green face and hands, and some movement cels lost part of the skin tone. The masters were correct; median-cut quantisation to 58 colours merged the small skin areas into the broad sage gradients. `tools/pack_fighters.py` now uses max-coverage quantisation for `kdm:wengi-pajajaran` only (`QUANTIZER`), which measured 0–1% skin-pixel loss against 13–76% before. The other KDM costumes were repacked byte-identical. Pack check, manifest and asset validation passed afterwards.
+
+**User approval, 12 December 2026:** after the quantisation fix the user confirmed the Seragam Linmas costume ("linmas sudah sesuai"). This is the user's visual approval of the costume; no separate likeness test was run because the face is unchanged.
+
+
+
+## Adventure mode, Phase 1 (Prolog and Babak I) · 12 December
+
+The Adventure card on the home screen is enabled. It opens the **Lima Pilar** map, preceded once by the fiction disclaimer. Phase 1 ships the Prolog (KDM, night, two nodes) and Babak I (Prabu Siliwangi, five nodes: lembur, tarung, ujian, rentetan, bos; relic Kujang Pilar). Babak II, Babak III and the final chapter appear as "Segera hadir". The story follows [docs/ADVENTURE_STORY.md](docs/ADVENTURE_STORY.md); its approved Sundanese lines are used verbatim.
+
+| Part | Where |
+| --- | --- |
+| Story data (enemies, scenes, chapters, fact card, music), validated against fighters, costumes, animations, sounds and the manifest at boot | `content/adventure.json`, `src/content/adventureSchema.ts`, `src/content/adventure.ts` |
+| Pure rules: stars, unlocks, verdict and rewards; cutscene timing; lembur walking | `src/adventure/progress.ts`, `scene.ts`, `lembur.ts` |
+| Core additions | mode `adventure` (CPU plays P2), `MatchConfig.startHp` for gauntlets, `MatchResult.stats` (hits, projectile hits, perfect blocks, ticks, HP) |
+| Cutscene and walk stage (one Phaser game, shared disposal gate with the arena) | `src/game/story/*`, `src/game/phaserGate.ts`, `src/game/loading.ts` |
+| Story fights re-use the arena with presentation-only dressing (enemy name, tint, possession on Senapati) | `MatchDecor` in `src/game/contracts.ts`, `src/game/presentation.ts` |
+| Screens: map, node runner (scenes, tutorial, fights, retry, fact card, summary) | `src/app/adventure/*` |
+| Save | additive `profile.adventure` (no schema bump); `settleAdventure` is idempotent per run and pays the first-clear reward and the 50-coin bonus once each |
+
+**Revision after the user's review (same day).**
+- The map is now a painted world map instead of a list of chapter cards. `tools/generate_adventure_map.py` paints an original, seeded 320×180 pixel map (`public/assets/ui/adventure-map.png`): coasts, the mountain ring around the city basin, Gunung Batu Rengat, Leuweung Sagara, rice terraces, rivers, Karaton Pakuan Pasir with its alun-alun, the split gate, the border watchtower and Kota Kembang Anyar with Gedong Jangkung. Node markers, route lines and chapter signs are HTML/SVG over it, positioned by the new `map` field (percent) on every node and chapter in the content. The next node carries the chapter hero's portrait. Below 900 px of map width the node names hide.
+- A chapter is played through without returning to the map: the summary after a cleared node offers **Lanjut: <next node>** (and "Kembali ke peta" as the secondary choice). After the chapter's last node the summary says the chapter is finished and leads back to the map.
+- `hitungan-fight.mp3` now replaces the countdown in **every** fight. Decoding it showed four calls at about 0.1, 1.15, 2.05 and 2.95 s (read as three, two, one, fight). `Rules.introTicks` went from 90 to 180 ticks so the fight starts on the last call; the banner shows "RONDE n" and then 3, 2, 1 at `Rules.countdownTicks`. A skipped intro cuts the call and plays the short `fight_start` cue; when the MP3 is missing the old synthesised `countdown` tick is used. The user has not yet listened to the timing in game.
+- The user approved the three new Sundanese lines and asked that the music follow the file names, which matches the current mapping.
+
+Music: the user added eight MP3s to `public/assets/audio/bgm/` during this session. Seven are wired into Adventure through the content's music catalog: `daily` (pasar malam, karaton, walks), `menegangkan` (before fights, tutorial), `kesedihan` (wangsit, Senapati's regret, lost fight), `keceriaan` (wins, pillars, summary), `mendapatkan-kartu-fakta-dan-membaca` (fact card), and the one-shot cues `mendengar-kabar-buruk` and `kedatangan-boss`, which duck the background track. A skipped scene still applies its final mood. `hitungan-fight.mp3` is the round call in every fight (see the revision above). The menu player became one track-based player (`setMusic`, `playSting` in `src/game/audio.ts`).
+
+Verification: typecheck and lint clean; `npm test` **116 passed** (4 files; `tests/adventure.test.ts` covers catalog validation including music, the scene runner, walking, verdicts, rewards, story fight setup, core `startHp` and stats, save migration and idempotent settlement); `npm run build` passed (PowerShell); `npm run validate:assets` **263 assets PASS**; `npx playwright test` **20 of 20 passed in 5.8 minutes** after the revision, including `tests/e2e/adventure.spec.ts` (disclaimer, painted map, lembur walk and talk, +30 coins, **Lanjut** straight into the tutorial node, scene skip, tutorial, story fight, quit warning, music per screen). A temporary capture (deleted) checked the map at 1280×720 and 844×390 and the 3‑2‑1 banner in Quick Fight. A temporary visual tour (deleted afterwards) checked the crack, wangsit, pillars, forest, Senapati close-up and the karaton walk; it led to darker night grading, mid-tone citizens, a wider talking distance, "!" markers over people and a "LANJUT ▶" exit sign. [Map](docs/qa/adventure-map.png) · [Walk](docs/qa/adventure-lembur.png) · [Fight](docs/qa/adventure-fight.png)
+
+Open items, not done:
+- **Enemy art is placeholder.** Admin Judol is a tinted Zeus, the Kala soldiers and Senapati Kalamerta are tinted Prabu "Senapati", the Pemanah is a tinted Zeus "Storm King" (`"art": "placeholder"` in the content). Citizens and NPCs also borrow tinted roster sprites. Own sprites and portraits are needed.
+- The fact card figure (41.000 anak, PPATK 2024) is marked `verified: false` and says so on screen. Check the official source before release.
+- The winning path (outro scenes, possession effect, fact card, relic award) is covered by unit tests and the visual tour, but no e2e test wins a story fight against the CPU.
+- Licence of the user-supplied MP3s (Adventure music and the round call) is not recorded; confirm before public release. A listening check of the round-call timing and the cue placement is pending.
+- Babak II, Babak III and the final chapter are designed but not built.
+
+
+## Gameplay and maintainability revision · 12 December
+
+The user asked to fix every gameplay/design and technical weakness found in the analysis and to keep the code maintainable. Nothing has been committed.
+
+| Weakness | Change | Status |
+| --- | --- | --- |
+| Shallow CPU | `src/core/cpu/`: delayed perception ring, data-driven `MoveBook`, plan runner with hit-confirm, difficulty profiles. Guards by height, techs throws, anti-airs, punishes recovery within the opening, breaks guard, zones, jumps in and dashes. The old `src/core/ai.ts` was removed. | Done; unit-tested (hard beats easy, determinism, tactic variety, classification). Human play-feel not measured. |
+| Prabu had one route | Cakar Karaton (230), Gelombang Raja (389), Pamungkas Pakuan (352) added with measured damage. | Done; tested. |
+| Shared English normals | Per-fighter Indonesian/Sundanese names and frame data for Zeus and Prabu; KDM numbers kept. | Done. |
+| Barrage ≈ Maung Rush | KDM special3 150→200 (Barrage 189→223); Prabu special3 155→190. | Done. |
+| 400-coin technique dominant | Kombo tier costs 30 meter; cost shown on cards. | Done; tested. |
+| Shared fight.wav | Original stdlib-synthesised `audio/bgm/olympus.wav` (`tools/generate_olympus_bgm.py`, seed 1907, ~34 s loop). | Done; listening test by the user still pending. |
+| No record/playback or frame data | Training dummy record (10 s, facing-relative) / playback / CPU; frame data in the move list and a live readout; `advantage` on hit/block events. | Done; tested. |
+| Core coupled to registry | `new CombatCore(config, content)`; constants in `src/core/rules.ts`. | Done. |
+| Hardcoded move IDs | Move contract in `src/core/moves.ts`, enforced by the registry. | Done; tested. |
+| HUD face crop | `skin.hudFace` in content plus box-filter downsample (`src/game/pixels.ts`). | Done; unit-tested. Visual check only in automated browser captures. |
+| Bundle/offline | Service worker plugin and arena prefetch from fighter selection. Phaser stays ~332 kB gzip (engine size, not reducible without replacing Phaser). | Done; offline e2e below. |
+| Dense React | `App.tsx` split into `shell/*`, `useBoot`, `useMenuKeyboard`, `matchSetup`; `Selection`, `Inventory`, `Settings` split into small components. Labels unchanged. `arcade.tsx` was left as is. | Done. |
+| Mobile Local Versus | Two compact touch clusters (P1 left, P2 right). | Done in emulation; **physical devices still untested**. |
+
+Content workflow: edit `tools/generate_content.py`, run it, then `python tools/build_manifest.py`, `npm run validate:assets` and `npm test`. [Balance](docs/BALANCE.md) · [Combat notes](docs/COMBAT_SYSTEM.md) · [Module map](docs/TECHNICAL_ARCHITECTURE.md)
+
+Verification on this revision: `npm run typecheck` and `npm run lint` passed; `npm test` **87 passed** (3 files, including the new `tests/systems.test.ts`); `npm run build` passed (run from PowerShell — under Git Bash the lowercase `c:` working directory makes Vite's HTML proxy fail, unrelated to the code); `npm run validate:assets` **254 assets PASS**. `npx playwright test` **19 of 19 browser scenarios passed in 4.6 minutes**, including the new offline launch (`tests/e2e/offline.spec.ts`) and the move-list check using the new names Peupeuh Gancang / Gebug Maung. Codebase Memory re-indexed after the work (fast mode, 1,509 nodes, 4,381 edges).
+
+Open items not fixable in code: the user still needs to review the KDM costume "Dinas Gubernur" and the super name "MODARR SIA!!!" against AGENTS.md (a real sitting official, no political or endorsement content) and to verify rights before any public release. Physical iOS/Android, controller hardware and real-device FPS remain unverified.
+
 ## Implemented milestones
 
 | Milestone | Implementation and evidence |
@@ -35,7 +81,7 @@ Open items not fixable in code: the user still needs to review the KDM costumes 
 | M1 · Scaffold | Vite, React, Tailwind, Zustand, Zod, Phaser, Vitest and Playwright are pinned with a lockfile. The content registry validates stable IDs, costumes, assets, hit intervals, cancels and combo references at boot. |
 | M2 · Simulation | One 60 Hz, seeded, engine-independent core drives two fighters. Startup, active frames, recovery, hitstop, defense, throws, buffs, projectiles, targeted strikes, juggle cap, rounds and CPU difficulty have command-driven tests. All eight named routes have verified damage and hit counts. [Balance evidence](docs/BALANCE.md) |
 | M3 · Arena | One Phaser host renders the 640×360 five-layer arena, registered sprite strips, HUD, pooled effects, confirmed super cut-ins and reduced-motion subtitles. Keyboard, touch and two standard controller slots feed the same simulation. Blur, rotation and scene teardown clear input. |
-| M4 · Screens and economy | Indonesian menus connect fighter/stage selection, VS, single-player and local two-player fights, training, results, rematch, settings, collection and shop. Purchases and match rewards use the versioned local repository with recovery and bounded receipts. Adventure is visibly locked. |
+| M4 · Screens and economy | Indonesian menus connect fighter/stage selection, VS, single-player and local two-player fights, training, results, rematch, settings, collection and shop. Purchases and match rewards use the versioned local repository with recovery and bounded receipts. Adventure was locked at this milestone; Phase 1 opened on 12 December (see above). |
 | M5 · Presentation and QA | All eight costumes use production sprites and matching portraits. Desktop and landscape browser evidence covers the menu, fighters, VS, active arena, super, results and shop. The mobile result fits the score, currency award and rematch controls on the same screen. [QA record and captures](docs/QA.md) |
 
 ## Independent fighter selection
@@ -77,7 +123,7 @@ The technique revision passed strict TypeScript, lint, 56 unit tests, Vite produ
 
 ## Costume and HUD revision
 
-KDM now wears Dinas Gubernur or Loreng TNI alongside Pangsi Putih. Zeus now has Hoplites Perunggu and Jubah Badai alongside Olympian Gold. Both paid slots retain their original IDs and prices for existing saves. The packer reads a chest portrait and three edited pose sheets per alternate outfit from the corresponding reference folder. Combat uses the registered animation timing and simulation geometry. The HUD samples a face crop of the selection texture once per skin. The selected KDM master remains the source for Pangsi Putih. [Packed costume comparison](references/review/costumes.png) · [Live HUD capture](docs/qa/kdm-hud.png)
+KDM now wears Dinas Gubernur or Seragam Linmas (formerly Loreng TNI, see the 12 December costume note) alongside Pangsi Putih. Zeus now has Hoplites Perunggu and Jubah Badai alongside Olympian Gold. Both paid slots retain their original IDs and prices for existing saves. The packer reads a chest portrait and three edited pose sheets per alternate outfit from the corresponding reference folder. Combat uses the registered animation timing and simulation geometry. The HUD samples a face crop of the selection texture once per skin. The selected KDM master remains the source for Pangsi Putih. [Packed costume comparison](references/review/costumes.png) · [Live HUD capture](docs/qa/kdm-hud.png)
 
 ## December 10 revision
 

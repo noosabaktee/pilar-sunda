@@ -1,11 +1,11 @@
 import Phaser from 'phaser'
-import manifest from '../../ASSET_MANIFEST.json'
 import { registry } from '../content/registry'
 import { CombatCore } from '../core'
-import { assetUrl, type CompletedMatch, type GameSettings, type MatchConfig, type TrainingOptions } from './contracts'
+import { assetUrl, type CompletedMatch, type GameSettings, type MatchConfig, type MatchDecor, type TrainingOptions } from './contracts'
 import { ArenaInput } from './input'
-import { ArenaPresentation, fxKinds, textureKey } from './presentation'
-import type { AnimationSet } from './animation'
+import { queueSkinMetadata, queueSkinSheets, queueSoundEffects } from './loading'
+import { disposeGame, previousGameGone } from './phaserGate'
+import { ArenaPresentation, fxKinds } from './presentation'
 
 interface ArenaCallbacks {
   progress(value: number): void
@@ -25,10 +25,11 @@ export interface ArenaHandle {
   destroy(): void
 }
 
-/** StrictMode can remount a host before Phaser has finished its deferred destruction. */
-let previousDisposal: Promise<void> = Promise.resolve()
-export async function openArena(parent: HTMLElement, config: MatchConfig, settings: GameSettings, callbacks: ArenaCallbacks, signal: AbortSignal): Promise<ArenaHandle | null> {
-  await previousDisposal
+const pair = (value: readonly [number, number]): [number, number] => [value[0], value[1]]
+
+export async function openArena(parent: HTMLElement, config: MatchConfig, settings: GameSettings, callbacks: ArenaCallbacks,
+  signal: AbortSignal, decor?: MatchDecor): Promise<ArenaHandle | null> {
+  await previousGameGone()
   if (signal.aborted) return null
   const core = new CombatCore(config, registry)
   let debug = false
@@ -51,7 +52,7 @@ export async function openArena(parent: HTMLElement, config: MatchConfig, settin
     constructor() { super('boot') }
     preload() {
       this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, onError)
-      for (const skin of skins) this.load.json('meta:' + skin.id, assetUrl(skin.assetFolder + '/animations.json'))
+      queueSkinMetadata(this.load, skins)
     }
     create() { if (!failed && !disposed) this.scene.start('fight') }
   }
@@ -66,27 +67,16 @@ export async function openArena(parent: HTMLElement, config: MatchConfig, settin
       this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, onError)
       for (const layer of stage.layers) this.load.image(layer.file, assetUrl(layer.file))
       for (const skin of skins) {
-        const metadata: unknown = this.cache.json.get('meta:' + skin.id)
-        if (!metadata || typeof metadata !== 'object' || !('idle' in metadata)) { fail('Metadata animasi rusak: ' + skin.name); return }
-        for (const [name, info] of Object.entries(metadata as AnimationSet)) {
-          if (!info || !info.file || !info.frameWidth || !info.frameHeight || !info.frames || !Array.isArray(info.origin)) {
-            fail('Data animasi rusak: ' + name); return
-          }
-          this.load.spritesheet(textureKey(skin.id, name), assetUrl(skin.assetFolder + '/' + info.file), {
-            frameWidth: info.frameWidth, frameHeight: info.frameHeight, endFrame: info.frames - 1,
-          })
-        }
-        this.load.image(textureKey(skin.id, 'portrait'), assetUrl(skin.assetFolder + '/selection.png'))
+        const problem = queueSkinSheets(this, skin)
+        if (problem) { fail(problem); return }
       }
       for (const name of fxKinds) this.load.spritesheet('fx:' + name, assetUrl('effects/' + name + '.png'), { frameWidth: 96, frameHeight: 96 })
       this.load.audio('arena-music', assetUrl(stage.bgm))
-      for (const file of manifest.files) {
-        if (file.path.startsWith('audio/sfx/')) this.load.audio(file.path.slice(10, -4), assetUrl(file.path))
-      }
+      queueSoundEffects(this.load)
     }
     create() {
       if (failed || disposed) return
-      this.view = new ArenaPresentation(this, core, config, settings)
+      this.view = new ArenaPresentation(this, core, config, settings, decor)
       if (this.cache.audio.exists('arena-music')) {
         bgm = this.sound.add('arena-music', { loop: true, volume: settings.mute ? 0 : settings.master * settings.music })
         const play = () => { if (!disposed && !paused && !bgm?.isPlaying) bgm?.play() }
@@ -110,8 +100,12 @@ export async function openArena(parent: HTMLElement, config: MatchConfig, settin
             const result = core.state.result
             this.delivered = true
             input.setActive(false)
-            const complete: CompletedMatch = { ...result, rounds: [result.rounds[0], result.rounds[1]], roundCount: core.state.round,
-              mode: config.mode, p1: config.p1.fighterId, p2: config.p2.fighterId }
+            const complete: CompletedMatch = { ...result, rounds: pair(result.rounds), roundCount: core.state.round,
+              mode: config.mode, p1: config.p1.fighterId, p2: config.p2.fighterId, stats: {
+                hitsTaken: pair(result.stats.hitsTaken), projectileHitsTaken: pair(result.stats.projectileHitsTaken),
+                perfectBlocks: pair(result.stats.perfectBlocks), fightTicks: result.stats.fightTicks,
+                hp: pair(result.stats.hp), maxHp: pair(result.stats.maxHp),
+              } }
             queueMicrotask(() => { if (!disposed) callbacks.result(complete) })
             break
           }
@@ -124,7 +118,7 @@ export async function openArena(parent: HTMLElement, config: MatchConfig, settin
         const distance = Math.round(Math.abs(s.fighters[0].x - s.fighters[1].x))
         const phase = { intro:'Bersiap', fight:'Bertarung', roundEnd:'Akhir ronde', matchEnd:'Selesai' }[s.phase]
         const caption = this.view.cutInCaption
-        const info = `Ronde ${s.round} · ${config.mode === 'training' ? 'Latihan' : s.seconds + ' dtk'} · P1 ${s.fighters[0].hp} HP, ${s.fighters[0].meter} tenaga · P2 ${s.fighters[1].hp} HP, ${s.fighters[1].meter} tenaga · ${phase} · Jarak ${distance} px` + (caption ? ' · ' + caption : '')
+        const info = (decor ? decor.title + ' · ' : '') + `Ronde ${s.round} · ${config.mode === 'training' ? 'Latihan' : s.seconds + ' dtk'} · P1 ${s.fighters[0].hp} HP, ${s.fighters[0].meter} tenaga · P2 ${s.fighters[1].hp} HP, ${s.fighters[1].meter} tenaga · ${phase} · Jarak ${distance} px` + (caption ? ' · ' + caption : '')
         const report = config.mode==='training' && input.history ? info+' · Tombol '+input.history : info
         if (report !== this.summary) { this.summary = report; callbacks.status(report) }
       }
@@ -170,8 +164,7 @@ export async function openArena(parent: HTMLElement, config: MatchConfig, settin
       disposed = true
       input.destroy()
       game.sound.stopAll()
-      previousDisposal = new Promise(resolve => game.events.once(Phaser.Core.Events.DESTROY, resolve))
-      game.destroy(true)
+      disposeGame(game)
     },
   }
 }

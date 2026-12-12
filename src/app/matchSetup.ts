@@ -3,11 +3,15 @@ import type { Mode } from '../core'
 import type { MatchConfig } from '../game/contracts'
 import { useProfile } from './profileStore'
 
+/** A fresh random match id and simulation seed. */
+export function matchIds(): { matchId: string; seed: number } {
+  const numbers = crypto.getRandomValues(new Uint32Array(4))
+  return { matchId: Array.from(numbers, n => n.toString(16).padStart(8, '0')).join(''), seed: numbers[0] }
+}
+
 /** Same fighters and stage with a fresh match id and seed. */
 export function nextMatch(config: MatchConfig): MatchConfig {
-  const numbers = crypto.getRandomValues(new Uint32Array(4))
-  const matchId = Array.from(numbers, n => n.toString(16).padStart(8, '0')).join('')
-  return { ...config, matchId, seed: numbers[0] }
+  return { ...config, ...matchIds() }
 }
 
 /** First two unlocked fighters in their equipped skins and techniques, on the first unlocked stage. */

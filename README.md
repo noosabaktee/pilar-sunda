@@ -1,6 +1,6 @@
 # PILAR SUNDA — The Legend of Pasundan
 
-Gim tarung arcade lokal untuk browser. Pilih Kang Dedi Mulyadi, Zeus, atau Prabu Siliwangi, lalu bertarung di Tatar Pasundan atau Olympus — Kuil Halilintar. **Quick Fight** melawan CPU dengan tiga tingkat kesulitan. **Local Versus** untuk dua pemain di satu perangkat. **Training** menyediakan lawan latihan, riwayat input, daftar jurus, pengaturan HP dan tenaga, serta tampilan hitbox. Adventure terkunci dan ditandai *Segera hadir*.
+Gim tarung arcade lokal untuk browser. Pilih Kang Dedi Mulyadi, Zeus, atau Prabu Siliwangi, lalu bertarung di Tatar Pasundan atau Olympus — Kuil Halilintar. **Quick Fight** melawan CPU dengan tiga tingkat kesulitan. **Local Versus** untuk dua pemain di satu perangkat. **Training** menyediakan lawan latihan, riwayat input, daftar jurus, pengaturan HP dan tenaga, serta tampilan hitbox. **Adventure** memainkan kisah fiksi "Lima Pilar": Prolog bersama KDM dan Babak I bersama Prabu Siliwangi sudah dapat dimainkan, sedangkan bab berikutnya ditandai *Segera hadir*.
 
 ## Mainkan
 
@@ -40,6 +40,12 @@ Prabu Siliwangi tersedia sejak awal bersama KDM dan Zeus. Gunakan panah pemiliha
 
 Di Koleksi, klik kostum milikmu untuk memakainya. Toko menampilkan pratinjau animasi, harga dan kekurangan koin untuk setiap kostum. Profil baru membawa 150 Koin Pasundan. Quick Fight memberi 100 koin untuk menang, 25 untuk kalah, dan 40 untuk seri. Hadiah diberikan sekali per pertandingan selesai. Di Toko, kategori **Kostum** berisi lima kostum seharga 300 atau 500 koin. Kategori **Jurus & kombo** menyediakan dua pembelian per petarung. Jurus dasar gratis menghasilkan 85 DMG, jurus 150 koin menghasilkan 155 DMG, dan kombo 400 koin menghasilkan 216 DMG jika ketiga pukulan mengenai lawan tanpa tangkisan. Kombo memerlukan 30 tenaga, tertulis di kartunya. Pada layar **Pilih petarung**, tekan **Pilih jurus** di bawah kostum, lalu klik kartu teknik milikmu di modal. Tekan **Tutup** atau **Esc** untuk kembali dengan pilihan semula. Saat menghadap kanan, tekan bawah, serong kiri bawah, kiri + serangan berat. Untuk P1 dengan tombol bawaan, urutannya **S → S+A → A+L**. Di layar sentuh, pilih nama teknik pada daftar jurus cepat lalu ketuk **Jurus**. Koleksi, pengaturan dan riwayat disimpan di browser pada alamat tempat bermain. Jika penyimpanan gagal, pesan di layar menjelaskan progres sesi dan menyediakan tombol coba lagi. [Skema dan pemulihan simpanan](docs/DATABASE_SCHEMA.md)
 
+## Adventure
+
+Pilih **Adventure** di beranda. Setelah membaca catatan fiksi, peta Tatar Pasundan **Lima Pilar** menampilkan papan tiap bab dan titik-titiknya di lokasi masing-masing. Satu bab dimainkan berurutan tanpa kembali ke peta: setelah satu titik selesai, tekan **Lanjut** untuk langsung ke titik berikutnya, dan peta muncul lagi setelah babnya tamat. Titik terbuka berurutan: *Lembur* (berjalan dan berbicara dengan warga), *Tarung*, *Ujian* (menang dengan syarat tertentu), *Rentetan* (beberapa lawan, HP terbawa) dan *Bos*. Setiap titik tarung memberi hingga tiga bintang: menang, menang tanpa mengulang, dan syarat bonus. Koin dibayar sekali saat titik pertama kali selesai, ditambah 50 koin saat syarat bonus pertama kali tercapai.
+
+Di adegan dan lembur, berjalanlah dengan ← → atau A/D. Tekan J, Enter, Spasi, atau E untuk melanjutkan dialog dan berbicara dengan orang yang diberi tanda "!". Esc atau **Lewati** melompati adegan. Di layar sentuh, pakai tombol ◀ ▶ dan **Bicara**. Musuh cerita saat ini masih memakai sprite petarung lain yang diberi warna, sampai gambar mereka sendiri dibuat.
+
 ## Build dan verifikasi
 
 ```sh
@@ -60,7 +66,7 @@ Validator aset memakai Python 3 dan pustaka standar. Musik arena Olympus dibuat 
 | --- | --- |
 | Petarung, arena, jurus dan kostum | Sumber tunggalnya `tools/generate_content.py`; ubah di sana lalu jalankan `python tools/generate_content.py` untuk menulis ulang JSON di `content/`. Registrasi di `src/content/registry.ts` memvalidasi ID, jurus, pembatalan serangan dan rujukan aset. Tambahkan file lokal, perbarui inventaris lewat `python tools/build_manifest.py` dan jalankan validator. |
 | Pertarungan | `src/core/` menangani masukan dan simulasi deterministik 60 tick per detik. Kotak serangan dan durasi berasal dari data. `src/game/` menerjemahkan peristiwa menjadi gambar dan suara melalui Phaser 3.90.0. |
-| Mode, antarmuka dan penyimpanan | `src/modes.ts` mendefinisikan mode aktif dan status Adventure. React dan Zustand ada di `src/app/`. `src/repositories/profile.ts` menangani transaksi dan migrasi profil. |
+| Mode, antarmuka dan penyimpanan | `src/modes.ts` mendefinisikan mode aktif. Cerita Adventure ada di `content/adventure.json`, aturannya di `src/adventure/`, panggung adegan di `src/game/story/`, dan layarnya di `src/app/adventure/`. React dan Zustand ada di `src/app/`. `src/repositories/profile.ts` menangani transaksi dan migrasi profil. |
 | Gambar dan audio | Sumber karakter, lembar pose dan bukti tinjauan ada di `references/`. Dengan Pillow 11.3.0, `python tools/pack_fighters.py --pack --check` menyusun ulang strip dari sumber gambar, kemudian `python tools/build_manifest.py` memperbarui hash. `tools/generate_assets.py` membuat **aset starter** dan hanya semestinya dijalankan dalam salinan proyek tersendiri. File `ASSET_PREVIEW.png` adalah pratinjau starter. |
 
 Pengguna menyetujui wajah dan iket pada desain KDM serta mengenali potret dan sprite kecil tanpa label pada 9 Desember 2026. Desain Zeus merujuk ikonografi Yunani kuno. Prabu Siliwangi tampil sebagai interpretasi fantasi dari legenda Pajajaran. Jurus dan dialog ketiga tokoh merupakan fiksi. Distribusi publik atau komersial masih memerlukan peninjauan izin penggunaan nama dan kemiripan tokoh. [Sumber dan lingkup persetujuan visual](references/ART_LOG.md)

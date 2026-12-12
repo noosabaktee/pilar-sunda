@@ -49,4 +49,17 @@ Preload selected fighters/skins/stage, defer others where safe. Use pooled VFX/p
 | Menus | `src/app/App.tsx`, `shell/*`, `useBoot.ts`, `useMenuKeyboard.ts`, `matchSetup.ts`, `Selection.tsx`, `Inventory.tsx`, `Settings.tsx`, `Techniques.tsx` | Screen composition, boot loading, keyboard navigation, match defaults, selection, shop, settings. |
 | Offline | `tools/vite-service-worker.ts`, `tools/service-worker.js`, `src/serviceWorker.ts` | Build-time plugin emits `dist/sw.js`. It precaches the shell, every bundle file and the boot images. Other assets are cached on first use (cache-first). Navigation is network-first with the cached shell as fallback. The cache name is a hash of the precache list, so each release replaces the old cache. Registered in production builds only. Playwright blocks service workers except in the offline spec. |
 
+## Adventure modules · December 12
+
+| Area | Files | Responsibility |
+| --- | --- | --- |
+| Story content | `content/adventure.json`, `src/content/adventureSchema.ts`, `src/content/adventure.ts` | Enemies, scenes (typed steps), chapters and nodes, fact cards, the music catalog. `buildAdventure` checks every costume, animation, sound, music file, scene and node reference against the registry and manifest, and that scenes only address actors already placed. |
+| Story rules | `src/adventure/progress.ts`, `scene.ts`, `lembur.ts` | Pure and framework-free: unlocks, stars, verdict and rewards from `MatchResult.stats`; `SceneRunner` timing against a `Director` interface; the lembur walk (speed, talk range, exit). |
+| Story stage | `src/game/story/openStory.ts`, `storyStage.ts`, `StoryHost.tsx` | One Phaser game per story screen. `StoryStage` implements `Director` (actors, tones, camera, particles, effects). `openStory` owns input and the scene queue and forwards `music` steps to the host. React shows dialogue, prompts and touch controls. |
+| Shared Phaser plumbing | `src/game/phaserGate.ts`, `loading.ts` | One disposal gate for the arena and the story, so a new game never starts before the last one is destroyed; shared costume and sound loading. |
+| Story flow | `src/app/adventure/AdventureMap.tsx`, `AdventureRun.tsx`, `storyFights.ts` | Painted map (image plus HTML markers, SVG routes and chapter signs at each node's and chapter's `map` position) and node panel; one node from opening scenes through tutorial, fights (with `MatchDecor` and gauntlet HP carry-over), retry, outro, fact card and summary, whose **Lanjut** remounts the run on the chapter's next node. Chooses the background track per screen. |
+| Map art | `tools/generate_adventure_map.py` | Seeded generator of `public/assets/ui/adventure-map.png`; its `LANDMARKS` must match the content's node positions. |
+| Music | `src/game/audio.ts` | One HTML audio player outside the arena: `setMusic(file)` loops the menu theme or the story's track; `playSting(file)` plays a one-shot cue and ducks the loop. |
+| Save | `src/repositories/profile.ts` | `profile.adventure` (node records, relics, notice seen); `settleAdventure` is idempotent per run ID. |
+
 The fighter selection screen prefetches the MatchHost and arena chunks (`prefetchArena`), so Phaser downloads while players choose. Phaser remains a separate ~332 kB gzip chunk. Vite's size advisory for that chunk is expected; a smaller engine would require replacing Phaser.

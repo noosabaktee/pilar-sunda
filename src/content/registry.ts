@@ -15,7 +15,7 @@ import {
 export type { Combo, Fighter, Move, Skin, Stage, Technique } from './schemas'
 
 /** Animations every costume must provide besides one strip per move. */
-const STATE_ANIMATIONS = ['idle', 'walk', 'backwalk', 'dash', 'jump', 'crouch', 'hit', 'block', 'knockdown', 'getup', 'defeat', 'victory']
+export const STATE_ANIMATIONS = ['idle', 'walk', 'backwalk', 'dash', 'jump', 'crouch', 'hit', 'block', 'knockdown', 'getup', 'defeat', 'victory']
 const SPECIAL_INPUT = new RegExp(`^(${SPECIAL_MOTIONS.join('|')})\\+[LMH]$`)
 
 interface RawContent { fighters: unknown; stages: unknown; skins: unknown; combos: unknown; techniques?: unknown }

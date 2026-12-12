@@ -1,8 +1,13 @@
 {
   "version": 1,
   "root": "public/assets",
-  "origin": "Original generated and authored game art, effects, icons and synthesized audio. The user supplied the main menu MP3 and selected the original KDM chest portrait. Character provenance and review: references/ART_LOG.md.",
+  "origin": "Original generated and authored game art, effects, icons and synthesized audio. The user supplied the main menu MP3 and the Adventure music MP3s (audio/bgm, Dec 2026; licence to be confirmed before release) and selected the original KDM chest portrait. Character provenance and review: references/ART_LOG.md.",
   "files": [
+    {
+      "path": "audio/bgm/daily.mp3",
+      "bytes": 2742528,
+      "sha256": "a705bc6271e05807c56b5445635f4403f1f9444a446834fb3b6212ba4f42bfb4"
+    },
     {
       "path": "audio/bgm/defeat.wav",
       "bytes": 588044,
@@ -18,6 +23,41 @@
       "durationSeconds": 13.333,
       "sampleRate": 22050,
       "channels": 1
+    },
+    {
+      "path": "audio/bgm/hitungan-fight.mp3",
+      "bytes": 114240,
+      "sha256": "7edf6dd4fdc5330ceedc5bcdb3f261d17a73f146a601d2c8f8445fd5d1cb71d3"
+    },
+    {
+      "path": "audio/bgm/keceriaan.mp3",
+      "bytes": 4738821,
+      "sha256": "0e97727bb5728f3869de623c4647d5915807d84b465a1d09da3dbcd5d2f45c38"
+    },
+    {
+      "path": "audio/bgm/kedatangan-boss.mp3",
+      "bytes": 211200,
+      "sha256": "dce497740a5f6d533a05e2a60acedd446428a246cf36c07b1a4b06e0108d014b"
+    },
+    {
+      "path": "audio/bgm/kesedihan.mp3",
+      "bytes": 3397172,
+      "sha256": "0e5903d9e74346d2768b4efb05d94f7d24ed29ab5f9944c7f654cf5232d67b0d"
+    },
+    {
+      "path": "audio/bgm/mendapatkan-kartu-fakta-dan-membaca.mp3",
+      "bytes": 732672,
+      "sha256": "e7f63a95b0fe03e85e6893704822674cbca035502640c6baff0db7928970a01d"
+    },
+    {
+      "path": "audio/bgm/mendengar-kabar-buruk.mp3",
+      "bytes": 197376,
+      "sha256": "a4eb84fda118439af0b41fd0e469e9f71f6b5d2465ee450d4aaab4239216b528"
+    },
+    {
+      "path": "audio/bgm/menegangkan.mp3",
+      "bytes": 6094680,
+      "sha256": "838589f10e92acfbfb624d58b733780ddc44675bf6b2cfaf7a17dce1e1d44418"
     },
     {
       "path": "audio/bgm/menu.mp3",
@@ -662,8 +702,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/air.png",
-      "bytes": 24977,
-      "sha256": "808fcb265a674b6a5476d0cea0952f180532ff42ce0dee26d96e1fd796020939",
+      "bytes": 20491,
+      "sha256": "6314acda8407beb7b233f44e47ea8bc4034eb9f689887fe7fd7c84af931852ec",
       "dimensions": [
         768,
         128
@@ -676,8 +716,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/backwalk.png",
-      "bytes": 27572,
-      "sha256": "1fb369b334a731223c28b93cdbb47694974628574e90f2530eb45a8b4f771a17",
+      "bytes": 22916,
+      "sha256": "1bf7d3688117c1bfea28223e257041cb9a4877b9599190e7c450fa5545281b28",
       "dimensions": [
         1024,
         128
@@ -685,8 +725,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/block.png",
-      "bytes": 12118,
-      "sha256": "03cf24df02c0140f1fb0592a8129ebb51d122444a86465268904ba5936c43624",
+      "bytes": 9785,
+      "sha256": "24ea28ef56892bac5a3bf76cc31946d3d8009eec84cfa55065832a4dd62080f0",
       "dimensions": [
         512,
         128
@@ -694,8 +734,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/crouch.png",
-      "bytes": 17365,
-      "sha256": "60d7fa5676258cf24776a0dc60df465241efc628cee7b89aab8874901f9dc5cc",
+      "bytes": 14275,
+      "sha256": "4583fa073fb81daa0c6e0e4f11f5fd0d09387cdd6d12b349ddb4bb83ad2068f8",
       "dimensions": [
         384,
         128
@@ -703,8 +743,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/dash.png",
-      "bytes": 34342,
-      "sha256": "8654d3d6a766844cb870403502d7cf320d5597001d78dea3d74d127990166864",
+      "bytes": 27380,
+      "sha256": "3ce2b0d58059b3f0c7964d773e1177a01b97febc84340e08e2bd1336a7fc21dd",
       "dimensions": [
         768,
         128
@@ -712,8 +752,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/defeat.png",
-      "bytes": 24257,
-      "sha256": "9f91a6a7f3147b0f0f2993958fd876d6146e14fc85db9f6edc66a47d6c45d4f7",
+      "bytes": 19433,
+      "sha256": "84e52e93587a7b1375dbac7a8f0aed5d379591076b4bb52a37ec6b63335f2a3e",
       "dimensions": [
         640,
         128
@@ -721,8 +761,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/getup.png",
-      "bytes": 31805,
-      "sha256": "6d13250d2c99229d4805e855ef3922d78f6b7bd31c14782f30e59172729c9e9c",
+      "bytes": 25728,
+      "sha256": "d6f95b03df48170014056a1e15ff3ebb49146efe7633d0b4af6e4d45cb945c9c",
       "dimensions": [
         768,
         128
@@ -730,8 +770,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/heavy.png",
-      "bytes": 28852,
-      "sha256": "5cbad8fe8e8f271785e7040d04243be2bdea7aab55c9397ce945b41d40231f49",
+      "bytes": 23918,
+      "sha256": "3e6536c3314eeeb06571e727f7914a11e361cd1f73d5a9acc2a1dcf57d8326c9",
       "dimensions": [
         1024,
         128
@@ -739,8 +779,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/hit.png",
-      "bytes": 13160,
-      "sha256": "29b6ff6f11ba852b65778855362f1253d74b3c65e23bedc5ccac456ba8e9d7c5",
+      "bytes": 10000,
+      "sha256": "585e0b4f975dcae0b70364d42cf977a9120c5a2c8bed57c826cdbd5264836c28",
       "dimensions": [
         512,
         128
@@ -748,8 +788,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/idle.png",
-      "bytes": 12920,
-      "sha256": "5a25978caa7f812cb5ac8ee713e72ee93fc0a3c221f2063222e224b21155a747",
+      "bytes": 11033,
+      "sha256": "60cd5d207ad0b0c68dcef4c376af67e85c1f44b2e74bd0e796879516c04d6c77",
       "dimensions": [
         768,
         128
@@ -757,8 +797,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/jump.png",
-      "bytes": 23444,
-      "sha256": "8ec65007280173d8625ddc1975a877b52a3334bf616c66580ea1ee84a82c5c69",
+      "bytes": 20524,
+      "sha256": "43332a1cc358c8be5b72a54c15b05c188fec9fbae9c3f36d95aa64fc5627853a",
       "dimensions": [
         768,
         128
@@ -766,8 +806,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/knockdown.png",
-      "bytes": 26775,
-      "sha256": "4db25f91a5f3799cc8664d5ccb137dd47418df4dd4ea5a5b135fd9ae5ebbcd4c",
+      "bytes": 21791,
+      "sha256": "6883cd02d47337ee04e688969babf7a0d7471a94e67c6f11ea025cd6e7ca8a6d",
       "dimensions": [
         1024,
         128
@@ -775,8 +815,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/light.png",
-      "bytes": 27160,
-      "sha256": "475b51cb63bc6eeba7fe7707e43e0ea7adb9d62316c1f8f854d591930837caa9",
+      "bytes": 21271,
+      "sha256": "427343a2425b21abe402214681e701ec165d57c12888dde2b6f8a3a41a79db99",
       "dimensions": [
         640,
         128
@@ -784,8 +824,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/low.png",
-      "bytes": 26559,
-      "sha256": "1d5680b8711ad80502d4d796627cc8bc70d69e58e98b418764c1042d099dc789",
+      "bytes": 20716,
+      "sha256": "ab5dd1860ce26b2590d28d208a53ca18cc498bf5188031f0efde92b2679cad13",
       "dimensions": [
         768,
         128
@@ -793,8 +833,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/medium.png",
-      "bytes": 27976,
-      "sha256": "b533ee7a796edf55ef1d17119b24f67e2c2970aa659968e963c2fa67a3a86ec1",
+      "bytes": 21106,
+      "sha256": "0fdaf81cc5e54bc0999a870f0985bacda633a3823aba9da520944db27378b8d3",
       "dimensions": [
         768,
         128
@@ -802,8 +842,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/selection.png",
-      "bytes": 29975,
-      "sha256": "1db573f5c9be6bf7be4c6b11ab3e9edeb63d5ec6d640c3ddd00d2d1fb664feaf",
+      "bytes": 27116,
+      "sha256": "2ffdfe099a9868acd52bf02b971dfdefea21ef025316a9ddd221435896406392",
       "dimensions": [
         208,
         154
@@ -811,8 +851,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/special1.png",
-      "bytes": 30993,
-      "sha256": "7cabc5a7fb6ff9c695bde54e330b13af91c72cba44e62033dadb5417d4bcd92f",
+      "bytes": 24061,
+      "sha256": "c12b4cb5e8ac780a2a53c676a8109baffc7891531478ddcd8c19edd6efac53f4",
       "dimensions": [
         1024,
         128
@@ -820,8 +860,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/special2.png",
-      "bytes": 31564,
-      "sha256": "c03182bda05233248a473f7dd9d7523c73465536c12791998c032449be788877",
+      "bytes": 24078,
+      "sha256": "292c37e38970aed34bfc616a278515797c2b6fb197537714a6fcbbd87990a84a",
       "dimensions": [
         1024,
         128
@@ -829,8 +869,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/special3.png",
-      "bytes": 30265,
-      "sha256": "59bed730e189312f0907626da521b63aba599e6459b3d94de802f9d1038ef295",
+      "bytes": 23401,
+      "sha256": "caa7e78b93f14f0facf33515393f420f0d1718419ce7b335d74b08deacf7314f",
       "dimensions": [
         1280,
         128
@@ -838,8 +878,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/special4.png",
-      "bytes": 32276,
-      "sha256": "4d1e2b03557587d1e8db904b9d8d7aa24a187778024b1e2aa194f1c352b185f9",
+      "bytes": 24913,
+      "sha256": "dbddfad403847fe407c8f16367056ef3b72a8614b18a43b66b2a1aae9d84edef",
       "dimensions": [
         1024,
         128
@@ -847,8 +887,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/special5.png",
-      "bytes": 28878,
-      "sha256": "13d6571f9f77058724d475f678d511bfea5554e3b7f54aa190043a60054114cf",
+      "bytes": 22283,
+      "sha256": "891ff3c21756b4495323d71494178c3beeeedae603501753df5cbb2af3e03c4b",
       "dimensions": [
         768,
         128
@@ -856,8 +896,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/super.png",
-      "bytes": 32800,
-      "sha256": "1337eeed27a7096a90f6fe89891a20ff02f8a9ad69a73413b2dd1ac681654c39",
+      "bytes": 25101,
+      "sha256": "5c21d7c7d0ee95036abcadd95591797934ee76edd5684996cbde642b9acdb076",
       "dimensions": [
         1536,
         128
@@ -865,8 +905,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/throw.png",
-      "bytes": 29284,
-      "sha256": "5ef2010613d10ca893130c3adb725351ae96547dfc3f4db248c9605941fd9105",
+      "bytes": 22954,
+      "sha256": "5bbf534a0b512a03d385ce1760c1646622b0d90ff6c6960c000d47ec3418eeef",
       "dimensions": [
         896,
         128
@@ -874,8 +914,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/victory.png",
-      "bytes": 22213,
-      "sha256": "7b5dbce6f11495582bf9603757863fee596a108a3de99b7c48bd6bbb4f628965",
+      "bytes": 18534,
+      "sha256": "f00bcda47014ca60f4edcfe0dd2c1bf0847a9ba9281bafafd9dda651860cb4a4",
       "dimensions": [
         1024,
         128
@@ -883,8 +923,8 @@
     },
     {
       "path": "characters/kdm/wengi-pajajaran/walk.png",
-      "bytes": 27757,
-      "sha256": "111e347989eae26058a4aeccd7d0e8cc0185470fcb69297a5ca36a23be4cf7c5",
+      "bytes": 22904,
+      "sha256": "dd652d41caeeaf4e534950ce15d8ed09aaaad1eb518a669a5d42554814631865",
       "dimensions": [
         1024,
         128
@@ -2173,6 +2213,15 @@
       "dimensions": [
         640,
         360
+      ]
+    },
+    {
+      "path": "ui/adventure-map.png",
+      "bytes": 22206,
+      "sha256": "b265b1d84c22f9d24b31d77ecc70d213f72941eaa90ee098ff36aad697ca85fa",
+      "dimensions": [
+        320,
+        180
       ]
     },
     {

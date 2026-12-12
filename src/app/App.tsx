@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { setMenuMusic, uiSound, unlockAudio } from '../game/audio'
+import { setMusic, uiSound, unlockAudio } from '../game/audio'
 import type { CompletedMatch, MatchConfig } from '../game/contracts'
 import { PROFILE_KEY, type MatchReceipt } from '../repositories/profile'
 import type { Mode } from '../core'
@@ -9,10 +9,12 @@ import { defaultMatch, loadMatchHost, nextMatch, prefetchArena } from './matchSe
 import { commit, refreshProfile, repository, useProfile } from './profileStore'
 import { Fighters, Stages, Versus } from './Selection'
 import { Settings } from './Settings'
+import { AdventureMap } from './adventure/AdventureMap'
+import { AdventureRun } from './adventure/AdventureRun'
 import { AppFooter } from './shell/AppFooter'
 import { AppHeader } from './shell/AppHeader'
 import { ResultScreen } from './shell/ResultScreen'
-import { previousScreen, type Screen } from './shell/screens'
+import { fullScreen, previousScreen, type Screen } from './shell/screens'
 import { StartupScreen } from './shell/StartupScreen'
 import { useBoot } from './useBoot'
 import { useMenuKeyboard } from './useMenuKeyboard'
@@ -34,11 +36,13 @@ function useWindowListeners() {
   }, [])
 }
 
-/** Plays the menu theme outside fights; stops it on unmount. */
-function useMenuMusic(playing: boolean) {
+const MENU_MUSIC = 'audio/bgm/menu.mp3'
+
+/** Loops one track outside the arena (null: silence); stops it on unmount. */
+function useMusic(file: string | null) {
   const settings = useProfile(s => s.profile.settings)
-  useEffect(() => { setMenuMusic(playing, settings) }, [playing, settings])
-  useEffect(() => () => setMenuMusic(false, useProfile.getState().profile.settings), [])
+  useEffect(() => { setMusic(file, settings) }, [file, settings])
+  useEffect(() => () => setMusic(null, useProfile.getState().profile.settings), [])
 }
 
 /** Settles a finished match once and remembers the receipt or error for the result screen. */
@@ -65,6 +69,9 @@ export default function App() {
   const [config, configure] = useState<MatchConfig>(() => defaultMatch('quick'))
   const [controlsOpen, showControls] = useState(false)
   const [retryMessage, setRetryMessage] = useState('')
+  const [storyRun, setStoryRun] = useState<{ nodeId: string; attempt: number } | null>(null)
+  /** The story's chosen track while a node plays; null during its fights and silent moments. */
+  const [storyMusic, setStoryMusic] = useState<string | null>(null)
   const settlement = useSettlement()
   const boot = useBoot()
   const body = useRef<HTMLDivElement>(null)
@@ -74,9 +81,9 @@ export default function App() {
   const closeControls = useCallback(() => showControls(false), [])
 
   useWindowListeners()
-  useMenuMusic(boot.ready && screen !== 'fight')
+  useMusic(!boot.ready || screen === 'fight' ? null : screen === 'adventure-run' ? storyMusic : MENU_MUSIC)
   useMenuKeyboard({
-    enabled: screen !== 'fight', body, page: screen + boot.ready,
+    enabled: !fullScreen(screen), body, page: screen + boot.ready,
     overlayOpen: controlsOpen, closeOverlay: closeControls, back,
   })
   useEffect(() => { if (screen === 'fighters') prefetchArena() }, [screen])
@@ -88,6 +95,7 @@ export default function App() {
   }, [settle])
   const play = (mode: Mode) => {
     showControls(false)
+    if (mode === 'adventure') return navigate('adventure')
     configure(defaultMatch(mode))
     navigate('fighters')
   }
@@ -110,6 +118,17 @@ export default function App() {
     </Suspense>
   }
 
+  if (screen === 'adventure-run' && storyRun) {
+    return <AdventureRun key={storyRun.attempt} nodeId={storyRun.nodeId} settings={settings}
+      exit={() => navigate('adventure')} music={setStoryMusic}
+      proceed={nodeId => setStoryRun(previous => ({ nodeId, attempt: (previous?.attempt ?? 0) + 1 }))}/>
+  }
+  const startStory = (nodeId: string) => {
+    setStoryRun(previous => ({ nodeId, attempt: (previous?.attempt ?? 0) + 1 }))
+    setStoryMusic(null)
+    navigate('adventure-run')
+  }
+
   const selectProps = { config, update: configure, back }
   const shellClass = 'shell' + (settings.crt ? ' crt-shell' : '') + (settings.reducedMotion ? ' reduced' : '')
   const { finished } = settlement
@@ -125,6 +144,7 @@ export default function App() {
       {screen === 'vs' && <Versus {...selectProps} next={() => navigate('fight')}/>}
       {(screen === 'shop' || screen === 'collection') && <Inventory key={screen} shop={screen === 'shop'} back={back}/>}
       {screen === 'settings' && <Settings back={back}/>}
+      {screen === 'adventure' && <AdventureMap start={startStory} back={back}/>}
       {screen === 'result' && finished && <ResultScreen config={config} finished={finished}
         receipt={settlement.receipt} settlementError={settlement.error} retrySettlement={() => complete(finished)}
         rematch={() => restart('vs')} changeFighters={() => restart('fighters')} home={goHome}/>}

@@ -2,10 +2,24 @@
 
 Testing took place on Windows on 9–11 December 2026. The browser cases run against the statically built game served by Vite preview. Chromium headless reported version 159.0.8154.6. Desktop captures use a 1280×720 viewport. Landscape touch captures use 844×390 or 740×360 CSS pixels with a device scale factor of one.
 
-## Gameplay and maintainability revision · 12 December
-
-Typecheck, lint, 87 unit tests (core, profile, systems), production build, 254-asset validation and 19 Playwright scenarios (4.6 min) passed. New unit coverage: move-contract rejections, frame advantage vs. actual recovery, kombo meter cost, training record/playback with facing mirror, CPU dummy, CPU hard-vs-easy and determinism, MoveBook classification and HUD downsampling. New browser coverage: offline launch through the service worker.
-
+## KDM Linmas uniform | 12 December 2026
+
+The release replaces one shared selection portrait and 24 animation strips. Each of the 36 source poses sits inside its packing cell with a transparent gap around adjacent poses. The packer checked the frame baseline, binary transparency and portrait margins. Manifest comparison against the previous Linmas build found exactly 25 changed asset hashes, all in the same costume folder.
+
+Chromium displayed the selected uniform in Training at 1280 by 720 and 844 by 390. The confirmed super uses the same green-shirt portrait as character selection and the HUD. [Selection](qa/linmas-selection.png) | [Desktop arena](qa/linmas-fight-desktop.png) | [Landscape arena](qa/linmas-fight-mobile.png) | [Super](qa/supers/kdm-wengi-pajajaran.png)
+
+## Adventure Phase 1 · 12 December
+
+Typecheck, lint, 116 unit tests (4 files), production build, 262-asset validation and 20 Playwright scenarios (5.6 min) passed. `tests/e2e/adventure.spec.ts` dismisses the fiction notice, opens the map, plays the Prolog market walk (dialogue reveal, walking with D, talking with J, leaving through the exit, +30 coins), starts the tutorial fight after skipping its scene, checks the story status line and the quit warning, and confirms the map tick. It also checks the music on each screen: `daily.mp3` on the walk, `menegangkan.mp3` on the tutorial, no HTML music during the fight, `menu.mp3` back on the map.
+
+A one-off visual tour (not kept) captured the sky crack, the wangsit fade, the five pillars, the forest grading, the Senapati close-up and the karaton walk. The talking distance was widened afterwards and recaptured. No automated test wins a story fight, so the outro scenes, possession effect and relic award are covered by unit tests and that tour only.
+
+Revision after the user's review: the map is now a painted pixel map with markers, and the run goes from the lembur summary straight into the tutorial node through **Lanjut**. The 20 Playwright scenarios passed again in 5.8 minutes with 263 validated assets. A temporary capture checked the map at 1280×720 and 844×390 (names hidden, signs shortened) and the RONDE 1 · 3‑2‑1 banner in Quick Fight; it was deleted afterwards. [Map](qa/adventure-map.png) | [Scene](qa/adventure-scene.png) | [Walk](qa/adventure-lembur.png) | [Dialogue](qa/adventure-dialogue.png) | [Fight](qa/adventure-fight.png)
+
+## Gameplay and maintainability revision · 12 December
+
+Typecheck, lint, 87 unit tests (core, profile, systems), production build, 254-asset validation and 19 Playwright scenarios (4.6 min) passed. New unit coverage: move-contract rejections, frame advantage vs. actual recovery, kombo meter cost, training record/playback with facing mirror, CPU dummy, CPU hard-vs-easy and determinism, MoveBook classification and HUD downsampling. New browser coverage: offline launch through the service worker.
+
 ## Independent roster navigation
 
 A desktop keyboard check selected Zeus with the Player 1 arrow while the CPU already had Zeus. Both picks survived a visit to arena selection and back. The browser regression also previews a locked CPU costume, cycles Player 1 to the same fighter and checks that the CPU preview keeps its selection. The opposite arrow is covered by moving the CPU to Prabu while Player 1 stays on Zeus. [Quick Fight with two Zeus picks](qa/quick-fight-mirror.png)

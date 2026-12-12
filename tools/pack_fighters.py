@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "references"
 LIVE = ROOT / "public/assets/characters"
 PIXEL = Image.Resampling.NEAREST
+# Median cut splits the most populous colour boxes first. On the Linmas masters
+# the broad sage gradients absorbed the small skin areas (green faces and hands
+# in the medium punch). Max coverage keeps minority hues; other costumes keep
+# median cut so their reviewed cels stay byte-identical.
+QUANTIZER = {("kdm", "wengi-pajajaran"): Image.Quantize.MAXCOVERAGE}
 MODEL_SHEETS = ("kdm", "zeus")
 CANON = {
     "kdm": {"portrait": (24, 6, 582, 570), "idle": (570, 106, 1200, 909), "height": 98},
@@ -56,12 +61,12 @@ def matte(source, key, cutoff=128, largest=True):
     image.putalpha(alpha)
     return image.crop(alpha.getbbox()) if alpha.getbbox() else image
 
-def cel(image, height, width=118, *, portrait=False):
+def cel(image, height, width=118, *, portrait=False, method=Image.Quantize.MEDIANCUT):
     ratio = min(height/image.height, width/image.width)
     size = (max(1,round(image.width*ratio)), max(1,round(image.height*ratio)))
     im = image.resize(size, Image.Resampling.BOX if portrait else PIXEL)
     # Index each drawing after reduction, keeping transparency binary.
-    colors = im.convert("RGB").quantize(colors=96 if portrait else 58, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGBA")
+    colors = im.convert("RGB").quantize(colors=96 if portrait else 58, method=method, dither=Image.Dither.NONE).convert("RGBA")
     colors.putalpha(im.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
     return colors
 
@@ -109,17 +114,26 @@ def cells(fighter, name, skin):
     ends = [0, 341, 682, 1024]
     if (fighter,name,skin) == ("zeus","motion","default"):
         ends = [0,340,675,1024]
+    columns = [0, width//4, width//2, 3*width//4, width]
+    if (fighter, skin) == ("kdm", "wengi-pajajaran"):
+        # The extended limbs cross the nominal cell borders in these Linmas
+        # masters. Split in the transparent gutters shared by all three rows.
+        if name == "motion":
+            columns[2] = 754 * width // 1536
+        elif name == "normal":
+            columns[2:4] = [728 * width // 1536, 1100 * width // 1536]
     result = []
     for i in range(12):
         row, col = divmod(i,4)
-        box = (col*width//4, ends[row]*height//1024, (col+1)*width//4, ends[row+1]*height//1024)
+        box = (columns[col], ends[row]*height//1024, columns[col+1], ends[row+1]*height//1024)
         result.append(matte(sheet.crop(box), "alpha", threshold))
     return result
 
 def atlas_cels(fighter, group, heights, skin, offset=0):
     result = []
+    method = QUANTIZER.get((fighter, skin), Image.Quantize.MEDIANCUT)
     for source, height in zip(cells(fighter, group, skin), heights):
-        image = cel(source, min(110,height+offset),120)
+        image = cel(source, min(110,height+offset),120,method=method)
         result.append(register(image))
     return result
 

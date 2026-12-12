@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { chapterCleared, isFight, mergeRecord, nodeOpen, rewardFor, starCount, type NodeRecord } from '../adventure/progress'
+import { adventure } from '../content/adventure'
 import { registry } from '../content/registry'
 import { defaultBindings } from '../game/bindings'
 import type { CompletedMatch, GameSettings } from '../game/contracts'
@@ -11,7 +13,7 @@ const settingsSchema = z.object({
   bindings: z.record(z.string()),
 })
 const resultSchema = z.object({
-  matchId: z.string().min(1).max(128), mode: z.enum(['quick', 'versus', 'training']),
+  matchId: z.string().min(1).max(128), mode: z.enum(['quick', 'versus', 'training', 'adventure']),
   p1: z.string(), p2: z.string(), winner: z.union([z.literal(1), z.literal(2), z.literal('draw')]),
   rounds: z.tuple([integer.max(2), integer.max(2)]), roundCount: z.number().int().min(1).max(5), reason: z.enum(['ko','timeout']),
 })
@@ -19,14 +21,30 @@ const receiptSchema = resultSchema.extend({
   reason: resultSchema.shape.reason.optional(), roundCount: resultSchema.shape.roundCount.optional(),
   endedAt: z.string().datetime(), coinsAwarded: integer,
 })
+const nodeRecordSchema = z.object({ clear: z.boolean(), noRetry: z.boolean(), bonus: z.boolean() })
+const adventureSchema = z.object({
+  nodes: z.record(nodeRecordSchema), relics: z.array(z.string()),
+  /** The fiction notice has been shown once. */
+  introSeen: z.boolean(),
+})
 const schema = z.object({
   schemaVersion: z.literal(1), revision: integer, coins: integer, ownedSkinIds: z.array(z.string()),
   ownedTechniqueIds: z.array(z.string()).default([]), equippedTechniqueByFighter: z.record(z.string()).default({}),
   equippedSkinByFighter: z.record(z.string()), stats: z.object({ wins: integer, losses: integer, draws: integer }),
   history: z.array(receiptSchema), settledMatchIds: z.array(z.string()), settings: settingsSchema,
+  adventure: adventureSchema.default({ nodes: {}, relics: [], introSeen: false }),
 })
 export type Profile = z.infer<typeof schema>
 export type MatchReceipt = z.infer<typeof receiptSchema>
+export interface AdventureReceipt {
+  nodeId: string
+  coinsAwarded: number
+  record: NodeRecord
+  stars: number
+  previousStars: number
+  /** Relic granted because this clear completed its chapter. */
+  relic?: { id: string; name: string; detail: string }
+}
 export const PROFILE_KEY = 'pilar-sunda:profile'
 export const BACKUP_KEY = PROFILE_KEY + ':backup'
 const freeSkins = registry.skins.filter(s => s.unlockedByDefault)
@@ -42,7 +60,18 @@ export function freshProfile(): Profile {
     equippedSkinByFighter: Object.fromEntries(freeSkins.map(s => [s.fighterId, s.id])),
     stats: { wins: 0, losses: 0, draws: 0 }, history: [], settledMatchIds: [],
     settings: { master: .75, music: .5, sfx: .75, mute: false, reducedMotion: false, crt: false, touchScale: 1, bindings: {} },
+    adventure: { nodes: {}, relics: [], introSeen: false },
   }
+}
+
+/** Keeps records of known nodes only, with flags that imply a clear, and relics the story defines. */
+function readAdventure(saved: Profile['adventure']): Profile['adventure'] {
+  const knownNodes = new Set(adventure.chapters.flatMap(c => c.nodes.map(n => n.id)))
+  const knownRelics = new Set(adventure.chapters.flatMap(c => c.relic ? [c.relic.id] : []))
+  const nodes = Object.fromEntries(Object.entries(saved.nodes)
+    .filter(([id, r]) => knownNodes.has(id) && r.clear)
+    .map(([id, r]) => [id, { clear: true, noRetry: r.noRetry, bonus: r.bonus }]))
+  return { nodes, relics: [...new Set(saved.relics.filter(id => knownRelics.has(id)))], introSeen: saved.introSeen }
 }
 
 /** Repair removed cosmetic IDs and stale key overrides after validating monetary values. */
@@ -62,6 +91,7 @@ export function readProfile(data: unknown): Profile {
     if (techniques.has(id) && techniqueCatalog.get(id)?.fighterId === fighter) selected[fighter] = id
   }
   profile.equippedTechniqueByFighter = selected
+  profile.adventure = readAdventure(profile.adventure)
   profile.history = profile.history.slice(0, 100)
   profile.settledMatchIds = [...new Set([...profile.history.map(r => r.matchId), ...profile.settledMatchIds])].slice(0, 500)
   const bindings = Object.fromEntries(Object.entries(profile.settings.bindings).filter(([k,v]) => k in defaultBindings && /^[A-Za-z0-9]+$/.test(v) && !reservedKeys.has(v)))
@@ -81,6 +111,8 @@ export interface PlayerRepository {
   purchaseSkin(id: string): Promise<Operation<string>>
   equipSkin(id: string): Promise<Operation<string>>
   settleMatch(result: CompletedMatch): Promise<Operation<MatchReceipt>>
+  settleAdventure(nodeId: string, runId: string, record: NodeRecord): Promise<Operation<AdventureReceipt>>
+  markAdventureIntroSeen(): Promise<Operation<void>>
   updateSettings(patch: Partial<GameSettings>): Promise<Operation<void>>
   save(profile: Profile): Promise<Operation<void>>
   retrySave(): Promise<Operation<void>>
@@ -226,6 +258,42 @@ export class LocalPlayerRepository implements PlayerRepository {
       const receipt = { ...record, coinsAwarded, endedAt: new Date().toISOString() }
       p.history.unshift(receipt); p.settledMatchIds.unshift(record.matchId)
       return { value: receipt }
+    })
+  }
+  /**
+   * Records a cleared story node once per attempt (`runId`). Pays the node reward
+   * on the first clear and the bonus on the first third star, and grants the
+   * chapter relic when the last node falls. Nodes must be cleared in order.
+   */
+  settleAdventure(nodeId: string, runId: string, outcome: NodeRecord) {
+    return this.change<AdventureReceipt>(p => {
+      const { node, chapter } = adventure.node(nodeId)
+      const previous = p.adventure.nodes[nodeId]
+      const receipt = (coinsAwarded: number, record: NodeRecord, relic?: AdventureReceipt['relic']): AdventureReceipt =>
+        ({ nodeId, coinsAwarded, record, relic, stars: starCount(record), previousStars: starCount(previous) })
+      if (p.settledMatchIds.includes(runId)) return { value: receipt(0, previous ?? outcome), unchanged: true }
+      if (!outcome.clear) throw new Error('Titik ini belum diselesaikan.')
+      if (!nodeOpen(adventure, p.adventure, nodeId)) throw new Error('Titik ini belum terbuka.')
+      const fight = isFight(node)
+      const clean = { clear: true, noRetry: fight && outcome.noRetry, bonus: fight && Boolean(node.bonus) && outcome.bonus }
+      const merged = mergeRecord(previous, clean)
+      const coins = rewardFor(node, previous, merged)
+      p.adventure.nodes[nodeId] = merged
+      p.coins += coins
+      p.settledMatchIds.unshift(runId)
+      let relic: AdventureReceipt['relic']
+      if (chapter.relic && !p.adventure.relics.includes(chapter.relic.id) && chapterCleared(chapter, p.adventure)) {
+        p.adventure.relics.push(chapter.relic.id)
+        relic = chapter.relic
+      }
+      return { value: receipt(coins, merged, relic) }
+    })
+  }
+  markAdventureIntroSeen() {
+    return this.change<void>(p => {
+      if (p.adventure.introSeen) return { unchanged: true }
+      p.adventure.introSeen = true
+      return {}
     })
   }
   updateSettings(patch: Partial<GameSettings>) {

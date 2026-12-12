@@ -51,3 +51,24 @@ Run `python tools/pack_fighters.py --check` with Pillow to inspect the installed
 ## Costume and HUD revision
 
 The user supplied a photograph for the governor uniform and requested army clothing for KDM. The four alternate costumes were edited with ImageGen from each fighter's existing bust and three pose atlases. Source PNGs live under each fighter's stable costume directory. Default KDM continues to use the selected open-smile source. Each shipped costume has one chest-up portrait. The HUD takes a face crop of that same texture at runtime. Original user approvals cover the previously reviewed default art. The four new costumes have technical and visual review only.
+
+## Seragam Linmas fabric and cut revision
+
+The user supplied a garment photograph on 12 December 2026. It informed the sage-green fabric, pointed collar, navy undershirt, two flap pockets, shoulder tabs and yellow LINMAS chest label. The photographer and licence were not supplied. The photograph stays outside the distributed assets.
+
+ImageGen edited the existing KDM bust and the three movement and attack sheets in the same costume folder. The smiling face, plain beret, orange sleeve patch and boots are the continuity references. Each in-game view uses the same costume portrait. Rebuild from these PNG masters with `python tools/pack_fighters.py --fighter kdm --pack --check` and `python tools/build_manifest.py`. The earlier recolour recipe now writes to a separate archive folder.
+
+Claude reviewed all 24 packed states on 12 December 2026. The medium-punch impact frames had a green-tinted face and hands from colour quantisation, not from the masters. The packer now uses max-coverage quantisation for this costume only; the skin tones match the masters again. User visual approval of the edited uniform is recorded as the user's own report that the edited result looks better; a separate likeness check was not run because the face is unchanged. After the quantisation fix the user confirmed the costume on 12 December 2026 ("linmas sudah sesuai").
+
+## Adventure world map · 12 December 2026
+
+`public/assets/ui/adventure-map.png` (320×180) is painted entirely by `tools/generate_adventure_map.py` from seeded noise and hand-written pixel sprites (peaks, volcano, trees, houses, karaton, split gate, watchtower, city, glass tower). No reference image, photograph or third-party map was used. Place names and geography are fictional (docs/ADVENTURE_STORY.md, section 4).
+
+## First Seragam Linmas recolour · 12 December 2026
+
+At the user's request, the 500-coin KDM costume changed from "Loreng TNI" to "Seragam Linmas" (civil-protection uniform). The skin ID `kdm:wengi-pajajaran`, folder and price are unchanged, so existing saves keep ownership.
+
+- Source: the previous Loreng sheets are archived unchanged in `references/kdm/archive/loreng-tni-v1/`. `python tools/recolor_linmas.py` reconstructs the first recoloured sheets in `references/kdm/archive/linmas-recolor-v1/` from them. Face, hair, hands and boots keep their drawn pixels. Only the uniform is recoloured.
+- Changes: camouflage becomes plain olive cloth with the original seams, pockets and collar kept as stitching lines. The Garuda badge on the beret is removed (no national emblem or real insignia). The chest portrait has a plain orange shield on the sleeve as a generic shoulder patch; it is not the official Linmas emblem.
+- Reference: the user showed a social-media screenshot of KDM in a Linmas uniform (olive shirt and beret, orange shoulder patch). It is watermarked and is not stored in the repository or used as a pixel source. It only informed the colour choice.
+- Review: `references/review/kdm-all-states.png` (all 24 states) and an old/new comparison were inspected at game scale. This is an automated recolour, reviewed technically and visually by Claude; **user approval of the new costume is pending**. The face likeness is unchanged from the approved art.

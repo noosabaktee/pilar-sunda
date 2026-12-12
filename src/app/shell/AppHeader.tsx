@@ -4,6 +4,7 @@ import type { Screen } from './screens'
 
 const NAV_ITEMS = [
   ['home', 'Arena', 'pad'],
+  ['adventure', 'Adventure', 'location'],
   ['collection', 'Koleksi', 'wardrobe'],
   ['shop', 'Toko', 'shop'],
 ] as const

@@ -1,12 +1,13 @@
 import Phaser from 'phaser'
 import { registry, type Move } from '../content/registry'
 import { HUD_FACE } from '../content/schemas'
-import type { CombatCore, CombatEvent, FighterView, ReadonlyView } from '../core'
+import { Rules, type CombatCore, type CombatEvent, type FighterView, type ReadonlyView } from '../core'
 import { attackFrame, type AnimationSet, type AnimationStrip } from './animation'
-import type { GameSettings, MatchConfig } from './contracts'
+import type { GameSettings, MatchConfig, MatchDecor } from './contracts'
+import { ROUND_CALL, textureKey } from './loading'
 import { downsampleBox } from './pixels'
 
-export const textureKey = (skin: string, animation: string) => skin + '/' + animation
+export { textureKey } from './loading'
 export const fxKinds = ['hit', 'guard', 'dust', 'maung', 'projectile', 'lightning', 'super'] as const
 
 const INK = 0x1c1921
@@ -80,11 +81,15 @@ export class ArenaPresentation {
   private cutUntil = -1
   private subtitleUntil = -1
   private fightBannerUntil = -1
+  private roundCall: Phaser.Sound.BaseSound | null = null
+  private roundCallTick = -1
   private nextEffect = 0
   private roundBanner = 'RONDE SELESAI'
 
+  private possessedShown = false
+
   constructor(private readonly scene: Phaser.Scene, private readonly core: CombatCore, private readonly config: MatchConfig,
-    private readonly settings: GameSettings) {
+    private readonly settings: GameSettings, private readonly decor?: MatchDecor) {
     this.stage = registry.stage(config.stageId)
     this.training = config.mode === 'training'
     const players = [config.p1, config.p2]
@@ -101,10 +106,12 @@ export class ArenaPresentation {
     this.effects = Array.from({ length: EFFECT_POOL }, () => ({ sprite: scene.add.sprite(0, 0, 'fx:hit').setDepth(10).setVisible(false), born: -100 }))
     this.projectiles = Array.from({ length: EFFECT_POOL }, () => scene.add.sprite(0, 0, 'fx:projectile').setDepth(7).setVisible(false).setAngle(90))
     players.forEach((p, index) => this.drawNameplate(p.skinId, p.fighterId, index === 1))
+    if (decor?.p2Tint !== undefined) this.actors[1].setTint(decor.p2Tint)
+    if (decor?.stageTint !== undefined) for (const layer of this.layers) layer.setTint(decor.stageTint)
     this.clock = this.label(320, 9, '99', 26, .5)
     this.combos = [this.label(17, 65, '', 13, 0), this.label(623, 65, '', 13, 1)]
     this.subtitle = this.label(320, 74, '', 13, .5, '#ffea9e').setBackgroundColor('#302932')
-    this.banner = this.label(320, 117, '', 29, .5).setStroke('#201a22', 5)
+    this.banner = this.label(320, 117, '', 29, .5).setStroke('#201a22', 5).setAlign('center')
     this.frameData = this.label(320, 52, '', 8, .5, '#bcecf2').setBackgroundColor('#28232c')
     this.recordingText = this.label(320, 322, '', 8, .5, '#ffb59a').setBackgroundColor('#28232c')
     this.historyText = this.label(320, 337, '', 8, .5, '#fff3c9').setBackgroundColor('#28232c')
@@ -135,7 +142,7 @@ export class ArenaPresentation {
       case 'hit': case 'block': case 'perfectBlock': return this.showImpact(event, index, move)
       case 'moveStart':
         this.sound('whoosh')
-        if (move?.dialog && !move.cinematic) this.say(move.dialog)
+        if (move?.dialog && !move.cinematic && !this.isStoryEnemy(index)) this.say(move.dialog)
         return
       case 'projectileSpawn': return this.sound(event.sfx ?? 'lightning')
       case 'throwTech': case 'counter':
@@ -143,28 +150,45 @@ export class ArenaPresentation {
         if (event.sfx) this.sound(event.sfx)
         return
       case 'roundStart': {
-        this.sound('countdown')
+        this.callRound()
         const taunts = registry.fighter(fighter.id).taunts
         return this.say(taunts[(this.core.state.round - 1) % taunts.length])
       }
       case 'ko': return this.sound('ko')
       case 'roundEnd':
         this.roundBanner = event.text ?? (this.core.state.seconds === 0 ? 'WAKTU HABIS' : 'K.O.')
-        if (event.player !== undefined) this.say(registry.fighter(fighter.id).victory, 90)
+        if (event.player === 0 && this.decor?.possessed && !this.possessedShown) return this.possess(this.decor.possessed)
+        if (event.player !== undefined) {
+          this.say(this.isStoryEnemy(event.player) ? this.decor!.p2Victory : registry.fighter(fighter.id).victory, 90)
+        }
         return
       default: return
     }
   }
 
+  /** Player 2 is a story enemy wearing an existing fighter's art; that fighter's own lines do not fit. */
+  private isStoryEnemy(index: number) { return index === 1 && this.decor !== undefined }
+
+  /** The enemy changes colour after losing a round, with a subtitle that says why. */
+  private possess(possessed: NonNullable<MatchDecor['possessed']>) {
+    this.possessedShown = true
+    this.actors[1].setTint(possessed.tint)
+    this.say(possessed.text, 150)
+    if (!this.settings.reducedMotion) this.scene.cameras.main.shake(160, .003)
+  }
+
   private showSuper(event: CombatEvent, fighter: Fighter, move: Move | undefined) {
     this.sound(move?.sfx ?? 'heavy_hit')
-    const shout = event.text ?? move?.dialog ?? move?.name ?? 'SUPER'
+    const index = event.player ?? 0
+    const shout = this.isStoryEnemy(index) ? this.decor!.p2Name.toUpperCase() + '!' : event.text ?? move?.dialog ?? move?.name ?? 'SUPER'
     if (this.settings.reducedMotion) {
       this.say(shout)
       return
     }
     this.cutText.setText(shout)
     this.cutPortrait.setTexture(textureKey(fighter.skinId, 'portrait')).setDisplaySize(112, 83)
+    if (this.isStoryEnemy(index)) this.cutPortrait.setTint(this.actors[1].tintTopLeft)
+    else this.cutPortrait.clearTint()
     this.cutUntil = this.core.state.tick + CUT_IN_TICKS
     this.scene.cameras.main.shake(100, .002)
   }
@@ -192,6 +216,20 @@ export class ArenaPresentation {
     this.frameData.setText(` ${who}${move.name} ${move.startup}/${move.active}/${move.recovery} · ${outcome} ${signed(advantage)} `)
   }
 
+  /** Starts the spoken countdown, or falls back to the synthesised tick when it is muted or missing. */
+  private callRound() {
+    const { mute, sfx, master } = this.settings
+    this.roundCall?.stop()
+    this.roundCall = null
+    if (mute || !sfx || !master) return
+    if (!this.scene.cache.audio.exists(ROUND_CALL.key)) return this.sound('countdown')
+    const call = this.scene.sound.add(ROUND_CALL.key, { volume: master * sfx })
+    call.once(Phaser.Sound.Events.COMPLETE, () => call.destroy())
+    call.play()
+    this.roundCall = call
+    this.roundCallTick = this.core.state.tick
+  }
+
   sound(id: string) {
     const now = this.core.state.tick
     const { mute, sfx, master } = this.settings
@@ -217,7 +255,11 @@ export class ArenaPresentation {
     this.lastTick = s.tick
     if (s.phase === 'fight' && this.lastPhase === 'intro') {
       this.fightBannerUntil = s.tick + 25
-      this.sound('fight_start')
+      // The round call ends on its own "fight"; a skipped intro cuts it and plays the short cue instead.
+      if (!this.roundCall || s.tick - this.roundCallTick < Rules.introTicks - 10) {
+        this.roundCall?.stop()
+        this.sound('fight_start')
+      }
     }
     this.lastPhase = s.phase
     this.drawParallax()
@@ -235,9 +277,11 @@ export class ArenaPresentation {
 
   private drawNameplate(skinId: string, fighterId: string, right: boolean) {
     const x = right ? 607 : 33
-    this.scene.add.image(x, 28, hudPortrait(this.scene, skinId)).setDisplaySize(HUD_FACE_SIZE, HUD_FACE_SIZE).setFlipX(right).setDepth(22)
-    this.label(right ? 587 : 53, 11, registry.fighter(fighterId).name.toUpperCase(), 11, right ? 1 : 0)
-    const role = right ? (this.config.mode === 'quick' ? 'CPU' : this.training ? 'DUMMY' : 'P2') : 'P1'
+    const face = this.scene.add.image(x, 28, hudPortrait(this.scene, skinId)).setDisplaySize(HUD_FACE_SIZE, HUD_FACE_SIZE).setFlipX(right).setDepth(22)
+    if (right && this.decor?.p2Tint !== undefined) face.setTint(this.decor.p2Tint)
+    const name = right && this.decor ? this.decor.p2Name : registry.fighter(fighterId).name
+    this.label(right ? 587 : 53, 11, name.toUpperCase(), 11, right ? 1 : 0)
+    const role = right ? (this.decor?.p2Role ?? (this.config.mode === 'quick' ? 'CPU' : this.training ? 'DUMMY' : 'P2')) : 'P1'
     this.label(right ? 587 : 53, 37, role, 8, right ? 1 : 0, '#e6cd87')
     this.label(right ? 620 : 20, 323, 'TENAGA', 8, right ? 1 : 0, '#f4db94')
   }
@@ -375,12 +419,18 @@ export class ArenaPresentation {
     const s = this.core.state
     this.cut.setVisible(s.tick < this.cutUntil)
     this.subtitle.setVisible(s.tick < this.subtitleUntil && !this.cut.visible)
-    const banner = s.phase === 'intro' ? 'RONDE ' + s.round : s.phase === 'roundEnd' ? this.roundBanner : s.tick < this.fightBannerUntil ? 'MULAI!' : ''
+    const banner = s.phase === 'intro' ? this.introBanner(s.round, Rules.introTicks - s.phaseTicks) : s.phase === 'roundEnd' ? this.roundBanner : s.tick < this.fightBannerUntil ? 'MULAI!' : ''
     this.banner.setText(banner)
     this.clock.setText(this.training ? '∞' : String(s.seconds).padStart(2, '0'))
     this.historyText.setText(this.training && inputHistory ? 'Tombol  ' + inputHistory : '')
     this.frameData.setVisible(this.training && this.frameData.text !== '')
     this.recordingText.setText(this.training ? this.recordingLabel() : '')
+  }
+
+  /** "RONDE n", then the count that the round call is saying. */
+  private introBanner(round: number, elapsed: number) {
+    const said = Rules.countdownTicks.filter(tick => elapsed >= tick).length
+    return said ? `RONDE ${round}\n${Rules.countdownTicks.length - said + 1}` : 'RONDE ' + round
   }
 
   private recordingLabel() {

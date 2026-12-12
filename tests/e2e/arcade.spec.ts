@@ -99,7 +99,7 @@ test('fresh menu and settings persist, keyboard remaps are unique, confirmed res
   page.on('pageerror',e=>errors.push(e.message))
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
   await page.goto('/')
-  await expect(page.getByRole('button',{name:/Adventure/})).toBeDisabled()
+  await expect(page.locator('.mode-card.adventure')).toBeEnabled()
   await expect(page.getByLabel('150 Koin Pasundan')).toBeVisible()
   await screenshot(page,'menu-desktop')
   await button(page,'Koleksi').click()

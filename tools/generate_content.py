@@ -197,7 +197,7 @@ FIGHTERS = [
 DEFAULT_HUD_FACE = [47, 0]
 COSTUMES = {
     'kdm': [('default', 'Pangsi Putih', 0), ('maung-emas', 'Dinas Gubernur', 300),
-            ('wengi-pajajaran', 'Loreng TNI', 500)],
+            ('wengi-pajajaran', 'Seragam Linmas', 500)],
     'zeus': [('default', 'Olympian Gold', 0), ('olympus-royal', 'Hoplites Perunggu', 300),
              ('storm-king', 'Jubah Badai', 500)],
     'prabu': [('default', 'Mahkota Pakuan', 0), ('senapati', 'Senapati Pakuan', 300)],

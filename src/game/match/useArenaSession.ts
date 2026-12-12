@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ArenaHandle } from '../arena'
-import type { CompletedMatch, GameSettings, MatchConfig, TrainingOptions } from '../contracts'
+import type { CompletedMatch, GameSettings, MatchConfig, MatchDecor, TrainingOptions } from '../contracts'
 
 export type Panel = 'pause' | 'commands' | 'training' | 'quit' | null
 
@@ -11,12 +11,12 @@ const PORTRAIT_QUERY = '(orientation: portrait) and (max-width: 850px)'
  * and orientation. React state changes only on these coarse events, never per tick.
  */
 export function useArenaSession(config: MatchConfig, settings: GameSettings, onResult: (value: CompletedMatch) => void,
-  training: TrainingOptions) {
+  training: TrainingOptions, decor?: MatchDecor) {
   const mount = useRef<HTMLDivElement>(null)
   const status = useRef<HTMLOutputElement>(null)
   const game = useRef<ArenaHandle | null>(null)
-  const latest = useRef({ settings, onResult, training })
-  latest.current = { settings, onResult, training }
+  const latest = useRef({ settings, onResult, training, decor })
+  latest.current = { settings, onResult, training, decor }
   const [attempt, setAttempt] = useState(0)
   const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState(false)
@@ -71,7 +71,7 @@ export function useArenaSession(config: MatchConfig, settings: GameSettings, onR
       result: value => latest.current.onResult(value),
       pause: togglePause,
       status: line => { if (status.current) status.current.value = line },
-    }, signal)).then(handle => {
+    }, signal, initial.decor)).then(handle => {
       if (signal.aborted) {
         handle?.destroy()
         return

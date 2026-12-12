@@ -315,7 +315,8 @@ describe('live combat',()=>{
     c.step({held:B.Light})
     expect(attacks(run(c,20)).map(e=>e.hits)).toEqual([1])
     run(c,500)
-    expect(c.state.result).toEqual({matchId:'test',winner:1,rounds:[1,0],reason:'timeout'})
+    expect(c.state.result).toMatchObject({matchId:'test',winner:1,rounds:[1,0],reason:'timeout'})
+    expect(c.state.result?.stats).toMatchObject({hitsTaken:[0,2],projectileHitsTaken:[0,0],hp:[1000,980],maxHp:[1000,1050]})
   })
   for(const combo of registry.combos) it('true command chain '+combo.name,()=>{
     const c=setup(combo.fighterId,'training');close(c)
@@ -336,7 +337,7 @@ describe('live combat',()=>{
     const c=setup('kdm','versus',{roundSeconds:1})
     let n=0
     for(let i=0;i<2000;i++)n+=c.step().filter(e=>e.type==='matchEnd').length
-    expect(c.state.result).toEqual({matchId:'test',winner:'draw',rounds:[0,0],reason:'timeout'})
+    expect(c.state.result).toMatchObject({matchId:'test',winner:'draw',rounds:[0,0],reason:'timeout'})
     expect(c.state.round).toBe(5);expect(n).toBe(1)
   })
   it.each(['easy','normal','hard'] as const)('CPU on %s wins a full match using ordinary commands and replays deterministically',difficulty=>{

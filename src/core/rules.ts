@@ -5,7 +5,10 @@ export const Rules = {
   roundSeconds: 99,
   defaultBestOf: 3,
   maxRounds: 5,
-  introTicks: 90,
+  /** Round intro: long enough for the spoken three-two-one call, whose "fight" lands at ~2.95 s. */
+  introTicks: 180,
+  /** Intro ticks at which the call says three, two and one (the banner follows them). */
+  countdownTicks: [6, 69, 123] as readonly number[],
   roundEndTicks: 120,
 
   /** Ticks after the final hit of a move during which a listed cancel may start. */

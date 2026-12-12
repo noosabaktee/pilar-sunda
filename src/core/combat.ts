@@ -8,7 +8,7 @@ import { DummyRecorder } from './training'
 import {
   Button as B, NEUTRAL, type CombatContent, type CombatEvent, type EventType, type InputFrame, type MatchConfig,
   type MatchResult, type MatchState, type Player, type ProjectileView, type ReadonlyView, type RecordingStatus,
-  type TrainingOptions,
+  type TrainingOptions, cpuControlsP2,
 } from './types'
 
 interface Projectile extends ProjectileView {
@@ -49,11 +49,12 @@ export class CombatCore {
   private lastDamageClock = -100
   private training: TrainingOptions = { dummy: 'idle', refillHp: true, refillMeter: true }
   private throwHold: { hit: Impact; until: number } | null = null
+  private readonly tally = { hitsTaken: [0, 0], projectileHitsTaken: [0, 0], perfectBlocks: [0, 0] }
 
   constructor(readonly config: MatchConfig, private readonly content: CombatContent) {
     this.stage = content.stage(config.stageId)
     this.validate()
-    this.actors = this.createActors()
+    this.actors = this.createActors(true)
     this.cpu = new Cpu(this.actors[1].def, this.actors[0].def, config.difficulty, new SeededRandom(config.seed))
     this.cpuView = { player: 1, self: this.actors[1], other: this.actors[0], groundY: this.stage.groundY, projectiles: this.shots }
     this.timer = this.roundTicks()
@@ -147,7 +148,8 @@ export class CombatCore {
     const { roundSeconds, bestOf } = config
     const badRound = roundSeconds !== undefined && (!Number.isInteger(roundSeconds) || roundSeconds < 1)
     const badBestOf = bestOf !== undefined && ![1, 3, 5].includes(bestOf)
-    if (!this.stage.unlocked || !Number.isFinite(config.seed) || badRound || badBestOf) throw new Error('Invalid match settings')
+    const badHp = [config.startHp?.p1, config.startHp?.p2].some(hp => hp !== undefined && (!Number.isInteger(hp) || hp < 1))
+    if (!this.stage.unlocked || !Number.isFinite(config.seed) || badRound || badBestOf || badHp) throw new Error('Invalid match settings')
     for (const selection of [config.p1, config.p2]) {
       if (!content.fighter(selection.fighterId).unlocked || content.skin(selection.skinId).fighterId !== selection.fighterId) {
         throw new Error('Invalid fighter selection')
@@ -155,22 +157,34 @@ export class CombatCore {
     }
   }
 
-  private createActors(): [Actor, Actor] {
+  /** `opening` applies the configured starting health, which only round one uses. */
+  private createActors(opening: boolean): [Actor, Actor] {
     const create = (p: Player) => {
       const selection = p === 0 ? this.config.p1 : this.config.p2
       const def = this.content.fighterBuild(selection.fighterId, selection.techniqueId)
-      return new Actor(def, selection, this.stage.spawn[p], this.stage.groundY, p === 0 ? 1 : -1)
+      const actor = new Actor(def, selection, this.stage.spawn[p], this.stage.groundY, p === 0 ? 1 : -1)
+      const hp = opening ? this.config.startHp?.[p === 0 ? 'p1' : 'p2'] : undefined
+      if (hp !== undefined) actor.hp = Math.min(actor.maxHp, hp)
+      return actor
     }
     return [create(0), create(1)]
   }
 
   private resetActors() {
-    this.actors = this.createActors()
+    this.actors = this.createActors(false)
     this.current.fighters = this.actors
     this.shots.length = 0
     this.throwHold = null
     this.current.hitstop = 0
     this.clearInput()
+  }
+
+  private stats(): MatchResult['stats'] {
+    const [a, b] = this.actors, t = this.tally
+    return {
+      hitsTaken: [t.hitsTaken[0], t.hitsTaken[1]], projectileHitsTaken: [t.projectileHitsTaken[0], t.projectileHitsTaken[1]],
+      perfectBlocks: [t.perfectBlocks[0], t.perfectBlocks[1]], fightTicks: this.clock, hp: [a.hp, b.hp], maxHp: [a.maxHp, b.maxHp],
+    }
   }
 
   private roundTicks() { return (this.config.roundSeconds ?? Rules.roundSeconds) * 60 }
@@ -186,7 +200,7 @@ export class CombatCore {
 
   /** Player 1 is always local; the second side is a person, the CPU or the training dummy. */
   private inputs(p1: InputFrame, p2: InputFrame): [InputFrame, InputFrame] {
-    if (this.config.mode === 'quick') return [p1, this.cpuInput()]
+    if (cpuControlsP2(this.config.mode)) return [p1, this.cpuInput()]
     if (this.config.mode === 'versus') return [p1, p2]
     const dummy = this.actors[1]
     switch (this.training.dummy) {
@@ -230,7 +244,7 @@ export class CombatCore {
     const needed = Math.ceil((this.config.bestOf ?? Rules.defaultBestOf) / 2)
     if (s.wins.some(w => w >= needed) || s.round >= Rules.maxRounds) {
       const winner = s.wins[0] === s.wins[1] ? 'draw' : s.wins[0] > s.wins[1] ? 1 : 2
-      const result: MatchResult = { matchId: this.config.matchId, winner, rounds: [...s.wins], reason: this.lastReason }
+      const result: MatchResult = { matchId: this.config.matchId, winner, rounds: [...s.wins], reason: this.lastReason, stats: this.stats() }
       s.phase = 'matchEnd'
       s.result = result
       this.event('matchEnd')
@@ -534,7 +548,10 @@ export class CombatCore {
     d.blockstun = Math.max(1, m.blockstun - (perfect ? Rules.perfectGuardStunReduction : 0))
     d.vx = Rules.blockPush * a.facing
     d.setAnimation('block', 0)
-    if (perfect) d.perfectCooldown = Rules.perfectGuardCooldown
+    if (perfect) {
+      d.perfectCooldown = Rules.perfectGuardCooldown
+      this.tally.perfectBlocks[opponent(p)]++
+    }
     this.event(perfect ? 'perfectBlock' : 'block', {
       player: p, moveId: m.id, damage, fx: 'guard', sfx: perfect ? 'perfect_block' : 'block',
       advantage: d.blockstun - a.remainingMoveTicks(hit.instance),
@@ -550,6 +567,8 @@ export class CombatCore {
     const damage = hitDamage(base, a.comboHits, hit.startup, a.buffTicks ? a.buffMultiplier : 1)
     d.hp = Math.max(0, d.hp - damage)
     a.comboDamage += damage
+    this.tally.hitsTaken[opponent(p)]++
+    if (hit.projectile) this.tally.projectileHitsTaken[opponent(p)]++
     const alreadyAirborne = d.y < this.stage.groundY
     d.stopMove()
     d.blockstun = 0
