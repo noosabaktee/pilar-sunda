@@ -1,57 +1,79 @@
 import Phaser from 'phaser'
-import { registry } from '../content/registry'
-import type { CombatCore, CombatEvent } from '../core'
+import { registry, type Move } from '../content/registry'
+import { HUD_FACE } from '../content/schemas'
+import type { CombatCore, CombatEvent, FighterView, ReadonlyView } from '../core'
+import { attackFrame, type AnimationSet, type AnimationStrip } from './animation'
 import type { GameSettings, MatchConfig } from './contracts'
-import { attackFrame, type AnimationSet } from './animation'
-export const textureKey = (skin: string, animation: string) => skin + '/' + animation
+import { downsampleBox } from './pixels'
 
-function hudPortrait(scene: Phaser.Scene, skin: string): string {
-  const key = textureKey(skin, 'hud-face')
+export const textureKey = (skin: string, animation: string) => skin + '/' + animation
+export const fxKinds = ['hit', 'guard', 'dust', 'maung', 'projectile', 'lightning', 'super'] as const
+
+const INK = 0x1c1921
+const GOLD = 0xe4c87c
+const LIGHT = '#fff2cf'
+const HUD_FACE_SIZE = HUD_FACE.crop / HUD_FACE.scale
+const EFFECT_POOL = 12
+const EFFECT_LIFETIME = 20
+const SOUND_COOLDOWN = 4
+const MAX_SOUNDS = 8
+const CUT_IN_TICKS = 30
+const HP_BAR = { width: 222, leftX: 52, rightX: 366, y: 26, height: 8 }
+const METER_BAR = { leftX: 15, rightX: 476, y: 333, width: 143 }
+
+type Fighter = ReadonlyView<FighterView>
+
+/** Builds a 38x38 HUD face from the costume's selection portrait by an exact 3:1 box reduction. */
+function hudPortrait(scene: Phaser.Scene, skinId: string): string {
+  const key = textureKey(skinId, 'hud-face')
+  const portrait = textureKey(skinId, 'portrait')
   if (scene.textures.exists(key)) return key
-  const portrait = textureKey(skin, 'portrait')
-  const texture = scene.textures.createCanvas(key, 38, 38)
-  if (!texture) return portrait
-  const context = texture.getContext()
-  context.imageSmoothingEnabled = true
-  context.imageSmoothingQuality = 'high'
-  context.drawImage(scene.textures.get(portrait).getSourceImage() as HTMLImageElement,
-    51, 3, 106, 106, 0, 0, 38, 38)
+  const texture = scene.textures.createCanvas(key, HUD_FACE_SIZE, HUD_FACE_SIZE)
+  const scratch = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (!texture || !scratch) return portrait
+  const [x, y] = registry.skin(skinId).hudFace
+  scratch.canvas.width = scratch.canvas.height = HUD_FACE.crop
+  scratch.drawImage(scene.textures.get(portrait).getSourceImage() as HTMLImageElement,
+    x, y, HUD_FACE.crop, HUD_FACE.crop, 0, 0, HUD_FACE.crop, HUD_FACE.crop)
+  const source = scratch.getImageData(0, 0, HUD_FACE.crop, HUD_FACE.crop).data
+  const pixels = downsampleBox(source, HUD_FACE.crop, HUD_FACE.scale)
+  texture.getContext().putImageData(new ImageData(pixels, HUD_FACE_SIZE, HUD_FACE_SIZE), 0, 0)
   texture.refresh()
   return key
 }
 
-const ink = 0x1c1921
-const gold = 0xe4c87c
-const light = '#fff2cf'
-const fxKinds = ['hit', 'guard', 'dust', 'maung', 'projectile', 'lightning', 'super'] as const
-export { fxKinds }
+const signed = (n: number) => (n > 0 ? '+' : '') + n
 
+/** Renders the match from read-only core state and plays event feedback. Owns no combat rules. */
 export class ArenaPresentation {
   private readonly stage
+  private readonly training: boolean
   private readonly layers: Phaser.GameObjects.Image[]
   private readonly actors: Phaser.GameObjects.Sprite[]
   private readonly shadows: Phaser.GameObjects.Ellipse[]
-  private readonly ribbons: Phaser.GameObjects.Graphics
+  private readonly hud: Phaser.GameObjects.Graphics
   private readonly boxes: Phaser.GameObjects.Graphics
   private readonly energy: Phaser.GameObjects.Graphics
   private readonly motes: Phaser.GameObjects.Graphics
   private readonly clock: Phaser.GameObjects.Text
   private readonly subtitle: Phaser.GameObjects.Text
   private readonly banner: Phaser.GameObjects.Text
+  private readonly frameData: Phaser.GameObjects.Text
+  private readonly recordingText: Phaser.GameObjects.Text
+  private readonly historyText: Phaser.GameObjects.Text
   private readonly combos: Phaser.GameObjects.Text[]
   private readonly cut: Phaser.GameObjects.Container
   private readonly cutPortrait: Phaser.GameObjects.Image
   private readonly cutText: Phaser.GameObjects.Text
-  private readonly pool: { sprite: Phaser.GameObjects.Sprite; born: number }[]
+  private readonly effects: { sprite: Phaser.GameObjects.Sprite; born: number }[]
   private readonly projectiles: Phaser.GameObjects.Sprite[]
   private readonly hpTrail = [1, 1]
-  private readonly historyText: Phaser.GameObjects.Text
   private readonly lastSound = new Map<string, number>()
   private readonly feet: number[]
   private readonly poseTicks = [0, 0]
   private readonly poseNames = ['', '']
   private readonly poses: AnimationSet[]
-  private readonly moves
+  private readonly moves: Map<string, Move>[]
   private lastPhase = ''
   private lastTick = -1
   private lastEvent = -1
@@ -61,111 +83,135 @@ export class ArenaPresentation {
   private nextEffect = 0
   private roundBanner = 'RONDE SELESAI'
 
-  get cutInCaption(): string {
-    return this.cut.visible ? this.cutText.text : ''
-  }
-
-  constructor(private readonly scene: Phaser.Scene, private readonly core: CombatCore, private readonly config: MatchConfig, private readonly settings: GameSettings) {
+  constructor(private readonly scene: Phaser.Scene, private readonly core: CombatCore, private readonly config: MatchConfig,
+    private readonly settings: GameSettings) {
     this.stage = registry.stage(config.stageId)
-    this.layers = this.stage.layers.map(layer => scene.add.image(320, 180, layer.file)
-      .setDepth(layer.depth === 4 ? 8 : layer.depth))
+    this.training = config.mode === 'training'
+    const players = [config.p1, config.p2]
+    this.layers = this.stage.layers.map(layer => scene.add.image(320, 180, layer.file).setDepth(layer.depth === 4 ? 8 : layer.depth))
     this.motes = scene.add.graphics().setDepth(4)
     this.energy = scene.add.graphics().setDepth(5)
-    const players = [config.p1, config.p2]
     this.poses = players.map(p => scene.cache.json.get('meta:' + p.skinId) as AnimationSet)
-    this.moves = players.map(p => new Map(registry.fighterBuild(p.fighterId,p.techniqueId).moves.map(m => [m.id,m])))
+    this.moves = players.map(p => new Map(registry.fighterBuild(p.fighterId, p.techniqueId).moves.map(m => [m.id, m])))
     this.shadows = players.map(() => scene.add.ellipse(0, this.stage.groundY, 45, 6, 0x342729, .51).setDepth(4))
     this.feet = players.map(() => this.stage.groundY)
     this.actors = players.map(p => scene.add.sprite(0, 0, textureKey(p.skinId, 'idle')).setDepth(6))
     this.boxes = scene.add.graphics().setDepth(12)
-    this.ribbons = scene.add.graphics().setDepth(21)
-    this.pool = Array.from({ length: 12 }, () => ({ sprite: scene.add.sprite(0, 0, 'fx:hit').setDepth(10).setVisible(false), born: -100 }))
-    this.projectiles = Array.from({ length: 12 }, () => scene.add.sprite(0, 0, 'fx:projectile').setDepth(7).setVisible(false).setAngle(90))
-
-    players.forEach((p, index) => {
-      const right = index === 1
-      const x = right ? 607 : 33
-      scene.add.image(x, 28, hudPortrait(scene, p.skinId)).setDisplaySize(38, 38).setFlipX(right).setDepth(22)
-      this.label(right ? 587 : 53, 11, registry.fighter(p.fighterId).name.toUpperCase(), 11, right ? 1 : 0)
-      this.label(right ? 587 : 53, 37, right ? (config.mode === 'quick' ? 'CPU' : config.mode === 'training' ? 'DUMMY' : 'P2') : 'P1', 8, right ? 1 : 0, '#e6cd87')
-      this.label(right ? 620 : 20, 323, 'TENAGA', 8, right ? 1 : 0, '#f4db94')
-    })
+    this.hud = scene.add.graphics().setDepth(21)
+    this.effects = Array.from({ length: EFFECT_POOL }, () => ({ sprite: scene.add.sprite(0, 0, 'fx:hit').setDepth(10).setVisible(false), born: -100 }))
+    this.projectiles = Array.from({ length: EFFECT_POOL }, () => scene.add.sprite(0, 0, 'fx:projectile').setDepth(7).setVisible(false).setAngle(90))
+    players.forEach((p, index) => this.drawNameplate(p.skinId, p.fighterId, index === 1))
     this.clock = this.label(320, 9, '99', 26, .5)
     this.combos = [this.label(17, 65, '', 13, 0), this.label(623, 65, '', 13, 1)]
     this.subtitle = this.label(320, 74, '', 13, .5, '#ffea9e').setBackgroundColor('#302932')
     this.banner = this.label(320, 117, '', 29, .5).setStroke('#201a22', 5)
+    this.frameData = this.label(320, 52, '', 8, .5, '#bcecf2').setBackgroundColor('#28232c')
+    this.recordingText = this.label(320, 322, '', 8, .5, '#ffb59a').setBackgroundColor('#28232c')
     this.historyText = this.label(320, 337, '', 8, .5, '#fff3c9').setBackgroundColor('#28232c')
 
-    const backing = scene.add.graphics().fillStyle(ink, .89).fillRect(0, 0, 640, 104)
-      .fillStyle(gold).fillRect(0, 0, 640, 2).fillRect(0, 101, 640, 2)
+    const backing = scene.add.graphics().fillStyle(INK, .89).fillRect(0, 0, 640, 104)
+      .fillStyle(GOLD).fillRect(0, 0, 640, 2).fillRect(0, 101, 640, 2)
     this.cutPortrait = scene.add.image(140, 51, textureKey(config.p1.skinId, 'portrait')).setDisplaySize(112, 83)
-    this.cutText = scene.add.text(200, 50, '', { fontFamily: 'monospace', fontStyle: 'bold', fontSize: '20px', color: light, resolution: 1 }).setOrigin(0, .5)
+    this.cutText = scene.add.text(200, 50, '', { fontFamily: 'monospace', fontStyle: 'bold', fontSize: '20px', color: LIGHT, resolution: 1 }).setOrigin(0, .5)
     this.cut = scene.add.container(0, 104, [backing, this.cutPortrait, this.cutText]).setDepth(20).setVisible(false)
   }
 
-  private label(x: number, y: number, value: string, size: number, align: number, color = light) {
-    return this.scene.add.text(x, y, value, { fontFamily: 'monospace', fontSize: size + 'px', fontStyle: 'bold', color,
-      resolution: 1, stroke: '#241e27', strokeThickness: size < 10 ? 2 : 3 }).setOrigin(align, 0).setDepth(22)
+  get cutInCaption(): string {
+    return this.cut.visible ? this.cutText.text : ''
   }
-  sound(id: string) {
-    const now = this.core.state.tick
-    if (this.settings.mute || !this.settings.sfx || !this.scene.cache.audio.exists(id) || now - (this.lastSound.get(id) ?? -100) < 4) return
-    if (this.scene.sound.getAllPlaying().length >= 8) return
-    this.lastSound.set(id, now)
-    this.scene.sound.play(id, { volume: this.settings.master * this.settings.sfx })
-  }
-  private say(value: string, ticks = 65) {
-    this.subtitle.setText(' ' + value + ' ')
-    this.subtitleUntil = this.core.state.tick + ticks
-  }
+
+  // ---------------------------------------------------------------------------
+  // Events
+  // ---------------------------------------------------------------------------
+
   event(event: CombatEvent) {
     if (event.id === this.lastEvent) return
     this.lastEvent = event.id
     const index = event.player ?? 0
     const fighter = this.core.state.fighters[index]
-    const target = this.core.state.fighters[index === 0 ? 1 : 0]
-    const spec = registry.fighter(fighter.id)
     const move = event.moveId ? this.moves[index].get(event.moveId) : undefined
-    if (event.type === 'superConfirmed') {
-      this.sound(move?.sfx ?? 'heavy_hit')
-      const shout = event.text ?? move?.dialog ?? move?.name ?? 'SUPER'
-      if (this.settings.reducedMotion) this.say(shout)
-      else {
-        this.cutText.setText(shout)
-        this.cutPortrait.setTexture(textureKey(fighter.skinId, 'portrait')).setDisplaySize(112, 83)
-        this.cutUntil = this.core.state.tick + 30
-        this.scene.cameras.main.shake(100, .002)
+    switch (event.type) {
+      case 'superConfirmed': return this.showSuper(event, fighter, move)
+      case 'hit': case 'block': case 'perfectBlock': return this.showImpact(event, index, move)
+      case 'moveStart':
+        this.sound('whoosh')
+        if (move?.dialog && !move.cinematic) this.say(move.dialog)
+        return
+      case 'projectileSpawn': return this.sound(event.sfx ?? 'lightning')
+      case 'throwTech': case 'counter':
+        this.say(event.text ?? 'BALAS!', 35)
+        if (event.sfx) this.sound(event.sfx)
+        return
+      case 'roundStart': {
+        this.sound('countdown')
+        const taunts = registry.fighter(fighter.id).taunts
+        return this.say(taunts[(this.core.state.round - 1) % taunts.length])
       }
-    } else if (event.type === 'hit' || event.type === 'block' || event.type === 'perfectBlock') {
-      const guard = event.type !== 'hit'
-      this.sound(guard ? (event.type === 'perfectBlock' ? 'perfect_block' : 'block') : move?.cinematic ? 'heavy_hit' : (event.sfx ?? move?.sfx ?? 'medium_hit'))
-      const fx = guard ? 'guard' : event.fx ?? move?.fx ?? 'hit'
-      const part = this.pool[this.nextEffect++ % this.pool.length]
-      part.born = this.core.state.tick
-      part.sprite.setTexture('fx:' + fx, 0).setPosition(target.x - 11 * fighter.facing, target.y - (move?.level === 'low' ? 18 : 55))
-        .setFlipX(fighter.facing < 0).setScale(this.settings.reducedMotion ? .53 : .83).setVisible(true)
-      if (event.type === 'perfectBlock') this.say('TANGKIS SEMPURNA', 35)
-    } else if (event.type === 'moveStart') {
-      this.sound('whoosh')
-      if (move?.dialog && !move.cinematic) this.say(move.dialog)
-    } else if (event.type === 'projectileSpawn') this.sound(event.sfx ?? 'lightning')
-    else if (event.type === 'throwTech' || event.type === 'counter') {
-      this.say(event.text ?? 'BALAS!',35)
-      if (event.sfx) this.sound(event.sfx)
-    } else if (event.type === 'roundStart') {
-      this.sound('countdown')
-      this.say(spec.taunts[(this.core.state.round - 1) % spec.taunts.length])
-    }
-    else if (event.type === 'ko') this.sound('ko')
-    else if (event.type === 'roundEnd') {
-      this.roundBanner = event.text ?? (this.core.state.seconds === 0 ? 'WAKTU HABIS' : 'K.O.')
-      if (event.player !== undefined) this.say(spec.victory, 90)
+      case 'ko': return this.sound('ko')
+      case 'roundEnd':
+        this.roundBanner = event.text ?? (this.core.state.seconds === 0 ? 'WAKTU HABIS' : 'K.O.')
+        if (event.player !== undefined) this.say(registry.fighter(fighter.id).victory, 90)
+        return
+      default: return
     }
   }
 
+  private showSuper(event: CombatEvent, fighter: Fighter, move: Move | undefined) {
+    this.sound(move?.sfx ?? 'heavy_hit')
+    const shout = event.text ?? move?.dialog ?? move?.name ?? 'SUPER'
+    if (this.settings.reducedMotion) {
+      this.say(shout)
+      return
+    }
+    this.cutText.setText(shout)
+    this.cutPortrait.setTexture(textureKey(fighter.skinId, 'portrait')).setDisplaySize(112, 83)
+    this.cutUntil = this.core.state.tick + CUT_IN_TICKS
+    this.scene.cameras.main.shake(100, .002)
+  }
+
+  private showImpact(event: CombatEvent, index: number, move: Move | undefined) {
+    const attacker = this.core.state.fighters[index]
+    const target = this.core.state.fighters[index === 0 ? 1 : 0]
+    const guarded = event.type !== 'hit'
+    const sound = guarded ? (event.type === 'perfectBlock' ? 'perfect_block' : 'block')
+      : move?.cinematic ? 'heavy_hit' : event.sfx ?? move?.sfx ?? 'medium_hit'
+    this.sound(sound)
+    const effect = this.effects[this.nextEffect++ % this.effects.length]
+    effect.born = this.core.state.tick
+    effect.sprite.setTexture('fx:' + (guarded ? 'guard' : event.fx ?? move?.fx ?? 'hit'), 0)
+      .setPosition(target.x - 11 * attacker.facing, target.y - (move?.level === 'low' ? 18 : 55))
+      .setFlipX(attacker.facing < 0).setScale(this.settings.reducedMotion ? .53 : .83).setVisible(true)
+    if (event.type === 'perfectBlock') this.say('TANGKIS SEMPURNA', 35)
+    if (this.training && move && event.advantage !== undefined) this.showFrameData(index, move, guarded, event.advantage)
+  }
+
+  /** Training readout: startup/active/recovery and the attacker's advantage after this contact. */
+  private showFrameData(index: number, move: Move, guarded: boolean, advantage: number) {
+    const who = index === 0 ? '' : 'LAWAN · '
+    const outcome = guarded ? 'Tangkis' : 'Kena'
+    this.frameData.setText(` ${who}${move.name} ${move.startup}/${move.active}/${move.recovery} · ${outcome} ${signed(advantage)} `)
+  }
+
+  sound(id: string) {
+    const now = this.core.state.tick
+    const { mute, sfx, master } = this.settings
+    if (mute || !sfx || !this.scene.cache.audio.exists(id) || now - (this.lastSound.get(id) ?? -100) < SOUND_COOLDOWN) return
+    if (this.scene.sound.getAllPlaying().length >= MAX_SOUNDS) return
+    this.lastSound.set(id, now)
+    this.scene.sound.play(id, { volume: master * sfx })
+  }
+
+  private say(value: string, ticks = 65) {
+    this.subtitle.setText(' ' + value + ' ')
+    this.subtitleUntil = this.core.state.tick + ticks
+  }
+
+  // ---------------------------------------------------------------------------
+  // Drawing
+  // ---------------------------------------------------------------------------
+
   draw(debug: boolean, inputHistory: string) {
     const s = this.core.state
-    if (this.lastTick === s.tick && !debug) this.boxes.clear()
     const advanced = s.tick !== this.lastTick
     const ticks = this.lastTick < 0 ? 1 : Math.max(0, s.tick - this.lastTick)
     this.lastTick = s.tick
@@ -174,107 +220,172 @@ export class ArenaPresentation {
       this.sound('fight_start')
     }
     this.lastPhase = s.phase
-    const focus = (s.fighters[0].x + s.fighters[1].x - 640) / 2
-    this.layers.forEach((layer, i) => {
-      if (i === 1 || i === 2) {
-        const shift = Math.round(Phaser.Math.Clamp(focus * this.stage.layers[i].parallax * .10, -3, 3))
-        layer.setScale(1 + Math.abs(shift)/320,1).setX(320-shift)
-      }
-    })
+    this.drawParallax()
     this.boxes.clear()
-    this.motes.clear()
-    if (!this.settings.reducedMotion) {
-      const t = s.tick
-      for (let i = 0; i < 8; i++) {
-        const x = (61 * i + t * .31) % 660 - 10
-        const y = 130 + (i * 23) % 121 + Math.sin(t / 53 + i) * 8
-        this.motes.fillStyle(i % 2 ? 0xd0b66b : 0x899c53, .67).fillRect(Math.round(x), Math.round(y), 3, 1)
-      }
-      this.motes.lineStyle(1, 0x47424d, .6)
-      for (let i = 0; i < 3; i++) {
-        const x = Math.round(640 - (t * .13 + i * 12) % 660)
-        const y = 93 + i % 2 * 4
-        const flap = Math.sin(t / 10 + i) > 0 ? 2 : -1
-        this.motes.lineBetween(x - 3, y - flap, x, y).lineBetween(x, y, x + 3, y - flap)
-      }
-    }
-    const hud = this.ribbons.clear()
-    hud.fillStyle(ink, .94).fillRect(12, 7, 268, 42).fillRect(360, 7, 268, 42).fillRect(291, 3, 58, 40)
-      .fillStyle(gold).fillRect(12, 7, 268, 2).fillRect(360, 7, 268, 2).fillRect(291, 41, 58, 2)
+    this.drawAmbience(s.tick)
+    this.drawHudFrame()
     this.energy.clear()
     for (let i = 0; i < 2; i++) {
-      const f = s.fighters[i]
-      const right = i === 1
-      const strips = this.poses[i]
-      const idle = strips.idle
-      const activeMove = f.moveId ? this.moves[i].get(f.moveId) : undefined
-      const activeTick = f.moveTick - 1 - (activeMove?.startup ?? 0)
-      let poseIndex = 0
-      if (activeMove?.poseSequence) {
-        while (poseIndex+1 < activeMove.hitOffsets.length && activeMove.hitOffsets[poseIndex+1] <= activeTick) poseIndex++
-      }
-      const pose = activeMove?.poseSequence?.[poseIndex] ?? f.animation
-      const name = strips[pose] ? pose : 'idle' 
-      const info = strips[name] ?? idle
-      if (name !== this.poseNames[i]) { this.poseNames[i] = name; this.poseTicks[i] = 0 }
-      else if (advanced && !s.hitstop) this.poseTicks[i] += ticks
-      const frame = activeMove
-        ? attackFrame(info, activeMove, f.moveTick)
-        : (info.loop ? Math.floor(this.poseTicks[i] * info.fps / 60) % info.frames : Math.min(info.frames - 1, Math.floor(this.poseTicks[i] * info.fps / 60)))
-      this.actors[i].setTexture(textureKey(f.skinId, name), Math.max(0, frame)).setOrigin(...info.origin).setFlipX(f.facing < 0)
-        .setPosition(Math.round(f.x), Math.round(f.y))
-      this.shadows[i].setX(f.x).setScale(Math.max(.42, 1 - (this.stage.groundY - f.y) / 260), 1)
-      if (this.feet[i] === this.stage.groundY && f.y < this.stage.groundY) this.sound('jump')
-      if (this.feet[i] < this.stage.groundY && f.y >= this.stage.groundY) this.sound('land')
-      this.feet[i] = f.y
-      if (f.targetX !== null) {
-        this.energy.lineStyle(2, 0x9eefff).strokeEllipse(f.targetX, this.stage.groundY - 1, 46, 8)
-          .lineStyle(1, 0xfff2c9, .75).lineBetween(f.targetX, this.stage.groundY - 73, f.targetX, this.stage.groundY)
-      }
-      if (f.buffTicks) this.energy.lineStyle(2, gold, .9).strokeEllipse(f.x, f.y - 1, 49, 9)
-      if (debug) {
-        for (const [box, color] of [[f.pushbox, 0xafc8ff], [f.hurtbox, 0x92ffa7], [f.hitbox, 0xff7771]] as const) {
-          if (box) this.boxes.lineStyle(1, color).strokeRect(box.x, box.y, box.width, box.height)
-        }
-      }
-      const hp = f.hp / f.maxHp
-      this.hpTrail[i] = Math.max(hp, this.hpTrail[i] - ticks * .004)
-      const barX = right ? 366 : 52
-      const barW = 222
-      const health = (value: number, color: number, y: number, h: number) => {
-        const w = Math.round(barW * value)
-        hud.fillStyle(color).fillRect(right ? barX : barX + barW - w, y, w, h)
-      }
-      hud.fillStyle(0x776858).fillRect(barX - 1, 25, barW + 2, 10).fillStyle(0x473945).fillRect(barX, 26, barW, 8)
-      health(this.hpTrail[i], 0xd48665, 26, 8)
-      health(hp, hp > .25 ? 0xa2b968 : 0xee895c, 26, 8)
-      health(hp, hp > .25 ? 0xdfdf8e : 0xffc282, 26, 2)
-      for (let n = 0; n < 2; n++) hud.fillStyle(n < s.wins[i] ? gold : 0x665963).fillCircle(right ? 377 + n * 9 : 263 - n * 9, 41, 3)
-      const mx = right ? 476 : 15
-      hud.fillStyle(ink, .92).fillRect(mx, 333, 149, 13).fillStyle(0x6b5c60).fillRect(mx + 2, 335, 145, 9)
-      const mw = Math.round(143 * f.meter / 100)
-      hud.fillStyle(f.meter >= 100 ? 0xffdf88 : 0x88bbcb).fillRect(right ? mx + 146 - mw : mx + 3, 336, mw, 7)
-      for (let n = 1; n < 4; n++) hud.fillStyle(ink).fillRect(mx + 2 + n * 36, 335, 1, 9)
-      this.combos[i].setText(f.comboHits > 1 ? f.comboHits + ' HIT' : '')
+      this.drawFighter(i, advanced && !s.hitstop, ticks, debug)
+      this.drawHealthAndMeter(i, ticks)
     }
-    this.pool.forEach(({ sprite, born }) => {
-      const age = s.tick - born
-      if (age >= 20 || age < 0) sprite.setVisible(false)
-      else if (sprite.visible) sprite.setFrame(Math.min(7, Math.floor(age * .4)))
+    this.drawEffects(debug)
+    this.drawTexts(inputHistory)
+  }
+
+  private drawNameplate(skinId: string, fighterId: string, right: boolean) {
+    const x = right ? 607 : 33
+    this.scene.add.image(x, 28, hudPortrait(this.scene, skinId)).setDisplaySize(HUD_FACE_SIZE, HUD_FACE_SIZE).setFlipX(right).setDepth(22)
+    this.label(right ? 587 : 53, 11, registry.fighter(fighterId).name.toUpperCase(), 11, right ? 1 : 0)
+    const role = right ? (this.config.mode === 'quick' ? 'CPU' : this.training ? 'DUMMY' : 'P2') : 'P1'
+    this.label(right ? 587 : 53, 37, role, 8, right ? 1 : 0, '#e6cd87')
+    this.label(right ? 620 : 20, 323, 'TENAGA', 8, right ? 1 : 0, '#f4db94')
+  }
+
+  private label(x: number, y: number, value: string, size: number, align: number, color = LIGHT) {
+    return this.scene.add.text(x, y, value, {
+      fontFamily: 'monospace', fontSize: size + 'px', fontStyle: 'bold', color, resolution: 1,
+      stroke: '#241e27', strokeThickness: size < 10 ? 2 : 3,
+    }).setOrigin(align, 0).setDepth(22)
+  }
+
+  private drawParallax() {
+    const [a, b] = this.core.state.fighters
+    const focus = (a.x + b.x - 640) / 2
+    this.layers.forEach((layer, i) => {
+      if (i !== 1 && i !== 2) return
+      const shift = Math.round(Phaser.Math.Clamp(focus * this.stage.layers[i].parallax * .10, -3, 3))
+      layer.setScale(1 + Math.abs(shift) / 320, 1).setX(320 - shift)
     })
+  }
+
+  /** Drifting rice-field motes and distant birds; skipped with reduced motion. */
+  private drawAmbience(tick: number) {
+    this.motes.clear()
+    if (this.settings.reducedMotion) return
+    for (let i = 0; i < 8; i++) {
+      const x = (61 * i + tick * .31) % 660 - 10
+      const y = 130 + (i * 23) % 121 + Math.sin(tick / 53 + i) * 8
+      this.motes.fillStyle(i % 2 ? 0xd0b66b : 0x899c53, .67).fillRect(Math.round(x), Math.round(y), 3, 1)
+    }
+    this.motes.lineStyle(1, 0x47424d, .6)
+    for (let i = 0; i < 3; i++) {
+      const x = Math.round(640 - (tick * .13 + i * 12) % 660)
+      const y = 93 + i % 2 * 4
+      const flap = Math.sin(tick / 10 + i) > 0 ? 2 : -1
+      this.motes.lineBetween(x - 3, y - flap, x, y).lineBetween(x, y, x + 3, y - flap)
+    }
+  }
+
+  private drawHudFrame() {
+    this.hud.clear()
+      .fillStyle(INK, .94).fillRect(12, 7, 268, 42).fillRect(360, 7, 268, 42).fillRect(291, 3, 58, 40)
+      .fillStyle(GOLD).fillRect(12, 7, 268, 2).fillRect(360, 7, 268, 2).fillRect(291, 41, 58, 2)
+  }
+
+  private drawFighter(i: number, advancePose: boolean, ticks: number, debug: boolean) {
+    const f = this.core.state.fighters[i]
+    const strips = this.poses[i]
+    const move = f.moveId ? this.moves[i].get(f.moveId) : undefined
+    const name = this.poseName(f, move, strips)
+    const strip = strips[name] ?? strips.idle
+    if (name !== this.poseNames[i]) {
+      this.poseNames[i] = name
+      this.poseTicks[i] = 0
+    } else if (advancePose) this.poseTicks[i] += ticks
+    const frame = move ? attackFrame(strip, move, f.moveTick) : this.loopFrame(strip, this.poseTicks[i])
+    this.actors[i].setTexture(textureKey(f.skinId, name), Math.max(0, frame)).setOrigin(...strip.origin)
+      .setFlipX(f.facing < 0).setPosition(Math.round(f.x), Math.round(f.y))
+    const groundY = this.stage.groundY
+    this.shadows[i].setX(f.x).setScale(Math.max(.42, 1 - (groundY - f.y) / 260), 1)
+    if (this.feet[i] === groundY && f.y < groundY) this.sound('jump')
+    if (this.feet[i] < groundY && f.y >= groundY) this.sound('land')
+    this.feet[i] = f.y
+    if (f.targetX !== null) {
+      this.energy.lineStyle(2, 0x9eefff).strokeEllipse(f.targetX, groundY - 1, 46, 8)
+        .lineStyle(1, 0xfff2c9, .75).lineBetween(f.targetX, groundY - 73, f.targetX, groundY)
+    }
+    if (f.buffTicks) this.energy.lineStyle(2, GOLD, .9).strokeEllipse(f.x, f.y - 1, 49, 9)
+    if (debug) {
+      this.boxes.lineStyle(1, 0xafc8ff).strokeRect(f.pushbox.x, f.pushbox.y, f.pushbox.width, f.pushbox.height)
+      this.boxes.lineStyle(1, 0x92ffa7).strokeRect(f.hurtbox.x, f.hurtbox.y, f.hurtbox.width, f.hurtbox.height)
+      if (f.hitbox) this.boxes.lineStyle(1, 0xff7771).strokeRect(f.hitbox.x, f.hitbox.y, f.hitbox.width, f.hitbox.height)
+    }
+    this.combos[i].setText(f.comboHits > 1 ? f.comboHits + ' HIT' : '')
+  }
+
+  /** Multi-pose techniques switch strips at each hit offset; everything else uses the state animation. */
+  private poseName(f: Fighter, move: Move | undefined, strips: AnimationSet) {
+    let pose = f.animation
+    if (move?.poseSequence) {
+      const activeTick = f.moveTick - 1 - move.startup
+      let poseIndex = 0
+      while (poseIndex + 1 < move.hitOffsets.length && move.hitOffsets[poseIndex + 1] <= activeTick) poseIndex++
+      pose = move.poseSequence[poseIndex] ?? pose
+    }
+    return strips[pose] ? pose : 'idle'
+  }
+
+  private loopFrame(strip: AnimationStrip, ticks: number) {
+    const frame = Math.floor(ticks * strip.fps / 60)
+    return strip.loop ? frame % strip.frames : Math.min(strip.frames - 1, frame)
+  }
+
+  private drawHealthAndMeter(i: number, ticks: number) {
+    const f = this.core.state.fighters[i], right = i === 1, hud = this.hud
+    const hp = f.hp / f.maxHp
+    this.hpTrail[i] = Math.max(hp, this.hpTrail[i] - ticks * .004)
+    const barX = right ? HP_BAR.rightX : HP_BAR.leftX
+    const fill = (value: number, color: number, height: number) => {
+      const w = Math.round(HP_BAR.width * value)
+      hud.fillStyle(color).fillRect(right ? barX : barX + HP_BAR.width - w, HP_BAR.y, w, height)
+    }
+    hud.fillStyle(0x776858).fillRect(barX - 1, HP_BAR.y - 1, HP_BAR.width + 2, HP_BAR.height + 2)
+      .fillStyle(0x473945).fillRect(barX, HP_BAR.y, HP_BAR.width, HP_BAR.height)
+    fill(this.hpTrail[i], 0xd48665, HP_BAR.height)
+    fill(hp, hp > .25 ? 0xa2b968 : 0xee895c, HP_BAR.height)
+    fill(hp, hp > .25 ? 0xdfdf8e : 0xffc282, 2)
+    const wins = this.core.state.wins[i]
+    for (let n = 0; n < 2; n++) hud.fillStyle(n < wins ? GOLD : 0x665963).fillCircle(right ? 377 + n * 9 : 263 - n * 9, 41, 3)
+    const mx = right ? METER_BAR.rightX : METER_BAR.leftX
+    hud.fillStyle(INK, .92).fillRect(mx, METER_BAR.y, 149, 13).fillStyle(0x6b5c60).fillRect(mx + 2, METER_BAR.y + 2, 145, 9)
+    const mw = Math.round(METER_BAR.width * f.meter / 100)
+    hud.fillStyle(f.meter >= 100 ? 0xffdf88 : 0x88bbcb).fillRect(right ? mx + 146 - mw : mx + 3, METER_BAR.y + 3, mw, 7)
+    for (let n = 1; n < 4; n++) hud.fillStyle(INK).fillRect(mx + 2 + n * 36, METER_BAR.y + 2, 1, 9)
+  }
+
+  private drawEffects(debug: boolean) {
+    const s = this.core.state
+    for (const { sprite, born } of this.effects) {
+      const age = s.tick - born
+      if (age >= EFFECT_LIFETIME || age < 0) sprite.setVisible(false)
+      else if (sprite.visible) sprite.setFrame(Math.min(7, Math.floor(age * .4)))
+    }
     this.projectiles.forEach((sprite, i) => {
       const p = s.projectiles[i]
       sprite.setVisible(Boolean(p))
-      if (p) {
-        sprite.setPosition(Math.round(p.x + p.width / 2), Math.round(p.y + p.height / 2))
-          .setDisplaySize(p.height * 1.6, p.width * 1.3).setFrame(Math.floor(s.tick / 4) % 4)
-        if (debug) this.boxes.lineStyle(1, 0xff7771).strokeRect(p.x, p.y, p.width, p.height)
-      }
+      if (!p) return
+      sprite.setPosition(Math.round(p.x + p.width / 2), Math.round(p.y + p.height / 2))
+        .setDisplaySize(p.height * 1.6, p.width * 1.3).setFrame(Math.floor(s.tick / 4) % 4)
+      if (debug) this.boxes.lineStyle(1, 0xff7771).strokeRect(p.x, p.y, p.width, p.height)
     })
+  }
+
+  private drawTexts(inputHistory: string) {
+    const s = this.core.state
     this.cut.setVisible(s.tick < this.cutUntil)
     this.subtitle.setVisible(s.tick < this.subtitleUntil && !this.cut.visible)
-    this.banner.setText(s.phase === 'intro' ? 'RONDE ' + s.round : s.phase === 'roundEnd' ? this.roundBanner : s.tick < this.fightBannerUntil ? 'MULAI!' : '')
-    this.clock.setText(this.config.mode === 'training' ? '∞' : String(s.seconds).padStart(2, '0'))
-    this.historyText.setText(this.config.mode === 'training' && inputHistory ? 'Tombol  '+inputHistory : '')
+    const banner = s.phase === 'intro' ? 'RONDE ' + s.round : s.phase === 'roundEnd' ? this.roundBanner : s.tick < this.fightBannerUntil ? 'MULAI!' : ''
+    this.banner.setText(banner)
+    this.clock.setText(this.training ? '∞' : String(s.seconds).padStart(2, '0'))
+    this.historyText.setText(this.training && inputHistory ? 'Tombol  ' + inputHistory : '')
+    this.frameData.setVisible(this.training && this.frameData.text !== '')
+    this.recordingText.setText(this.training ? this.recordingLabel() : '')
+  }
+
+  private recordingLabel() {
+    const { recording, ticks, capacity } = this.core.recording
+    if (recording) return ` ● REKAM ${(ticks / 60).toFixed(1)}/${capacity / 60} dtk${ticks >= capacity ? ' · PENUH' : ''} `
+    return ''
   }
 }

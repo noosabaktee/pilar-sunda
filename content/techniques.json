@@ -12,7 +12,9 @@
     ],
     "sequence": [
       "medium"
-    ]
+    ],
+    "meterCost": 0,
+    "hitstop": 10
   },
   {
     "id": "kdm:sapu",
@@ -27,7 +29,9 @@
     ],
     "sequence": [
       "special2"
-    ]
+    ],
+    "meterCost": 0,
+    "hitstop": 10
   },
   {
     "id": "kdm:tri-maung",
@@ -46,7 +50,9 @@
       "light",
       "medium",
       "special3"
-    ]
+    ],
+    "meterCost": 30,
+    "hitstop": 10
   },
   {
     "id": "zeus:tinju",
@@ -61,7 +67,9 @@
     ],
     "sequence": [
       "medium"
-    ]
+    ],
+    "meterCost": 0,
+    "hitstop": 10
   },
   {
     "id": "zeus:guntur",
@@ -76,7 +84,9 @@
     ],
     "sequence": [
       "special2"
-    ]
+    ],
+    "meterCost": 0,
+    "hitstop": 10
   },
   {
     "id": "zeus:tri-olympus",
@@ -95,7 +105,9 @@
       "light",
       "heavy",
       "special2"
-    ]
+    ],
+    "meterCost": 30,
+    "hitstop": 10
   },
   {
     "id": "prabu:tapak-raja",
@@ -110,7 +122,9 @@
     ],
     "sequence": [
       "medium"
-    ]
+    ],
+    "meterCost": 0,
+    "hitstop": 10
   },
   {
     "id": "prabu:hentak-pakuan",
@@ -125,7 +139,9 @@
     ],
     "sequence": [
       "special2"
-    ]
+    ],
+    "meterCost": 0,
+    "hitstop": 10
   },
   {
     "id": "prabu:tri-lodaya",
@@ -144,6 +160,8 @@
       "light",
       "medium",
       "special3"
-    ]
+    ],
+    "meterCost": 30,
+    "hitstop": 10
   }
 ]

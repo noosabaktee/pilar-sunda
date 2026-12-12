@@ -25,6 +25,14 @@
       "sha256": "0bb4d7afb3705d222ee17efda9c90df46807ee1c48e76b26beb0c0039685a6e1"
     },
     {
+      "path": "audio/bgm/olympus.wav",
+      "bytes": 1512044,
+      "sha256": "b9c08106b37245a8d71c494def930b9bb51d9005a6cf72012011cc856d3b2c11",
+      "durationSeconds": 34.286,
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    {
       "path": "audio/bgm/select.wav",
       "bytes": 756044,
       "sha256": "9377c9d4aedcb52f44a6f95e86388244ac4821f385f2fa8a28a12eb2f67e4ec3",

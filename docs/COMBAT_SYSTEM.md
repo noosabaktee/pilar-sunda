@@ -33,3 +33,22 @@ Seeded FSM states: approach, retreat, guard, poke, punish, special, recover. Eas
 
 ## Cinematic
 Only on confirmed super hit: 24–36 ticks bounded presentation freeze (or shorter reduced-motion option); portrait, callout, darkened background, special FX, sound. Core determines result independent of effects. On whiff/block show standard attack, no guaranteed damage. No rapid strobe or violent gore. Test pause/KO during super and cleanup.
+
+## Implementation notes · December 12
+
+### Move contract and content
+`src/core/moves.ts` fixes the core slots and commands: `light` L, `medium` M, `heavy` H, `low` 2+H, `air` air+H, `throw` L+M, `super` S. `special1`..`special5` take motion commands (236/214/623 + button). `special6` on `214+H` is reserved for the equipped shop technique. The registry (`src/content/registry.ts`) rejects reused commands, a core move on another command, unknown slots, specials on 214+H and missing core moves. The core receives the validated catalog via `new CombatCore(config, content)` and never imports the registry. Gameplay constants (round, meter, throw, guard, knockdown and push values) live in `src/core/rules.ts`. Hitstop is the per-move `hitstop` field.
+
+### CPU (`src/core/cpu/`)
+- `perception.ts` keeps a 32-tick ring of snapshots. Each decision reads the opponent as seen `reaction` ticks ago, never the current or future input.
+- `moveBook.ts` classifies moves from data only: anti-air (fastest launcher no slower than heavy, else heavy), combo ender (strongest special the medium cancels into), punish list, pokes, projectile, targeted strike, buff and counter. A new fighter that follows the move contract needs no CPU code.
+- `plan.ts` turns a decision into steps (hold, press, motion shortcut, hit-confirm, wait-until). The steps go through the same input buffer, command parser, costs and cancel rules as a player. Passive holds are aborted when the delayed view shows a new threat.
+- `cpu.ts` decides in priority order: defend (projectile dodge or guard, telegraph sidestep, throw tech, counter, guard at the right height), anti-air, punish recovery within the opening, approach a knocked-down opponent, buff, then close-range (guard break, pre-emptive guard, super, hit-confirmed combo, sweep, poke followed by an optional short guard) or neutral (zone, targeted strike, special, jump-in, dash, walk).
+- `profiles.ts` sets each difficulty's reaction delay (easy 18–30, normal 10–18, hard 6–12 ticks) and decision weights. Every level gets the same damage, HP and frame data.
+- Unit tests in `tests/systems.test.ts` show that hard beats easy over four fighter pairs, and that a seeded match is deterministic and uses at least five different moves. A local 12-seed sweep during tuning gave hard 12–0 against easy, normal 12–0 against easy and hard 8–4 against normal (CPU against CPU, not human play).
+
+### Training
+The dummy can stand still, guard, jump, play as the CPU, record or play back. In record mode Player 1's controls drive the dummy for up to 600 ticks (10 s) while Player 1 stands still. Recording stores input relative to the dummy's facing, so playback mirrors correctly after a side switch. Playback loops. The arena shows "● REKAM x/10 dtk" while recording. Changing the dummy clears only the dummy's buffer and the CPU, so Player 1's input history stays.
+
+### Frame data
+`frameSummary(move)` (`src/core/frameData.ts`) returns startup/active/recovery and, for mid/low/overhead strikes, the advantage on block and on hit (omitted for launchers) for a hit on the first active frame. Hit and block events carry the actual `advantage`: defender stun (blockstun, hitstun, or knockdown + getup) minus the attacker's remaining move ticks. Training shows the last move's frame data and the result, e.g. `Peupeuh Gancang 4/3/9 · Tangkis -1`.

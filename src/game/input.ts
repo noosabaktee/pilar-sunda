@@ -1,7 +1,7 @@
 import { Button, type InputFrame } from '../core'
 import { defaultBindings, fallbackBindings, keyLabel } from './bindings'
 
-type Side = 0 | 1
+export type Side = 0 | 1
 const actions: Record<string, number> = {
   left: Button.Left, right: Button.Right, up: Button.Up, down: Button.Down,
   light: Button.Light, medium: Button.Medium, heavy: Button.Heavy, guard: Button.Guard, super: Button.Super,
@@ -77,12 +77,19 @@ export class ArenaInput {
     const label=labels.filter((_,bit)=>mask & (1<<bit)).join('+')
     if (label) this.record(label)
   }
-  touch(pointerId: number, mask: number) {
-    const source='touch-'+pointerId
-    if(this.active && mask && this.players[0].sources.get(source)!==mask) this.recordPad(mask,false)
-    this.change(0,source,mask)
+  /** On-screen pad input. Side 1 is accepted only in Local Versus. */
+  touch(side: Side, pointerId: number, mask: number) {
+    if (side === 1 && !this.versus) return
+    const source = 'touch-' + pointerId
+    if (side === 0 && this.active && mask && this.players[0].sources.get(source) !== mask) this.recordPad(mask, false)
+    this.change(side, source, mask)
   }
-  special(id: string) { if (this.active) {this.players[0].shortcut = id; this.record('Jurus '+id.replace('special',''))} }
+  /** Quick-special button: queues a registered special for the next tick. */
+  special(side: Side, id: string) {
+    if (!this.active || (side === 1 && !this.versus)) return
+    this.players[side].shortcut = id
+    if (side === 0) this.record('Jurus ' + id.replace('special', ''))
+  }
   setActive(enabled: boolean) {
     this.active = enabled
     this.recent.length=0

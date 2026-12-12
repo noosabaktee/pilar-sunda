@@ -303,6 +303,7 @@ select {cursor:pointer;background:#252923;color:var(--cream);border:1px solid #5
 .technique-art .pose-still {animation:none;background-position-x:var(--impact)}
 .technique-stats {display:block;font:12px/1.4 monospace;color:#ded6c8}
 .technique-stats b {color:#f3c260}
+.technique-cost {color:#8fd3ff}
 .technique-picker {margin:0 8px 8px;padding-top:8px;border-top:1px solid #545760}
 .technique-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .technique-launch {width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#1a202b;border:1px solid #606673;color:var(--cream);padding:8px 12px}

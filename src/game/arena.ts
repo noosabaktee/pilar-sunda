@@ -30,7 +30,7 @@ let previousDisposal: Promise<void> = Promise.resolve()
 export async function openArena(parent: HTMLElement, config: MatchConfig, settings: GameSettings, callbacks: ArenaCallbacks, signal: AbortSignal): Promise<ArenaHandle | null> {
   await previousDisposal
   if (signal.aborted) return null
-  const core = new CombatCore(config)
+  const core = new CombatCore(config, registry)
   let debug = false
   let paused = false
   let failed = false

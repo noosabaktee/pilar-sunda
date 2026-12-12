@@ -21,7 +21,7 @@ function config(id='kdm',mode:MatchConfig['mode']='versus',overrides:Partial<Mat
     stageId:'tatar-pasundan',seed:123456,difficulty:'normal',...overrides}
 }
 function setup(id='kdm',mode:MatchConfig['mode']='versus',overrides:Partial<MatchConfig>={}) {
-  const core=new CombatCore(config(id,mode,overrides))
+  const core=new CombatCore(config(id,mode,overrides),registry)
   core.skipIntro(); core.step()
   return core
 }
@@ -72,7 +72,7 @@ describe('content and input',()=>{
     expect(()=>buildRegistry({...raw,skins:[...skins,skins[0]]},manifest.files)).toThrow(/Duplicate/)
     expect(()=>buildRegistry({...raw,combos:[{...combos[0],steps:['missing']}]},manifest.files)).toThrow(/Unknown/)
     expect(()=>buildRegistry(raw,[])).toThrow(/Missing asset/)
-    expect(()=>new CombatCore(config('kdm','versus',{p1:{fighterId:'kdm',skinId:'zeus:default'}}))).toThrow()
+    expect(()=>new CombatCore(config('kdm','versus',{p1:{fighterId:'kdm',skinId:'zeus:default'}}),registry)).toThrow()
     const invalid=structuredClone(fighters)
     invalid[0].moves[0].hitOffsets=[invalid[0].moves[0].active]
     expect(()=>buildRegistry({...raw,fighters:invalid},manifest.files)).toThrow()
@@ -109,7 +109,7 @@ describe('equipped shop techniques',()=>{
     expect(techniqueDamage(t)).toBe(t.price===0 ? 85 : t.price===150 ? 155 : 216)
   })
   it('rejects a technique belonging to the other fighter',()=>{
-    expect(()=>new CombatCore(config('kdm','training',{p1:{fighterId:'kdm',skinId:'kdm:default',techniqueId:'zeus:guntur'}}))).toThrow(/technique/)
+    expect(()=>new CombatCore(config('kdm','training',{p1:{fighterId:'kdm',skinId:'kdm:default',techniqueId:'zeus:guntur'}}),registry)).toThrow(/technique/)
   })
 })
 
@@ -341,7 +341,7 @@ describe('live combat',()=>{
   })
   it.each(['easy','normal','hard'] as const)('CPU on %s wins a full match using ordinary commands and replays deterministically',difficulty=>{
     const options=config('zeus','quick',{difficulty})
-    const a=new CombatCore(options),b=new CombatCore(options)
+    const a=new CombatCore(options,registry),b=new CombatCore(options,registry)
     const recorder=new ReplayRecorder(options)
     let damages=0
     for(let i=0;i<30000 && !a.state.result;i++) {

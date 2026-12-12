@@ -43,7 +43,8 @@
 .arena-moves { display: grid }
 .arena-moves > div { display: flex; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid #514752; font-size: 13px }
 .arena-moves kbd { min-width: 56px; color: #bcecf2; font-family: inherit }
-.arena-moves small { margin-left: auto; color: #dfc492; white-space: nowrap }
+.arena-moves .arena-frames { margin-left: auto; font-style: normal; font-size: 11px; color: #a9c9b4; white-space: nowrap }
+.arena-moves small { color: #dfc492; white-space: nowrap }
 .arena-combo { display: grid; gap: 3px; font-size: 12px }
 .arena-touch { display: none; }
 @media (pointer: coarse), (hover: none) {
@@ -62,6 +63,21 @@
   .arena-touch .pressed { background: #886945; border-color: #fff0c1 }
   .arena-shortcuts { display: flex; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); gap: 3px }
   .arena-shortcuts select, .arena-shortcuts button { height: 36px; padding: 3px 6px; font-size: 12px; max-width: 135px }
+
+  /* Local Versus: two mirrored half-width clusters, each with pad, attacks and quick special. */
+  .arena-touch.compact { --pad: clamp(62px, calc(72px * var(--touch-scale)), 92px); --gap: 6px }
+  .arena-touch.compact.side-p1 { right: 50% }
+  .arena-touch.compact.side-p2 { left: 50% }
+  .arena-touch.compact .arena-dpad { width: var(--pad); font-size: 13px }
+  .arena-touch.compact.side-p2 .arena-dpad { left: auto; right: 0 }
+  .arena-touch.compact .arena-attacks { gap: 2px }
+  .arena-touch.compact.side-p1 .arena-attacks { right: auto; left: calc(var(--pad) + var(--gap)) }
+  .arena-touch.compact.side-p2 .arena-attacks { right: calc(var(--pad) + var(--gap)) }
+  .arena-touch.compact .arena-attacks button { width: clamp(32px, calc(36px * var(--touch-scale)), 44px); height: clamp(30px, calc(33px * var(--touch-scale)), 40px); font-size: 13px }
+  .arena-touch.compact .arena-shortcuts { transform: none; bottom: calc(2 * clamp(30px, calc(33px * var(--touch-scale)), 40px) + 8px) }
+  .arena-touch.compact.side-p1 .arena-shortcuts { left: calc(var(--pad) + var(--gap)) }
+  .arena-touch.compact.side-p2 .arena-shortcuts { left: auto; right: calc(var(--pad) + var(--gap)) }
+  .arena-touch.compact .arena-shortcuts select, .arena-touch.compact .arena-shortcuts button { height: 30px; font-size: 11px; max-width: 110px }
 }
 @media (max-height: 470px) {
   .arena-toolbar { min-height: 30px; padding-block: 1px }

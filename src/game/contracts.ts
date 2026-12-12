@@ -1,4 +1,4 @@
-import type { MatchConfig } from '../core/types'
+import type { MatchConfig, TrainingOptions as CoreTrainingOptions } from '../core/types'
 export type { MatchConfig } from '../core/types'
 export interface GameSettings {
   master: number
@@ -20,10 +20,8 @@ export interface CompletedMatch {
   roundCount: number
   reason: 'ko' | 'timeout'
 }
-export interface TrainingOptions {
-  dummy: 'idle' | 'guard' | 'jump'
-  refillHp: boolean
-  refillMeter: boolean
+/** Core training options plus the renderer-only hitbox overlay. */
+export interface TrainingOptions extends CoreTrainingOptions {
   debug: boolean
 }
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`

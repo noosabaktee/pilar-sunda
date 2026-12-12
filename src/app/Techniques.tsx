@@ -15,7 +15,10 @@ export function TechniqueArt({ technique, skinId }: { technique:Technique; skinI
 }
 
 export function TechniqueStats({ technique }: { technique:Technique }) {
-  return <span className="technique-stats"><b>{techniqueDamage(technique)} DMG</b> · {technique.hitOffsets.length} hit</span>
+  return <span className="technique-stats">
+    <b>{techniqueDamage(technique)} DMG</b> · {technique.hitOffsets.length} hit
+    {technique.meterCost > 0 && <> · <span className="technique-cost">{technique.meterCost} tenaga</span></>}
+  </span>
 }
 
 export function TechniquePicker({ selected, role, side, skinId, onPick }: {

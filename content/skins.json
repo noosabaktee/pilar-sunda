@@ -6,7 +6,11 @@
     "name": "Pangsi Putih",
     "price": 0,
     "unlockedByDefault": true,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "kdm:maung-emas",
@@ -15,7 +19,11 @@
     "name": "Dinas Gubernur",
     "price": 300,
     "unlockedByDefault": false,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "kdm:wengi-pajajaran",
@@ -24,7 +32,11 @@
     "name": "Loreng TNI",
     "price": 500,
     "unlockedByDefault": false,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "zeus:default",
@@ -33,7 +45,11 @@
     "name": "Olympian Gold",
     "price": 0,
     "unlockedByDefault": true,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "zeus:olympus-royal",
@@ -42,7 +58,11 @@
     "name": "Hoplites Perunggu",
     "price": 300,
     "unlockedByDefault": false,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "zeus:storm-king",
@@ -51,7 +71,11 @@
     "name": "Jubah Badai",
     "price": 500,
     "unlockedByDefault": false,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "prabu:default",
@@ -60,7 +84,11 @@
     "name": "Mahkota Pakuan",
     "price": 0,
     "unlockedByDefault": true,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   },
   {
     "id": "prabu:senapati",
@@ -69,6 +97,10 @@
     "name": "Senapati Pakuan",
     "price": 300,
     "unlockedByDefault": false,
-    "cosmeticOnly": true
+    "cosmeticOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   }
 ]

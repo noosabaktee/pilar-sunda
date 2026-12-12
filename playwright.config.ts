@@ -7,6 +7,6 @@ export default defineConfig({
   workers: 2,
   fullyParallel: true,
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:4175', viewport: {width:1280,height:720}, trace:'retain-on-failure', screenshot:'only-on-failure' },
+  use: { baseURL: 'http://127.0.0.1:4175', serviceWorkers: 'block', viewport: {width:1280,height:720}, trace:'retain-on-failure', screenshot:'only-on-failure' },
   webServer: { command:'npm run build && npm run preview -- --port 4175 --strictPort', url:'http://127.0.0.1:4175', reuseExistingServer:true, timeout:120_000 },
 })

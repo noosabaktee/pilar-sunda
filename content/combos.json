@@ -23,7 +23,7 @@
     "difficulty": "intermediate",
     "condition": "close, all hit",
     "expectedHits": 6,
-    "verifiedDamage": 189
+    "verifiedDamage": 223
   },
   {
     "fighterId": "kdm",
@@ -37,7 +37,7 @@
     "difficulty": "advanced",
     "condition": "close, meter 100 before super",
     "expectedHits": 12,
-    "verifiedDamage": 294
+    "verifiedDamage": 328
   },
   {
     "fighterId": "kdm",
@@ -104,5 +104,45 @@
     "condition": "close, all hit; use cancel windows",
     "expectedHits": 3,
     "verifiedDamage": 198
+  },
+  {
+    "fighterId": "prabu",
+    "name": "Cakar Karaton",
+    "steps": [
+      "light",
+      "medium",
+      "special3"
+    ],
+    "difficulty": "intermediate",
+    "condition": "close, all hit",
+    "expectedHits": 5,
+    "verifiedDamage": 230
+  },
+  {
+    "fighterId": "prabu",
+    "name": "Gelombang Raja",
+    "steps": [
+      "medium",
+      "special2",
+      "super"
+    ],
+    "difficulty": "advanced",
+    "condition": "close, cancel into super on last hit; meter 100",
+    "expectedHits": 6,
+    "verifiedDamage": 389
+  },
+  {
+    "fighterId": "prabu",
+    "name": "Pamungkas Pakuan",
+    "steps": [
+      "light",
+      "medium",
+      "special3",
+      "super"
+    ],
+    "difficulty": "advanced",
+    "condition": "close, meter 100 before super",
+    "expectedHits": 9,
+    "verifiedDamage": 352
   }
 ]
