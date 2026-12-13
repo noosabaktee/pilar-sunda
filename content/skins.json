@@ -102,5 +102,159 @@
       47,
       0
     ]
+  },
+  {
+    "id": "zeus:admin-judol",
+    "fighterId": "zeus",
+    "assetFolder": "characters/zeus/admin-judol",
+    "name": "Admin Judol",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "zeus:pemanah-kala",
+    "fighterId": "zeus",
+    "assetFolder": "characters/zeus/pemanah-kala",
+    "name": "Pemanah Kala",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:senapati-kalamerta",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/senapati-kalamerta",
+    "name": "Senapati Kalamerta",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:prajurit-kala",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/prajurit-kala",
+    "name": "Prajurit Kala",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:ibu-pedagang",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/ibu-pedagang",
+    "name": "Ibu pedagang",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:pemuda",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/pemuda",
+    "name": "Pemuda",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:punggawa",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/punggawa",
+    "name": "Punggawa",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:juru-tani",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/juru-tani",
+    "name": "Juru tani",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:warga-bapak",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/warga-bapak",
+    "name": "Warga (bapak)",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:warga-ibu",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/warga-ibu",
+    "name": "Warga (ibu)",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:warga-remaja",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/warga-remaja",
+    "name": "Warga (remaja)",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
   }
 ]

@@ -2,6 +2,8 @@
 
 Dokumen ini adalah pesanan gambar untuk musuh dan warga (NPC) di Prolog dan Babak I. Semua gambar ini sekarang masih **pinjaman**: musuh dan warga memakai kostum Zeus atau Prabu yang diberi warna lain (lihat `content/adventure.json`, kolom `skinId`, `tint`, dan `art: "placeholder"`). Begitu gambar baru masuk ke folder yang disebut di bawah, kodenya akan disambungkan (lihat bagian 7).
 
+> **Status (13 Desember 2026):** atas permintaan pengguna, semua tokoh di dokumen ini tidak dipesan ke Astra, melainkan digambar lewat kode oleh `tools/draw_story_cast.py` (boneka berangka dengan bayangan volume dan ramp warna yang dikalibrasi dari sprite Prabu, tanpa gambar acuan): keempat musuh di bagian 4 dan warga di bagian 5 (ibu pedagang, pemuda, punggawa, juru tani, serta tiga warga kerumunan). Efek anak panah dan notifikasi ponsel dibuat oleh `tools/draw_story_fx.py`. Semuanya mengikuti format dan daftar pose di dokumen ini dan sudah dipakai di game. Persetujuan pengguna atas tampilannya masih ditunggu. Jika suatu saat gambar dari alat lain dipakai, simpan di folder yang sama lalu hapus entri tokoh itu dari `DRAWN` di `tools/pack_fighters.py`.
+
 Gaya acuannya adalah sheet yang sudah ada, terutama `references/prabu/senapati/`. Lampirkan sheet itu ke Astra sebagai **acuan gaya**, bukan acuan wajah.
 
 ---

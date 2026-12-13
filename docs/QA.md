@@ -18,6 +18,12 @@ Revision after the user's review: the map is now a painted pixel map with marker
 
 KO call and playtest mode: typecheck, lint, 119 unit tests, 264-asset validation and the production build passed. A separate build with `VITE_TEST_TOOLS=true`, `VITE_TEST_NODE=babak1-5`, `VITE_TEST_UNLOCK_ALL=true` and `VITE_TEST_ENEMY_HP=1` was driven by a temporary Playwright spec: the MODE UJI badge listed the three shortcuts, the game opened the Senapati node directly, one hit won the round, the outro and chapter end played, and the summary showed the "not saved" note and "Babak I · Pilar Ditanam selesai." The spec and build were deleted. Afterwards the normal suite passed 20 of 20 Playwright scenarios in 5.2 minutes.
 
+## Adventure cast, projectiles and painted arenas · 13 December
+
+Typecheck and lint clean; 123 unit tests passed; 572-asset validation and the packer check (19 costumes, distinct silhouettes) passed; production build passed (PowerShell). The full Playwright run passed **20 of 20 in 5.2 minutes**; the stage-select scenario now expects Pasar Malam after Olympus.
+
+In-game check with temporary playtest builds (`VITE_TEST_NODE` = babak1-3, prolog-2, babak1-4, babak1-1, scenes skipped, served on port 4180) and a deleted capture spec: Leuweung Sagara, Pasar Malam, Gerbang Perbatasan and the Karaton Pakuan lembur render with their layers; Pemanah Kala's arrow and Admin Judol's notification card fly mirrored towards the left-hand fighter; the lembur NPCs wear their drawn costumes. The production bundle was rebuilt without test settings afterwards. [Arenas in game](qa/adventure-painted-arenas.png) · [Arrow in flight](qa/adventure-arrow.png). The user has not yet reviewed the look.
+
 ## Gameplay and maintainability revision · 12 December
 
 Typecheck, lint, 87 unit tests (core, profile, systems), production build, 254-asset validation and 19 Playwright scenarios (4.6 min) passed. New unit coverage: move-contract rejections, frame advantage vs. actual recovery, kombo meter cost, training record/playback with facing mirror, CPU dummy, CPU hard-vs-easy and determinism, MoveBook classification and HUD downsampling. New browser coverage: offline launch through the service worker.

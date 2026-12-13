@@ -99,6 +99,13 @@ def review():
         sheet.save(out/(fighter+"-portrait-idle.png"))
 
 MOTION_HEIGHTS = (98, 99, 91, 73, 73, 74, 97, 92, 71, 33, 71, 108)
+
+def drawn_height(fighter, skin):
+    """Costumes drawn by tools/draw_story_cast.py carry a drawn.json marker. They
+    keep one body scale in every pose: each cel is reduced by the same factor,
+    chosen so the standing pose (motion cell 0) reaches this height in pixels."""
+    marker = art_root(fighter, skin)/"drawn.json"
+    return json.loads(marker.read_text(encoding="utf-8"))["standing"] if marker.is_file() else None
 NORMAL_HEIGHTS = (95, 95, 94, 92, 98, 96, 76, 61, 84, 70, 89, 91)
 SPECIAL_HEIGHTS = (94, 91, 71, 102, 94, 86, 96, 99, 91, 89, 79, 89)
 
@@ -132,7 +139,12 @@ def cells(fighter, name, skin):
 def atlas_cels(fighter, group, heights, skin, offset=0):
     result = []
     method = QUANTIZER.get((fighter, skin), Image.Quantize.MEDIANCUT)
-    for source, height in zip(cells(fighter, group, skin), heights):
+    sources = cells(fighter, group, skin)
+    standing = drawn_height(fighter, skin)
+    if standing:
+        factor = standing / cells(fighter, "motion", skin)[0].height
+        heights, offset = [round(s.height * factor) for s in sources], 0
+    for source, height in zip(sources, heights):
         image = cel(source, min(110,height+offset),120,method=method)
         result.append(register(image))
     return result
@@ -194,10 +206,10 @@ def attack_strip(move, n, idle, poses):
             poses.append(idle if i==n-1 else bend(windup,2*(n-i)/n))
     return poses,{"impact":peak,"recover":recover}
 
-def pack_selection_portraits(fighter_id=None):
+def pack_selection_portraits(fighter_id=None, skin_id=None):
     skins = json.loads((ROOT/"content/skins.json").read_text(encoding="utf-8"))
     for skin in skins:
-        if fighter_id and skin["fighterId"] != fighter_id:
+        if fighter_id and skin["fighterId"] != fighter_id or skin_id and skin["id"] != skin_id:
             continue
         folder = ROOT/"public/assets"/skin["assetFolder"]
         master = art_root(skin["fighterId"], folder.name)/"selection-chest.png"
@@ -205,7 +217,7 @@ def pack_selection_portraits(fighter_id=None):
             bust = cel(matte(source, "alpha"), height=146, width=192, portrait=True)
         register(bust, width=208, height=154, foot=154).save(folder/"selection.png", optimize=True)
 
-def pack(fighter_id=None):
+def pack(fighter_id=None, skin_id=None):
     if not (REF/"starter-characters-v1.zip").is_file():
         raise RuntimeError("Preserve the supplied character archive before replacing runtime strips.")
     fighters = json.loads((ROOT/"content/fighters.json").read_text())
@@ -215,8 +227,12 @@ def pack(fighter_id=None):
         if fighter_id and fid != fighter_id:
             continue
         moves = {m["animation"]:m for m in fighter["moves"]}
-        for skin in (s for s in skins if s["fighterId"]==fid):
+        for skin in (s for s in skins if s["fighterId"]==fid and (not skin_id or s["id"]==skin_id)):
             folder = ROOT/"public/assets"/skin["assetFolder"]
+            if not (folder/"animations.json").is_file():
+                # A new costume starts from the default costume's timing.
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder/"animations.json").write_text((LIVE/fid/"default"/"animations.json").read_text())
             idle,movement,attacks = keyframes(fid, folder.name)
             meta_path = folder/"animations.json"
             metadata = json.loads(meta_path.read_text())
@@ -292,12 +308,15 @@ if __name__ == "__main__":
     parser.add_argument("--selection",action="store_true",help="Rebuild chest-up selection portraits")
     parser.add_argument("--check",action="store_true",help="Read runtime frames and verify their transparency and foot registration")
     parser.add_argument("--fighter", choices=[f["id"] for f in json.loads((ROOT/"content/fighters.json").read_text(encoding="utf-8"))], help="Pack only this fighter")
+    parser.add_argument("--skin", help="Pack only this costume id, e.g. zeus:admin-judol (needs --fighter)")
     options = parser.parse_args()
+    if options.skin and not options.fighter:
+        parser.error("--skin needs --fighter")
     if not options.fighter and (options.pack or not (options.check or options.selection)):
         review()
     if options.pack:
-        pack(options.fighter)
+        pack(options.fighter, options.skin)
     if options.pack or options.selection:
-        pack_selection_portraits(options.fighter)
+        pack_selection_portraits(options.fighter, options.skin)
     if options.check:
         check_frames()

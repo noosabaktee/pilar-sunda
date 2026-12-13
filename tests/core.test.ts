@@ -215,6 +215,7 @@ describe('live combat',()=>{
     c.step({held:0,shortcut:'special1'})
     expect(run(c,16).some(e=>e.type==='projectileSpawn')).toBe(true)
     const x=c.state.projectiles[0].x;c.step();expect(c.state.projectiles[0].x).toBeGreaterThan(x)
+    expect(c.state.projectiles[0].direction).toBe(1)
     const hits=attacks(run(c,100))
     expect(hits.map(e=>e.moveId)).toEqual(['special1']);expect(c.state.projectiles).toHaveLength(0)
     const cast=setup('zeus')

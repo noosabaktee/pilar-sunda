@@ -4,7 +4,7 @@ import { HUD_FACE } from '../content/schemas'
 import { Rules, type CombatCore, type CombatEvent, type FighterView, type ReadonlyView } from '../core'
 import { attackFrame, type AnimationSet, type AnimationStrip } from './animation'
 import type { GameSettings, MatchConfig, MatchDecor } from './contracts'
-import { KO_CALL, ROUND_CALL, textureKey } from './loading'
+import { KO_CALL, ROUND_CALL, projectileKey, textureKey } from './loading'
 import { downsampleBox } from './pixels'
 
 export { textureKey } from './loading'
@@ -68,6 +68,8 @@ export class ArenaPresentation {
   private readonly cutText: Phaser.GameObjects.Text
   private readonly effects: { sprite: Phaser.GameObjects.Sprite; born: number }[]
   private readonly projectiles: Phaser.GameObjects.Sprite[]
+  /** Per player: the costume's own projectile texture, or null for the fighter's shared bolt. */
+  private readonly shotTextures: (string | null)[]
   private readonly hpTrail = [1, 1]
   private readonly lastSound = new Map<string, number>()
   private readonly feet: number[]
@@ -105,6 +107,7 @@ export class ArenaPresentation {
     this.hud = scene.add.graphics().setDepth(21)
     this.effects = Array.from({ length: EFFECT_POOL }, () => ({ sprite: scene.add.sprite(0, 0, 'fx:hit').setDepth(10).setVisible(false), born: -100 }))
     this.projectiles = Array.from({ length: EFFECT_POOL }, () => scene.add.sprite(0, 0, 'fx:projectile').setDepth(7).setVisible(false).setAngle(90))
+    this.shotTextures = players.map(p => scene.textures.exists(projectileKey(p.skinId)) ? projectileKey(p.skinId) : null)
     players.forEach((p, index) => this.drawNameplate(p.skinId, p.fighterId, index === 1))
     if (decor?.p2Tint !== undefined) this.actors[1].setTint(decor.p2Tint)
     if (decor?.stageTint !== undefined) for (const layer of this.layers) layer.setTint(decor.stageTint)
@@ -418,8 +421,17 @@ export class ArenaPresentation {
       const p = s.projectiles[i]
       sprite.setVisible(Boolean(p))
       if (!p) return
+      const frame = Math.floor(s.tick / 4) % 4
+      const own = this.shotTextures[p.owner]
       sprite.setPosition(Math.round(p.x + p.width / 2), Math.round(p.y + p.height / 2))
-        .setDisplaySize(p.height * 1.6, p.width * 1.3).setFrame(Math.floor(s.tick / 4) % 4)
+      if (own) {
+        // Drawn at game resolution, pointing right: twice the hit box, mirrored for shots going left.
+        if (sprite.texture.key !== own) sprite.setTexture(own).setAngle(0)
+        sprite.setFlipX(p.direction < 0).setDisplaySize(p.width * 2, p.height * 2).setFrame(frame)
+      } else {
+        if (sprite.texture.key !== 'fx:projectile') sprite.setTexture('fx:projectile').setAngle(90).setFlipX(false)
+        sprite.setDisplaySize(p.height * 1.6, p.width * 1.3).setFrame(frame)
+      }
       if (debug) this.boxes.lineStyle(1, 0xff7771).strokeRect(p.x, p.y, p.width, p.height)
     })
   }

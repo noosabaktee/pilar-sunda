@@ -142,7 +142,10 @@ export function buildRegistry(raw: RawContent, files: readonly { path: string }[
     if (build?.id !== fighterId) throw new Error('Invalid technique for ' + fighterId)
     return build
   }
-  return deepFreeze({ fighters, skins, stages, combos, techniques, technique, fighterBuild, fighter, skin, stage })
+  // Story-only costumes resolve through `skin` but stay out of the roster list
+  // that the shop, character select and saved profiles read.
+  const roster = skins.filter(s => !s.storyOnly)
+  return deepFreeze({ fighters, skins: roster, stages, combos, techniques, technique, fighterBuild, fighter, skin, stage })
 }
 
 export type Registry = ReturnType<typeof buildRegistry>

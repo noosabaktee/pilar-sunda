@@ -2,6 +2,10 @@ import { test, expect, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import fighters from '../../content/fighters.json' with { type: 'json' }
 import skinCatalog from '../../content/skins.json' with { type: 'json' }
+
+/** Costumes on sale or owned; story-only Adventure enemies are excluded. */
+const roster=skinCatalog.filter(s=>!('storyOnly' in s))
+const storyCostumes=skinCatalog.filter(s=>'storyOnly' in s)
 const PROFILE_KEY = 'pilar-sunda:profile'
 
 const qa = 'docs/qa'
@@ -78,7 +82,7 @@ async function enter(p:Page, vsEvidence?:string) {
     await button(p,'Arena berikutnya').click()
     await expect(p.getByRole('heading',{name:/Olympus/})).toBeVisible()
     await p.getByRole('region',{name:'Pilihan arena'}).press('ArrowRight')
-    await expect(p.getByRole('heading',{name:/Tatar Pasundan/})).toBeVisible()
+    await expect(p.getByRole('heading',{name:/Pasar Malam/})).toBeVisible()
     await button(p,'Arena sebelumnya').click()
     await expect(p.getByRole('heading',{name:/Olympus/})).toBeVisible()
   }
@@ -398,12 +402,15 @@ test('all roster costumes carry the selected artwork into the arena and confirme
     const profile=JSON.parse(localStorage.getItem(key)!)
     profile.ownedSkinIds=owned
     localStorage.setItem(key,JSON.stringify(profile))
-  },{key:PROFILE_KEY,owned:skinCatalog.map(s=>s.id)})
+  },{key:PROFILE_KEY,owned:roster.map(s=>s.id)})
   const evidence=qa+'/supers'
   await mkdir(evidence,{recursive:true})
-  for (const skin of skinCatalog) {
+  for (const skin of roster) {
     const fighter=fighters.find(f=>f.id===skin.fighterId)!
     await choose(page,'Training',fighter.name)
+    // Adventure-only costumes never appear among the selectable outfits.
+    for (const story of storyCostumes.filter(s=>s.fighterId===fighter.id))
+      await expect(page.getByRole('group',{name:'Kostum Pemain 1',exact:true}).getByRole('button',{name:story.name,exact:true})).toHaveCount(0)
     await page.getByRole('group',{name:'Kostum Pemain 1',exact:true}).getByRole('button',{name:skin.name,exact:true}).click()
     await expect(page.locator('.side-p1 .entry-figure img')).toHaveAttribute('src',new RegExp(skin.assetFolder+'/selection\\.png$'))
     if (skin.id==='prabu:default') await screenshot(page,'prabu-selection')

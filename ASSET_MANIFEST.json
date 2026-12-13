@@ -1166,6 +1166,1156 @@
       ]
     },
     {
+      "path": "characters/prabu/ibu-pedagang/air.png",
+      "bytes": 7238,
+      "sha256": "1a3ef5e2482f5ff24137d9fb3611341094af0ab428cd467460fcea9492b82704",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/backwalk.png",
+      "bytes": 6037,
+      "sha256": "f56ad7086e8b46cbbdde07457d586fff1fef0a728a69c0d2be5897fd4686356b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/block.png",
+      "bytes": 3704,
+      "sha256": "ef185ebd2090750eedcdfb8730f76f2bb8bb8e7a3cc0ade959a668c74a7f3569",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/crouch.png",
+      "bytes": 4840,
+      "sha256": "a0072447f63590494bed893b21b1d5a9c234662ccd15d68ba3c4ff68f6cb1167",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/dash.png",
+      "bytes": 8799,
+      "sha256": "c7094a34ad4b067c8ae5baba40f1d4c879a3df3434b81dad2b286d7b244590c2",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/defeat.png",
+      "bytes": 6490,
+      "sha256": "7ce3e1e625d2d8e2357fecf9152e8a331c139c4bd45edd7098862a467c96653a",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/getup.png",
+      "bytes": 8678,
+      "sha256": "6cf5568074867d45716d9634d1f716cf36e3b33b5ff9616f267c690bc32010ea",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/heavy.png",
+      "bytes": 7631,
+      "sha256": "fe5ea5396da9c86f4b4059f7a786fe214573bcdfa111af5e2093a2e6d4559104",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/hit.png",
+      "bytes": 3532,
+      "sha256": "bed625b2939b430364f0740e60d72d06a3ec09623a7c941c20f808737b40ac81",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/idle.png",
+      "bytes": 3459,
+      "sha256": "7f00fab0e2a67dff6c5c640abc4a2d73603e7cf543e7c5bbdb10e55b5e39ba68",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/jump.png",
+      "bytes": 7199,
+      "sha256": "f223c4886840310f6a7dbe81df9a2938ea2d092e2a031c0e72c168497d8d4f95",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/knockdown.png",
+      "bytes": 7470,
+      "sha256": "07aa058ff40d8b4bdee86bbdd85b93e0ee176b34f81f8ed077820350011bae22",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/light.png",
+      "bytes": 6585,
+      "sha256": "ae1208a7dc526c411267fba63d03a7db3b371f05d2732f2cdac237051652171f",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/low.png",
+      "bytes": 7351,
+      "sha256": "aa67728eadf0f127e677173c647aae2e8c3c70cfce41f905263cf5b2d914f450",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/medium.png",
+      "bytes": 6844,
+      "sha256": "f757ecce3dd083e3e18fb48ab2454e4e830151bbf5767138b727f701a94c2fd8",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/selection.png",
+      "bytes": 15303,
+      "sha256": "77c10b0b8012d013b023170847eb39e1668c30f17aa49f3bcd67988fa7ef5fd3",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/special1.png",
+      "bytes": 7993,
+      "sha256": "f773f55e70b545d9f16cf7d39fecbceb8c139370f1ba5b9c9edd4c2f980c921a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/special2.png",
+      "bytes": 7906,
+      "sha256": "5dad85770234dae620c898a53a7bc18079a7aa2bb9917a0f47f0476bb1a5b850",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/special3.png",
+      "bytes": 8649,
+      "sha256": "09f43dfb0edfc93b64c55a7f21424d66b04a92c82f4ea80b6ded908c3615c843",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/special4.png",
+      "bytes": 8088,
+      "sha256": "fdec06869ee157a2cc63133f19840bf0989959b7a112522e5cf16bd17d89bee9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/special5.png",
+      "bytes": 7317,
+      "sha256": "b24b5ad26e36545bfc8345b9eb78ff8dde6cf9261c04ef0ee04eb7fa7770927b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/super.png",
+      "bytes": 9394,
+      "sha256": "21ca905bcd198b8bca56b92ee7ba7c4f22162931391c981ca085597879e3a130",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/throw.png",
+      "bytes": 7271,
+      "sha256": "c50436eaadc150e016fbad22f81d67527ecf2670e7d39b3847325d214c80f5e2",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/victory.png",
+      "bytes": 4832,
+      "sha256": "caa4a11fb83d4c73032995c104435970114e811f6e8e0061ab316cf7ec31a4e5",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/ibu-pedagang/walk.png",
+      "bytes": 5988,
+      "sha256": "fe479ebf348d00efdf9bbe68cb3078850aa3748cccaf7352390de6ca3a4e9ea7",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/air.png",
+      "bytes": 7329,
+      "sha256": "1fc18194f9a5c5c241064a8572b7d38f887c80b8fb4c46e68fb89ca70c89ffbb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/juru-tani/backwalk.png",
+      "bytes": 6687,
+      "sha256": "2b2c9320ef8a3cfa7972dabb0d32a42fce3c20adf69de136888c8a1413f8ade1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/block.png",
+      "bytes": 3878,
+      "sha256": "d67c2bd7d387ef8afddd43e64fa2958d03b9fe772f5e121e6e8d40e91cb511df",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/crouch.png",
+      "bytes": 4742,
+      "sha256": "83c6228c7f043985f4eda2960e5aef057360ef744a3d91a777881faf93e2ec94",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/dash.png",
+      "bytes": 8724,
+      "sha256": "1b490529236af2bd3a168a71018b15c44da8bc753b6a31de29ee6f153b774f5a",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/defeat.png",
+      "bytes": 6915,
+      "sha256": "f2a59d1c43ad212b8d38d263357829138c5ab30f0bacdad041f42a0f97f60085",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/getup.png",
+      "bytes": 8670,
+      "sha256": "3a32c0a029b0619c1d1d98696c029db6a8462634a671129538874ecd7a23b268",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/heavy.png",
+      "bytes": 7867,
+      "sha256": "a9c26df48b17f007726dc4106cebec1e6544ee63fdcc0b8cdf4402b2b5534afe",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/hit.png",
+      "bytes": 3820,
+      "sha256": "21619d9250aabbca2291996b4f34175449f30a79a42837c01e8c3033042589d2",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/idle.png",
+      "bytes": 3932,
+      "sha256": "f2ebb78534fc5c4761ebcfcb797682f8df4d42af46ae43531dfc9eaae759503b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/jump.png",
+      "bytes": 7509,
+      "sha256": "723b3aa8b392ea165ad9e12d7f983f1d91838d3efd32928fa1b142bd8700ea52",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/knockdown.png",
+      "bytes": 7879,
+      "sha256": "96d7361f2f7f9619a92edb3739f6d3d89497555e6e28c4b30755921b9e00ce33",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/light.png",
+      "bytes": 6604,
+      "sha256": "27927be936b0a972d997f09329a0f02dfc1ac25c2638d21e03d7ecaff1686c6c",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/low.png",
+      "bytes": 7341,
+      "sha256": "dd1340c4087954b601d6539c0eba395ca1eafaab90fe15cf5874871eb8a8869e",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/medium.png",
+      "bytes": 7172,
+      "sha256": "cca27b3ef568fee2c2143d0537b7156c8b45e7f8c417e84956bf954f64cd81b0",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/selection.png",
+      "bytes": 9897,
+      "sha256": "8ddacc3348cda26d594df09ab5db6eab0af94fe3b8e8bc6a437d1eb9f671c3f4",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/special1.png",
+      "bytes": 8121,
+      "sha256": "8d18275d2d5def9de1c4ad5e58b1ea967e2dc623c487b2d7180e1e387acabeef",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/special2.png",
+      "bytes": 7756,
+      "sha256": "19a11251e24c85622cbe8ee3adbf36134db07e0765984690a80dc5158f64dc64",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/special3.png",
+      "bytes": 8978,
+      "sha256": "d4abcdbe3042a43c12aadc20acedaf5f1b44a93d99e25359cac6f2238dbe8c94",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/special4.png",
+      "bytes": 8186,
+      "sha256": "9aea0ce63cd259e78e379d89e33e0fcae4005b39fe9ec57415a01819c890d023",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/special5.png",
+      "bytes": 7345,
+      "sha256": "148c37c3896a5661c89f5c2f34163b129c7931e71b435de70d05cb54649a2917",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/super.png",
+      "bytes": 9424,
+      "sha256": "0d57a2e5d957fb10cb099361712a24979cc2ca5360778c8a312b48c9dc0fa3b8",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/throw.png",
+      "bytes": 7343,
+      "sha256": "430510659f8ebe030af39fcc3f595cf0b9d37ada26a130663f83b49c32a00a65",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/victory.png",
+      "bytes": 5532,
+      "sha256": "a13c46c4d48c05603fffb5f7bdecd010f8a4e1d0b0ac00588d8adfddb1e0fa3d",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/juru-tani/walk.png",
+      "bytes": 6677,
+      "sha256": "ee66e051185ef776a60df7f723e3f6c356de132fcc105d333e2a7de4f0d5bf06",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/air.png",
+      "bytes": 7887,
+      "sha256": "12ae195b13113c0f9d49e9320e90f1ef0eaaa01b799b55f735a89017ca6cbc4d",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/pemuda/backwalk.png",
+      "bytes": 6911,
+      "sha256": "abe180001aa2796e0d46942b2c30c2af4328e7e2dd324900f512b1579f69cd07",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/block.png",
+      "bytes": 3922,
+      "sha256": "2ab66cd87c6952ff4c32a8add84130d814bc6193eab39d6a258aa80b2199dceb",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/crouch.png",
+      "bytes": 5032,
+      "sha256": "e3132b8c40425376e3e55e245710e3067a4f7fd5410559b99956eceaa73c905b",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/dash.png",
+      "bytes": 9442,
+      "sha256": "a06384f439bdcef98412b9da58f72a010a367410c17163af98deb4e13c46019c",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/defeat.png",
+      "bytes": 7290,
+      "sha256": "b71f4a3adf2e351b34539e2265006951ae67b0c30900554d549fb9acd79a35e3",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/getup.png",
+      "bytes": 9248,
+      "sha256": "882e2110f0c307408c16022c0cac5c8883fd43a6d3ee601ddd1af8a155d685c5",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/heavy.png",
+      "bytes": 8399,
+      "sha256": "8cc27f6e15899e3cc8a7dd7ae601fa48e897dec8eaf23acf2a8a690c839fa250",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/hit.png",
+      "bytes": 4313,
+      "sha256": "b103cb4e8616b7062ea2ea972b38923a0fa313165a9ff49df3cd174481ffec01",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/idle.png",
+      "bytes": 3902,
+      "sha256": "d14bee77fc7242a745b46273aec526722c99a61e6b570c7e67c5d64efebf8c20",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/jump.png",
+      "bytes": 7949,
+      "sha256": "eba274da37352c385d650522b70ed0edd483b6ea74b58ce0d98d5c713ea04864",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/knockdown.png",
+      "bytes": 8257,
+      "sha256": "82529167393d6391933d1c240e633daa7d0e56645dbc781057a6ad326b25d316",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/light.png",
+      "bytes": 7160,
+      "sha256": "e476700a061cd36e1b6f6f6ca3c9f4dbb177d759974a81b2d087797b4b2ce551",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/low.png",
+      "bytes": 8050,
+      "sha256": "ebc6d3804a530aaa416514a565c342ddc87bfbef4e736b9e83272f2d41e36724",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/medium.png",
+      "bytes": 7833,
+      "sha256": "cad6132569eec020961dbef0ae44ca1b0dd18d1022fd86d8ce8bbbf7bebd4e5b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/selection.png",
+      "bytes": 9432,
+      "sha256": "38606e940f86b8c74b53b5379c0563ac2537934ff3655860a774309005705bb7",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/special1.png",
+      "bytes": 8608,
+      "sha256": "abb25820feec1ea44ef9ad9976cd6291e54bae56196f8545bc9f283440e3d783",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/special2.png",
+      "bytes": 8530,
+      "sha256": "2b35accde0c1f27f3daf44bcd20a2d60706ba491ef0a3d61baa23984fd85060c",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/special3.png",
+      "bytes": 9670,
+      "sha256": "68556cd0cd5ace46b0d11b1f419b60a6480b49dfa8bd665628e1546edb17782c",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/special4.png",
+      "bytes": 8842,
+      "sha256": "8115f6b497972900fcbe47ba04a93d1c3a1d9ed2857dd0846ffe7415ebabe84e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/special5.png",
+      "bytes": 7900,
+      "sha256": "a270c4fea9351e707210a1f7682fb7966a722f81dd963c21105dd934cf8009f4",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/super.png",
+      "bytes": 10266,
+      "sha256": "9098055b9aed46fbe33e3b26df9104042c23f6351b2c6c0c3f55782bb4adf784",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/throw.png",
+      "bytes": 8029,
+      "sha256": "561cd0b3a55672a3f93d1e2a63dc83d0d138a17fa556de0c2824768ef6900474",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/victory.png",
+      "bytes": 5333,
+      "sha256": "887a21fd38df0955eff4f1baf6e23440c0cb1e8ebd0bf1dcc92e45f456e794cf",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/pemuda/walk.png",
+      "bytes": 6821,
+      "sha256": "a7a571f6e9f1f89d627157685a136ac5bc341e8811afe9a10c4f177b58abd339",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/air.png",
+      "bytes": 9405,
+      "sha256": "098563954e23d719b26bd5c2a8037d16c377ac9300a26d8637ea7b9f7018e4d0",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/backwalk.png",
+      "bytes": 9148,
+      "sha256": "e8dc771b7eca3b0ea205090e311bf0ba6016e7537598c39d5c94ce7d51fd3bf1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/block.png",
+      "bytes": 4396,
+      "sha256": "3fa479e605526eb1a697bac3c8a9ab597de04759e940437458f8019e3c9d4c6c",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/crouch.png",
+      "bytes": 6083,
+      "sha256": "c8239fcef0164a19d16516250567b279cf7570451f7de5ba017a11a46ee438a5",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/dash.png",
+      "bytes": 10863,
+      "sha256": "69ee26ac06d80674ca87769b912ba89903f26412c2070e43ae9e673881914efa",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/defeat.png",
+      "bytes": 8112,
+      "sha256": "1712a736153d0674bee61730a480f5c27649d0d8c105a088b7ffeb563ee21ca9",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/getup.png",
+      "bytes": 10616,
+      "sha256": "ad8ca3c3cdae60bb8933833c4526245befcc95eaa80bb699794e4900189f63f3",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/heavy.png",
+      "bytes": 9763,
+      "sha256": "d343fe913103471897fb5b5f4f4fd69e817875ac984c92e303868019178dd5c9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/hit.png",
+      "bytes": 4386,
+      "sha256": "6b89a0d9cf22cd32cf376c3b54c480fbc45db5c717eef7363290a39238a868b9",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/idle.png",
+      "bytes": 5052,
+      "sha256": "695aadb99adae2ccb612ecf869f3553dbcabb94bc0669a183f1003a7d9f925bb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/jump.png",
+      "bytes": 9457,
+      "sha256": "05a140d1270f7764c1e67280d51cccdb59734d1c4009053ad6a72bb992196b80",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/knockdown.png",
+      "bytes": 9434,
+      "sha256": "e0d6fedbc5a47edd6c10a562f09c9280976e501503fafe65631840e6a0d61847",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/light.png",
+      "bytes": 6718,
+      "sha256": "8646bbfa874a9590722d919c696f18bad2f9aeb4fd6280db5215e6e232de28f9",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/low.png",
+      "bytes": 9174,
+      "sha256": "0928af34f1eb219702f429d5a8eb6b989e3d054f2d508e7c00e6074cc3671685",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/medium.png",
+      "bytes": 8800,
+      "sha256": "61497108b51ee6feb4597855920711920ed4855d89b89a1fb95b8b6d8323ff0b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/selection.png",
+      "bytes": 13574,
+      "sha256": "36b16879158a31e8e12bda2dc0d5bbf93140f9ee8ea59fede936d5ef8c028092",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/special1.png",
+      "bytes": 9360,
+      "sha256": "9c2187db0cbd80f271a49ffd8ab0b77e0109c9f93c1a91a2511b3401623283b5",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/special2.png",
+      "bytes": 9784,
+      "sha256": "37cc8dfee6d53f4c8c6a2263a32e5227aa7d8d25978915653be64b9d6f40fb7e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/special3.png",
+      "bytes": 9911,
+      "sha256": "0d3f0b8117a92bba3e3eaf42d723be7345d3d85265a628677a152416f568e22c",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/special4.png",
+      "bytes": 9109,
+      "sha256": "dc5d6060349bcf7850f59e8601d7c12804a77c77b339f60233af9bddb11304c2",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/special5.png",
+      "bytes": 9564,
+      "sha256": "b83ae137238300c2217f41bc68a1eb4dc639ac426b50d8ea3c442f11f95578d5",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/super.png",
+      "bytes": 11598,
+      "sha256": "bfeba4fe7437593aa155c07f459496c1f993ffb1ffdf979cf820e52b4f046260",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/throw.png",
+      "bytes": 8895,
+      "sha256": "43784c6e18e16aaa171c331dc3eb4976246ddb37f6965afd46d4fa4dd1978e03",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/victory.png",
+      "bytes": 7836,
+      "sha256": "939c08a32ea9c46d6d2d99d7a8af36451f4305a3c2cb799017c6e2bed1ecc70a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/prajurit-kala/walk.png",
+      "bytes": 9177,
+      "sha256": "53d12bcb01388e5bcc974bd5c9566b41c7e2bd1cb26f69989fe88f2374b2aad1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/air.png",
+      "bytes": 8215,
+      "sha256": "d44b27f527f145b65c206ab5872fab6f28b28af2a169b5828a1934b18b65ca1b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/punggawa/backwalk.png",
+      "bytes": 7235,
+      "sha256": "14a653bdff80068ca7ea9e89998f95d4654fe24e5905795a4ab43120158109cd",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/block.png",
+      "bytes": 4260,
+      "sha256": "b146f91b2579647dad8be30fec2f2a94f19458cc589679ec8a60c5e7e89842b8",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/crouch.png",
+      "bytes": 5692,
+      "sha256": "824a2d59399793a4d6c035d5a6d5a863b6e64613e77437abccbdee0f9c7bc674",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/dash.png",
+      "bytes": 10135,
+      "sha256": "5d0d9b292cc48c0139cbf533ad3a3480c873588b5b382e5f56d222ee8d79ee99",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/defeat.png",
+      "bytes": 7436,
+      "sha256": "b2a45fb88e405a257356767fa937ebdc74b2cec19fdf0a51e50e7f96a9efb1db",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/getup.png",
+      "bytes": 9894,
+      "sha256": "12ad196f58db2d94d33b38cb47f5a9237d8cb2c8648254595f7c933994427070",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/heavy.png",
+      "bytes": 8414,
+      "sha256": "674d3b2e084a8f162ccb916e900d53f80d5aada596f4757c15972c2f7957e7e0",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/hit.png",
+      "bytes": 4163,
+      "sha256": "57a18229d2c2c5949e58728dc51df2244083ed086ab04e15245fac7ddad9e5b7",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/idle.png",
+      "bytes": 3962,
+      "sha256": "51c56d2cb8642ccb432bbf18a21b9ea3f30a355673bd0e7b4a978c12c637a66e",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/jump.png",
+      "bytes": 8838,
+      "sha256": "29c6b3a7da626c58ec9ef6fb3047d5b21bde3cddbc593c60090bede22efe3c4e",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/knockdown.png",
+      "bytes": 8327,
+      "sha256": "88b539f753d6e07c5a825ab9d88fcbc5dd1e0daad1bb912ee3f78b6848d571c1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/light.png",
+      "bytes": 7333,
+      "sha256": "923a034ddbb2906eca968032f88b8b4f9eb5beaa1d5c4859a8b70c517e063961",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/low.png",
+      "bytes": 8451,
+      "sha256": "9790b1dcde29f3c2d72019773f30e6fbe50172e5d149dcb0fc369209bf04c6b0",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/medium.png",
+      "bytes": 7746,
+      "sha256": "844551a8370677f428a94aa92334009bbbc00e0051814e36c78320bceede5ab6",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/selection.png",
+      "bytes": 10744,
+      "sha256": "3b522e0d41e2916c1b82cef4ff173f6170dfadeb5e58b2537472111d22370e3e",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/special1.png",
+      "bytes": 8953,
+      "sha256": "aa429de7bb6730096c0d9b334844a93e4bec149b1ba15f7f1ae7e0e0779bb1ce",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/special2.png",
+      "bytes": 8834,
+      "sha256": "a64ef7102ec0cffcfd5b6d3d540c7f9293e418f9fbb4180c88359c27da36a835",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/special3.png",
+      "bytes": 10014,
+      "sha256": "da0f2a4fab9e6b550acedaa846d9f669315b76e95a69602a54478e910a281a5e",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/special4.png",
+      "bytes": 9102,
+      "sha256": "7c7f0d62da9e91bfcd434d8b4f04ecd4750f5d7e687e44cbbcdec0405b80f8f6",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/special5.png",
+      "bytes": 8373,
+      "sha256": "c14ede7c7651306163c16ad28c5b4cca919ddc5fdc65a5208533b81de063e60f",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/super.png",
+      "bytes": 10153,
+      "sha256": "ad5f5d49834e1e5d8240dce4fd1471d74b8c5bcbc31ff1ab0ea26f0ba10aaa69",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/throw.png",
+      "bytes": 8145,
+      "sha256": "716fdaeef2ba2410709e43b578539c3fa80b07af1db5e2144e08318f7111e707",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/victory.png",
+      "bytes": 5851,
+      "sha256": "0d11717bbc94d631cea5a58de554f321fdab4f8c6aa3b48d5a5f5ae057cc6c45",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/punggawa/walk.png",
+      "bytes": 7241,
+      "sha256": "b29d061c07f72b982b744be8cc48b0438da1f730d89bba148994d03d5d71d8e3",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
       "path": "characters/prabu/senapati/air.png",
       "bytes": 26808,
       "sha256": "b09793f52e4ce4aff5d73b3bde78703e4ecef1582c2ab7544a118b0cad1a92eb",
@@ -1390,6 +2540,1165 @@
       "path": "characters/prabu/senapati/walk.png",
       "bytes": 29795,
       "sha256": "363554fcad2381a68843bef8141080383fd4b7ddb83a72aa883347fea10d3cdb",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/air.png",
+      "bytes": 12831,
+      "sha256": "4d84cac514a03a7927b9e8ec0e9146d6d533469e640abc0aa536276b9ac92f6d",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/backwalk.png",
+      "bytes": 12491,
+      "sha256": "18b0379f074a8009a0c9f942ebb7e8a72e47446de34e1219453355733da186e9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/block.png",
+      "bytes": 5645,
+      "sha256": "99c17d8b54f307d285a235b836eab7ffcb9cfc42e6b6e0242222fbe97aeb0b2f",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/crouch.png",
+      "bytes": 8177,
+      "sha256": "1f48c4e1501f4b5a255493da3d64e8912e5a213ae331d0255d0b76ed2b8c8b2c",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/dash.png",
+      "bytes": 14938,
+      "sha256": "efd9cc0ae27425292da40a8078c3528e5d537b8f7c47286e0cf2b585f3ee7660",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/defeat.png",
+      "bytes": 11299,
+      "sha256": "75b82400cf44f1f0f3386d98e9d34ab8ea7bba1d9d24fcbd25f5c253048fdefd",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/getup.png",
+      "bytes": 15038,
+      "sha256": "f0816c24162658cd45c6a4429bb0ebac0fc7c6492ca5ff969f309c907e4e852d",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/heavy.png",
+      "bytes": 13367,
+      "sha256": "5bf81c79de6c921a8911d8ea1ccc8b4bbdb2418c261ea0e52767b8c2be75f8e1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/hit.png",
+      "bytes": 6019,
+      "sha256": "4bd82bbeabd209e59054fe1b4eebec66e89d774dd4b059325e47c770ec1acf7f",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/idle.png",
+      "bytes": 6301,
+      "sha256": "e80ee5cb6504bf2576a69dc41a8c3737cd3527ee3280067b73c03f90f3445c6f",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/jump.png",
+      "bytes": 12843,
+      "sha256": "9f064c3ad3a0241616c42815bc4e5175fafdb09345539f17c1ddce7b6ab975e4",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/knockdown.png",
+      "bytes": 12974,
+      "sha256": "1e53f00f3493b87abbad63cd6d94a04f96e0d2a67ec77d308eee9a3ff0106b40",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/light.png",
+      "bytes": 11068,
+      "sha256": "ee4d0963165345e13023103abfad849876e95fb0bdce0f4d202085b7e5fc216b",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/low.png",
+      "bytes": 12242,
+      "sha256": "22b3fafbbaf780c7e4c35fcf3f476de106c0bf635a12ba7ee3c1bcb2ea8b82f4",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/medium.png",
+      "bytes": 12155,
+      "sha256": "3ee18bf5389a02d55aef02b4dbf2c759d8a5547704c8854fb856bb3cf751282f",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/selection.png",
+      "bytes": 15528,
+      "sha256": "0821b3d304655dd3bc56f5702909ca1a0e7f261748107d5903a631e0a1580f0b",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/special1.png",
+      "bytes": 12746,
+      "sha256": "427313a21042d08e02d75ae92f1eeee26980586a6160e86a1c5ff91fd8cbc98b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/special2.png",
+      "bytes": 12985,
+      "sha256": "34922e1d98b7e3951fc775248420ae9d082410b3311b9a79c6eaffc8aca3075b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/special3.png",
+      "bytes": 13865,
+      "sha256": "ed59a1b1cbf31112cdd8ed3bbdffdf8352a8f47bf56d554bba25574456c7ce8e",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/special4.png",
+      "bytes": 12356,
+      "sha256": "31c239fa827471b8645d38da2124f792c58f4a12d0149fc44104d9368fd479a8",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/special5.png",
+      "bytes": 12737,
+      "sha256": "267f1e3cdd2c45ae1b5a4dbeb14e94041a81cc559e8ef7f3b8876a243d2cb5b6",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/super.png",
+      "bytes": 15299,
+      "sha256": "1f54521b392be6f861d4c272d9ee4b9b346b44347ab77310063c45b13a22c90a",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/throw.png",
+      "bytes": 12332,
+      "sha256": "27b7401da99f024574010bd26640f8da4eebc428e35b5907d137aa23266f8c24",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/victory.png",
+      "bytes": 10268,
+      "sha256": "c0cc052ae836a4b87e9a0bf23d71aef6dd6c60b8f02ea6d5abe6731e2b62888b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/senapati-kalamerta/walk.png",
+      "bytes": 12349,
+      "sha256": "a73d340db5683cb6ba9e06bd15f71fa896f68cc8e5b2d1fe032b62a1562396f5",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/air.png",
+      "bytes": 7491,
+      "sha256": "59a6aed5ede87377e015c67c3ddbee139454d09237edc0907bb7b07f1f4d3193",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/warga-bapak/backwalk.png",
+      "bytes": 6552,
+      "sha256": "f2c536ddfe4c3820ffca2d3d1979b30908355e096ca820088467fb4c789bffe3",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/block.png",
+      "bytes": 3832,
+      "sha256": "0d5d205492eae83533c2d235ff0f8b43801f9de82ec22af8321edafbca60cc89",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/crouch.png",
+      "bytes": 5038,
+      "sha256": "b1c071903751e184158de221e4f01ff28e7c01b82f8e959e163f67327d5730f5",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/dash.png",
+      "bytes": 9075,
+      "sha256": "9443d69a64a0f1604a274bd6453384ea46edc218996da77f8b54e2ac883e3eb3",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/defeat.png",
+      "bytes": 6623,
+      "sha256": "29ced4ce3642e8fecc509398fe4d79355f5f0f1086067798d7df8f816b07dd73",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/getup.png",
+      "bytes": 8796,
+      "sha256": "44cdd8a1344aca38cfae8c4e90009ad9512b6622fbf1898dbf5062cacfdf63af",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/heavy.png",
+      "bytes": 8060,
+      "sha256": "02d45007a9b192d24761c6f9e987c7e7b8064f1295351c2676ae0b3e4eaf24cd",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/hit.png",
+      "bytes": 3740,
+      "sha256": "3622a8eb92e3b8ce90b255dea2fedaa215443935db839ecf5674fbcc00864215",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/idle.png",
+      "bytes": 3752,
+      "sha256": "e05e3dd4980af90a6fecbfee917c5a2a2bd2883f3a761d450b3197abc17bb2a2",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/jump.png",
+      "bytes": 7580,
+      "sha256": "6e4b3bc2ac62e89edbc70f01428f561785d9ca10ccb23c6293384eaaf7c62beb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/knockdown.png",
+      "bytes": 7509,
+      "sha256": "ec92187516e1645ff4f1c94170b14279876c1adf66f3df63346256320b15539b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/light.png",
+      "bytes": 6635,
+      "sha256": "7738d71580c79a427c3410127650474af4b8956e338a35ce2b3e958f83cb2cc7",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/low.png",
+      "bytes": 7685,
+      "sha256": "a51ead991a01be0be80c55d9970ac9f98d61951dfae8f0f608afd829ff04a697",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/medium.png",
+      "bytes": 7050,
+      "sha256": "96ec27829a507ab20e01c7113d60650f85a57606d11e8044b2a71b4d3ce40fc4",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/selection.png",
+      "bytes": 9929,
+      "sha256": "6890ba24dba7afeb76292cf9c55243d4c00bd3be6d411fdd6481e69db216507d",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/special1.png",
+      "bytes": 8224,
+      "sha256": "1e473adf8a752e1bc03720939c2c789d87db45618dc7419361743f2cd360abff",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/special2.png",
+      "bytes": 8218,
+      "sha256": "b2c2d8512853e9b129d943595f78f47fd6a542348aedd58be4e770725bff001a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/special3.png",
+      "bytes": 9020,
+      "sha256": "48dbed3e0fe5f51cbc9148b72d59f7fb10a422380e338d451aca33fa26d5a5e1",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/special4.png",
+      "bytes": 8336,
+      "sha256": "e05029da6b2e910cd361a370f1f1ed0b1e9924697ad8bb0e04deae0c50a7195a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/special5.png",
+      "bytes": 7500,
+      "sha256": "43108bb76cf74ea58cdc769dfea05d34a56878bc1a8e0be1011cc0439739926d",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/super.png",
+      "bytes": 9889,
+      "sha256": "91cd1aa993527526c00f7786fc62043280d90589292910edd16cfdf4838d15cb",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/throw.png",
+      "bytes": 7301,
+      "sha256": "2a1fae69aae0a3de5861089e5a55330bc5dc24e1a81fd45a308e5cd191b71200",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/victory.png",
+      "bytes": 5146,
+      "sha256": "aa4deda611b80934b8887114d554e4d27a15cadcecfdf3ed3c04c2c13c08aad7",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-bapak/walk.png",
+      "bytes": 6492,
+      "sha256": "0020ce9f998c9933d6b5477e35111e86a6da13330fc3ef51ec12021c7fa8f13b",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/air.png",
+      "bytes": 6568,
+      "sha256": "628332d27545eea3f35eeb1073f3884f488b76bb5b819b74488f1172df97806d",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/warga-ibu/backwalk.png",
+      "bytes": 5661,
+      "sha256": "c58da4e566eade8ac3eb01573db676b254759fdc96f79c62a8febde21b75ca29",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/block.png",
+      "bytes": 3522,
+      "sha256": "beb53f9a92e75acacfc8ea7c800aaaaa6af62ff286767db44711c2404ab1b697",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/crouch.png",
+      "bytes": 4183,
+      "sha256": "acbafed82277391b72f0b1a7356cf8319936ffc748f8b8d0bf760738e8d66616",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/dash.png",
+      "bytes": 7752,
+      "sha256": "fe8d235be7c3e0bc4c95c7bb429f8aad5ee19e63eb62ee62d1a288a555a04727",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/defeat.png",
+      "bytes": 5900,
+      "sha256": "d73445602ad1bc461e028ee62c8e28850e36e095cf14e51db82654fab5489e4f",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/getup.png",
+      "bytes": 7752,
+      "sha256": "38e0b25fa14f63b2f62bd4642aa708cf78eb3bfc863fa61ee6670e6d39a0836f",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/heavy.png",
+      "bytes": 7080,
+      "sha256": "2a30a1ab1d4be5ab362c00c90eb70f1f6fcb3587a1b640de2d58110da51047a6",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/hit.png",
+      "bytes": 3209,
+      "sha256": "9a3d8375fe00e109e1a499f7d76822df2ca865bed90f2addfa5ccf5eece07699",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/idle.png",
+      "bytes": 3202,
+      "sha256": "8c9d915b7e8e44feb244dac3dfe6ae867ccac85bf4c5891a35437d43b30ca730",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/jump.png",
+      "bytes": 6485,
+      "sha256": "636060f62f4fc81a5636c3726e705b2eb227f5fe4e4af02149d59e6ee2b3bcdb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/knockdown.png",
+      "bytes": 6627,
+      "sha256": "0dd357d4eb1e9da5109ee2eec7dee202c9538ae8169cd9be8ebf95ec66683e9f",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/light.png",
+      "bytes": 5913,
+      "sha256": "04053db507ae77fa538ec273eb87ab5eb8e032c6cf3788c40b54cb96190cff70",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/low.png",
+      "bytes": 6585,
+      "sha256": "283ddcc1bd360acc1e6f01612ccaa2d787dfb7cb08602c125b5f444f47b9c3f7",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/medium.png",
+      "bytes": 6235,
+      "sha256": "b31c8f5c946da90c6689e5acc222633806a56952c3867e0348c1bb40cf48de42",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/selection.png",
+      "bytes": 16079,
+      "sha256": "ad65c7f5066d6193378b27e1a6d031994439521d1601967f8d404c53f5b38d66",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/special1.png",
+      "bytes": 7278,
+      "sha256": "a407610d037d943aae8f09edc78c78666f125eeaa59bb8866aaf58c5bc3563d0",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/special2.png",
+      "bytes": 7101,
+      "sha256": "8e050ac25a1f6d5a6ed41dec728ad01246c9e9057adc108e615066a8244823f4",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/special3.png",
+      "bytes": 8050,
+      "sha256": "7cdc9279a4e34a9690aac67eb02158fa74aa535458dd6ad5d903e68789ead2f8",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/special4.png",
+      "bytes": 7423,
+      "sha256": "0d15688718af22df12be5f847e7e57ef53daf81e7896196d6effc4b1242cb8c4",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/special5.png",
+      "bytes": 6631,
+      "sha256": "80201d717331a993a3ae89709c36e7da19de19688b87fd6c2a9a9ef6b826f22e",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/super.png",
+      "bytes": 8309,
+      "sha256": "43540e7cac2c065cb91b18c4be94624e042a37c6dddbaa45742dada13febdf9d",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/throw.png",
+      "bytes": 6407,
+      "sha256": "3afcd2893975eadd8cec98726db01b71b475ac1cf91aa449f954226a89053c56",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/victory.png",
+      "bytes": 4630,
+      "sha256": "139bccb6c19853ce06873dc5ffef22fbbd6d50e4b1c0fc21fbc8c01d262e6a56",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-ibu/walk.png",
+      "bytes": 5732,
+      "sha256": "dbc0ea48a005a6c55b3806b451be3375b72d48cd4ba83da1a06ad9cbefa0835a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/air.png",
+      "bytes": 7429,
+      "sha256": "80d6e8d8e6f32c6fe6a2f59b70211c4030bc5e1b02c079deb6e8e6145c3daca4",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/prabu/warga-remaja/backwalk.png",
+      "bytes": 6713,
+      "sha256": "dd17ea241134d3238d275527cd31b42c08a1419c1fbe6ce2eefb36ccda632731",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/block.png",
+      "bytes": 3911,
+      "sha256": "fe34e69d56d0f80caea298532daea81be8cb9cffef4527a7904263c1f4a599ac",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/crouch.png",
+      "bytes": 4628,
+      "sha256": "b3a32dba4b6b59c86c2c2a00b35e0705eac5f878634eeace06bef277fb16c1f7",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/dash.png",
+      "bytes": 8779,
+      "sha256": "3731c939640c29d20140c90b0679c37e3352841fe004edcd38982bdd1a3eb39e",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/defeat.png",
+      "bytes": 6507,
+      "sha256": "76c1bdcf34e26d0537d919024c54d06a7a8c846566f6adbe494188c202cbdb36",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/getup.png",
+      "bytes": 8443,
+      "sha256": "9c0be689bc1fdbf4df95729fddce202fa09dd4236b7112d262fc3d7fa30badea",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/heavy.png",
+      "bytes": 8006,
+      "sha256": "be1cc0d58dd82712ca367465cc8c0ef6e1728704622748eca7681643af576ba8",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/hit.png",
+      "bytes": 3787,
+      "sha256": "ffcd4e733f0934420282ca46b949a13d864a546ed070c0c533967ae335174b27",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/idle.png",
+      "bytes": 3816,
+      "sha256": "ef8eae608f1b242e58bcded82e93db2e8b0e8acbbc6e19ba0c57357514b33904",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/jump.png",
+      "bytes": 7338,
+      "sha256": "2122403c6e26711bb19892e995e937403bdd28316cde2d22c9fc413bd1713e58",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/knockdown.png",
+      "bytes": 7387,
+      "sha256": "7a71e3f1a6928bc5f78a44fbbe63279d0cc23b5118161f770c417331072a4b50",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/light.png",
+      "bytes": 6443,
+      "sha256": "861e3313107560f8ab6d0d3135d04a815e67d8b95652d176f5cc837c5709c53e",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/low.png",
+      "bytes": 7267,
+      "sha256": "ddd5f989f214fd65e160df5e408c522e2515b986c5e34e02c4c7241c2b193bd9",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/medium.png",
+      "bytes": 7137,
+      "sha256": "960593e36be2f8913d3e80affccf1344ac302650a8e090b359a27f306d114efc",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/selection.png",
+      "bytes": 10356,
+      "sha256": "799a31c45627a9f5897989f54ecf1086d115996f5ebd05970edcee3e54846be1",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/special1.png",
+      "bytes": 8104,
+      "sha256": "60407d16575048c9c3e2fa4643c3c55a53978b6ba33ae1c02de6308ca26e22d6",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/special2.png",
+      "bytes": 7806,
+      "sha256": "44fb7c8b29729f5bae8bbbf0fefe2f0e012e73d7cea71fe860049c1237cc4b48",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/special3.png",
+      "bytes": 8788,
+      "sha256": "7398a93e7ae0a87be6f9c6379202a9682e198c3437fca5161606f10594919f91",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/special4.png",
+      "bytes": 7980,
+      "sha256": "de6517618b256fcd657da1c54e876ed2db41148ac9ec8f2b7313e13d57bcd3df",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/special5.png",
+      "bytes": 7197,
+      "sha256": "846485b89366c83e75907c802b582af00be1ba413301d69c78ba463c64c6b653",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/super.png",
+      "bytes": 9067,
+      "sha256": "a6794e83236e6fee2e6d6ec165dcb0f3fc9b8a831fbc2ea5216ba0e14160a00f",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/throw.png",
+      "bytes": 7164,
+      "sha256": "0fce272184dee263ffe3997c3125a6a66b2bd4667b4098502710d33abffd8353",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/victory.png",
+      "bytes": 5195,
+      "sha256": "31f86cc79670b26fc81d5cb09de0e6c0e174b03b7b7eca1971f7e3f575212fa1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/prabu/warga-remaja/walk.png",
+      "bytes": 6802,
+      "sha256": "771810daac03a5face94c9128d4815c371ef156ef57c78b5a20109c59f855032",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/air.png",
+      "bytes": 9241,
+      "sha256": "b4c705842cc7474187a271323b4c1a6834ab5b12f53cc54a821d1608d967c52a",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/zeus/admin-judol/backwalk.png",
+      "bytes": 8943,
+      "sha256": "db7b2a5184b607bd0e95b1157c4f5fd6447eb42cb713af3b6f571eb20494433a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/block.png",
+      "bytes": 4374,
+      "sha256": "73e8e7702197b8f81ef90ba97a6d56d8b709da50d237674225e2543f3987001a",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/crouch.png",
+      "bytes": 5883,
+      "sha256": "cd35ea37fb68535247b2ddc0c4b6a34047bc9c3ec29ba2824db72305597fd6b7",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/dash.png",
+      "bytes": 10623,
+      "sha256": "50c48c62d4f3cca83f63b5f2599ec105cc678271b1453c8d7ec3385719e5c78e",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/defeat.png",
+      "bytes": 7805,
+      "sha256": "d6d37dbcc407354ed5ca698acd1cd8036d39426c5b8947772dc75ee971002346",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/getup.png",
+      "bytes": 10617,
+      "sha256": "36155a32ef86abe21626a3638869e20758dcb89151b64729e39d0c0cf1f00dd1",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/heavy.png",
+      "bytes": 9728,
+      "sha256": "2c3c8a949ac12c497a93f15c245747e88679d0f01c54edf3073787034c6b28b8",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/hit.png",
+      "bytes": 4212,
+      "sha256": "ca5ba90905d92ce34f6d127b4259cb26e5544da157b7c546cc86043055128866",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/idle.png",
+      "bytes": 5085,
+      "sha256": "5810cff11adb8ae954ca7757f55137ab24c880f2cc3174da0db9af1cc6d1ee1a",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/jump.png",
+      "bytes": 9163,
+      "sha256": "8367770ab869fb52112acdff4d0e836ad84cac02516a857e36c066439ad54fcb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/knockdown.png",
+      "bytes": 9042,
+      "sha256": "5ee0528f9e7d3a9af784f45232d3cb71643283b7296144783becd3d1292fbf22",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/light.png",
+      "bytes": 7384,
+      "sha256": "1be1c74100243ad98b154cf39d27aebd8c6c6570f4901189bb30dfd97e71c557",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/low.png",
+      "bytes": 9194,
+      "sha256": "fe1e17bc374aeefc008624dd91afb008096ead3e0ee5daceb776ef280329fcfb",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/medium.png",
+      "bytes": 8518,
+      "sha256": "03648476c8b9528f143661ed946288340c8c314a15b6e3575cf59800932f6589",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/projectile.png",
+      "bytes": 845,
+      "sha256": "7515e1773af2d4ba69683fb858400be1de66966f743f48eb9067c0ca590b319a",
+      "dimensions": [
+        176,
+        26
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/selection.png",
+      "bytes": 13230,
+      "sha256": "715a443781f74f345612c2b6e89ba0df8cca447a62e850ec1ae06cbf02e7f209",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/special1.png",
+      "bytes": 9347,
+      "sha256": "c9284ca037d8ad5c10a7e0b3961299ebaad7b85b7499099fd3a4ea400274f3c9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/special2.png",
+      "bytes": 9748,
+      "sha256": "bdd785a000ede02e3e9210e9f095352be8cb3ecb154a032e3fa00cde35762c63",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/special3.png",
+      "bytes": 11052,
+      "sha256": "a566546fbdf708914eeda9ed271dfbb93a484fd2ec2e1babc28af962b8aa83b3",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/special4.png",
+      "bytes": 9857,
+      "sha256": "733c7d3a149fd374486595008b488c1365d287502d164181df85535d96cb7752",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/special5.png",
+      "bytes": 9111,
+      "sha256": "4336d7e8bc15234201c3b3ccfb5ef5765baa47d69ab21f9f2e5a28b33594a40a",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/super.png",
+      "bytes": 11175,
+      "sha256": "1e3017a1ffc4e6133079414ff91c12a676c81fdc23a71fce26823d19daee354d",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/throw.png",
+      "bytes": 8685,
+      "sha256": "7e264a1d12b56817320d2205aeebec2b4d8227073ee35feb6ae8c58a12f9577c",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/victory.png",
+      "bytes": 7822,
+      "sha256": "fd818319cb568b3c0ffe11de378c4007364631c16f24a41ec309c2763383a0a9",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/admin-judol/walk.png",
+      "bytes": 8796,
+      "sha256": "f4d36aa0644d507c36c0dc5b17ab081fddce35e7f34f0d84ebb9c07ae6523b9e",
       "dimensions": [
         1024,
         128
@@ -1856,6 +4165,245 @@
       ]
     },
     {
+      "path": "characters/zeus/pemanah-kala/air.png",
+      "bytes": 9888,
+      "sha256": "170d329f381efa2bafadaf4caa710f974fec07fdaf0641e9b62094a520b69f89",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/animations.json",
+      "bytes": 5569,
+      "sha256": "20299bab4d8a30140a18fd35ecfdff14cd99a0679800dad3bf567006c76ff28d"
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/backwalk.png",
+      "bytes": 9616,
+      "sha256": "469f79cdca1a2e4d366d316f73a473ee65dcd461dfbbccf64360970b0be31727",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/block.png",
+      "bytes": 4607,
+      "sha256": "d1bb62a678ff6f272168955dee9893391696ffa61d91e973044181b3073fd512",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/crouch.png",
+      "bytes": 6252,
+      "sha256": "54bb4be7f4cf6cb8c69be5ba0266b8389af57dac57f67807de76bb98a8771688",
+      "dimensions": [
+        384,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/dash.png",
+      "bytes": 11462,
+      "sha256": "b1a2c1cb8c40f323ef2b17150c14b7387d68bf9818c4038fa7ec0f35403b7d64",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/defeat.png",
+      "bytes": 8504,
+      "sha256": "ee22334ed23a4df35b1e13345fc5d007dc59e0b3ca4790e89b511b49a504c330",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/getup.png",
+      "bytes": 11293,
+      "sha256": "101b3b22556d6ed068e9d454629ef1320fdda89951c2c73cec099fee9269e343",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/heavy.png",
+      "bytes": 10349,
+      "sha256": "5ecf18396d8da07f2521cae928591e99ea017742acf46c1dfe42ce635fd64c6e",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/hit.png",
+      "bytes": 4673,
+      "sha256": "38cf86e9e38558d21a450fb7e706e44dd23295be9cbf6f5029917f8ba9e52f75",
+      "dimensions": [
+        512,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/idle.png",
+      "bytes": 5263,
+      "sha256": "641b8768a80c6c6ed765f9a865bb5b9c3110d608c4c410af2bae4952c422b4d6",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/jump.png",
+      "bytes": 9771,
+      "sha256": "291fd7a35ba772795ca42b0e152ef1b357e7324a4235441ad20e57de25f0eb3b",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/knockdown.png",
+      "bytes": 9657,
+      "sha256": "113fd65982d6f4a6894b7fa24aca36fba04d1693e2454f6a9ffa204d08e8a0b1",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/light.png",
+      "bytes": 8177,
+      "sha256": "be11b1c92474d67e70863cfd23213f92ff7716d29d1dd57990766313477ccf1b",
+      "dimensions": [
+        640,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/low.png",
+      "bytes": 9662,
+      "sha256": "7bd71ac4930e9f3191e1710797b28f8812e839360cdaa9203d76d338e3e1e220",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/medium.png",
+      "bytes": 9110,
+      "sha256": "a568d1784246342f2979c1a40765ffc751534484ec8a363f6ec54b0188c66fa6",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/projectile.png",
+      "bytes": 585,
+      "sha256": "0f771cc84b50355212643bfc362e81d51f1213567782e81d41eac89a5ff2af8e",
+      "dimensions": [
+        176,
+        26
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/selection.png",
+      "bytes": 15701,
+      "sha256": "899cc728f614f64b2c7e445e3d8f2026bed27adaef1b1af6ca86972ca8e6a140",
+      "dimensions": [
+        208,
+        154
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/special1.png",
+      "bytes": 10507,
+      "sha256": "b808685c9e96f50e71cef6556a9b1c82bff2983690d07e3a8955b51c7d5f8342",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/special2.png",
+      "bytes": 10797,
+      "sha256": "9c0066a40476b5aa824381df9ae2a5ab397939bca78e7591edfeaae43dfb717a",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/special3.png",
+      "bytes": 11920,
+      "sha256": "0f301f77be46735a4ee6b746d26fe3d3ded83476e5f0833badb08122cde05393",
+      "dimensions": [
+        1280,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/special4.png",
+      "bytes": 10846,
+      "sha256": "560beb58e8b1882754f0720ebc2c0b763a2b153b6b7a989aad4105c32d663012",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/special5.png",
+      "bytes": 9088,
+      "sha256": "dba15352fc7f1da636b4aaf6b0e35932240e6d80aa6c478942098a3da47bffb3",
+      "dimensions": [
+        768,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/super.png",
+      "bytes": 11191,
+      "sha256": "0742a7e51cfef2c279c355cca2191d8587722a3f4d90f4c6e2a7ad9564b65699",
+      "dimensions": [
+        1536,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/throw.png",
+      "bytes": 9274,
+      "sha256": "270d071158420a8cfdd9d5bde32678cb42c5387de9e6bc9ff2ad36167c154c4a",
+      "dimensions": [
+        896,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/victory.png",
+      "bytes": 8018,
+      "sha256": "31acf7cc651367f70efa4ec789711687fde7e309cbda5f9b035326e851846fc7",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
+      "path": "characters/zeus/pemanah-kala/walk.png",
+      "bytes": 9540,
+      "sha256": "90fef90a14629d170aa93d60ed04714cf905af8e584df5c31aa1d8650da4f798",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    {
       "path": "characters/zeus/storm-king/air.png",
       "bytes": 42302,
       "sha256": "ccbe1c0f07c710e34abc03a1f63be8162a06ae5f43ccd6d3135234d8c93e65a3",
@@ -2149,6 +4697,141 @@
       ]
     },
     {
+      "path": "stages/gerbang-perbatasan/foreground.png",
+      "bytes": 6352,
+      "sha256": "cb142f47ef840bcc71ab08d7af57136c72bdbbec0a513ce5ff28add17505d192",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/gerbang-perbatasan/ground.png",
+      "bytes": 97917,
+      "sha256": "049953a4b1d0fa2d9c8d649a9005e73c5a7e73b8326a719b0909da8cb1bb4ada",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/gerbang-perbatasan/mountains.png",
+      "bytes": 23321,
+      "sha256": "7b480bd805ae9bf2b9fefce736fc7247f8d4453398ee0b50a2446d5111fcba13",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/gerbang-perbatasan/sky.png",
+      "bytes": 260753,
+      "sha256": "95b2c30c677ea28d4100a87ace7ffc40e96ade6435fb4b5ea84ed352d31a2ed7",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/gerbang-perbatasan/village.png",
+      "bytes": 71988,
+      "sha256": "583fbe494337b6535685d6039f0a70569366aebaab331160457fd4d36b8bd31f",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/karaton-pakuan/foreground.png",
+      "bytes": 6204,
+      "sha256": "b547118a67ca6949633352bf5df9e8178c87dd01f1d3840ffbbaf487a61e6454",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/karaton-pakuan/ground.png",
+      "bytes": 64145,
+      "sha256": "05fc50bb4eefeff493dcd4c509693107d26ecfd88df058e38bb4f1ac120537e7",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/karaton-pakuan/mountains.png",
+      "bytes": 35510,
+      "sha256": "e11ca55713789e618df8d01935d041e5dd9bdd8b21487281099b958ce19ebe9a",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/karaton-pakuan/sky.png",
+      "bytes": 216610,
+      "sha256": "0b700d3acd91120444e6fd9245189e92efbc800359233c1143ed800ba454c8f5",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/karaton-pakuan/village.png",
+      "bytes": 54587,
+      "sha256": "3ffe815337cec450e414105043e0d877980a3bc0912837e2ff44223452dab3f4",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/leuweung-sagara/foreground.png",
+      "bytes": 3328,
+      "sha256": "6ba6f314dd39012b43e33b1170c7207e97aca8b824aa310077e89a96076bbca9",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/leuweung-sagara/ground.png",
+      "bytes": 116628,
+      "sha256": "dee655e632c1fa51528669e3cf84772d839010e023ed5fbd77cc4c8a17c20e9d",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/leuweung-sagara/mountains.png",
+      "bytes": 71456,
+      "sha256": "6db21f4c66618b4a76294d1bb32e43ab8e16a14b98b053c1cef71eb75af1cff3",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/leuweung-sagara/sky.png",
+      "bytes": 372975,
+      "sha256": "da4137d4c915f60fccf8d7b82169e33a9b2ab443b7fb80568df033f6815758b4",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/leuweung-sagara/village.png",
+      "bytes": 105604,
+      "sha256": "b4398bca2b18eb850b18c394801b3c95da19aba359e8259f180f4b5bca47915b",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
       "path": "stages/olympus/marble.png",
       "bytes": 78919,
       "sha256": "2ca4f0b42cc736ae5577673b9175419a3d85f80b18f75f9c8a14b2b9066bfa5d",
@@ -2161,6 +4844,51 @@
       "path": "stages/olympus/sanctuary.png",
       "bytes": 380664,
       "sha256": "aaa98a3d95cbf68e921e4bef0965fc1405682967993bdb961c41ee1dda2c5dd1",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/pasar-malam/foreground.png",
+      "bytes": 5995,
+      "sha256": "ffa661ddd4f120d2383c06849d27f03fca3e242d03a2e79333c47d1b8c9983e9",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/pasar-malam/ground.png",
+      "bytes": 54271,
+      "sha256": "567f6389f17753ca01feb373fc5ee107baf6b17aeb86715a5cd4643a4c5aad67",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/pasar-malam/mountains.png",
+      "bytes": 31930,
+      "sha256": "926f0013e0422d938a6482b21072117ceeb4b374a4dcbcf108b03abd5451eb7e",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/pasar-malam/sky.png",
+      "bytes": 246304,
+      "sha256": "3aa9ac87051e12e2cbb08883c0cfbff8812d5b24854ea18e3713d33fec2868b8",
+      "dimensions": [
+        640,
+        360
+      ]
+    },
+    {
+      "path": "stages/pasar-malam/village.png",
+      "bytes": 46385,
+      "sha256": "272d7df75db8a92eae9f30de08ab0dc9e999ea72237c73d573e443792360a51f",
       "dimensions": [
         640,
         360

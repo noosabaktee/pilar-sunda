@@ -180,6 +180,48 @@ describe('story progress', () => {
   })
 })
 
+describe('story-only costumes', () => {
+  it('wear their own drawn art and stay out of the shop, select screen and saves', () => {
+    const story = adventure.enemies.map(e => e.skinId)
+    expect(story).toEqual(['zeus:admin-judol', 'prabu:prajurit-kala', 'zeus:pemanah-kala', 'prabu:senapati-kalamerta'])
+    for (const id of story) {
+      expect(registry.skin(id).storyOnly).toBe(true)
+      expect(registry.skins.some(s => s.id === id)).toBe(false)
+      expect(freshProfile().ownedSkinIds).not.toContain(id)
+    }
+    expect(adventure.enemies.every(e => e.art === 'final')).toBe(true)
+  })
+
+  it('dresses every townsperson in a drawn story costume', () => {
+    const lembur = adventure.chapters.flatMap(c => c.nodes).flatMap(n => n.lembur?.npcs ?? []).map(npc => npc.skinId)
+    expect(new Set(lembur)).toEqual(new Set(['prabu:ibu-pedagang', 'prabu:pemuda', 'prabu:punggawa', 'prabu:juru-tani']))
+    for (const id of lembur) expect(registry.skin(id).storyOnly).toBe(true)
+  })
+
+  it('gives the archer and the gambling admin their own projectile sheets', () => {
+    const files = new Set(manifest.files.map(f => f.path))
+    for (const id of ['zeus:pemanah-kala', 'zeus:admin-judol']) {
+      expect(files.has(registry.skin(id).assetFolder + '/projectile.png')).toBe(true)
+    }
+    expect(files.has(registry.skin('zeus:default').assetFolder + '/projectile.png')).toBe(false)
+  })
+})
+
+describe('painted arenas', () => {
+  it('stage every Babak I and prolog node in its own place', () => {
+    const stages = Object.fromEntries(adventure.chapters.flatMap(c => c.nodes).map(n => [n.id, n.stageId]))
+    expect(stages).toMatchObject({
+      'prolog-1': 'pasar-malam', 'prolog-2': 'pasar-malam', 'babak1-1': 'karaton-pakuan', 'babak1-2': 'karaton-pakuan',
+      'babak1-3': 'leuweung-sagara', 'babak1-4': 'gerbang-perbatasan', 'babak1-5': 'karaton-pakuan',
+    })
+    for (const id of ['pasar-malam', 'karaton-pakuan', 'leuweung-sagara', 'gerbang-perbatasan']) {
+      const stage = registry.stage(id)
+      expect(stage.unlocked).toBe(true)
+      expect(stage.layers.map(l => l.parallax)).toEqual([0, .1, .25, 1, 1.1])
+    }
+  })
+})
+
 describe('story fights', () => {
   const chapter = adventure.chapter('babak-1')
   const hero = { fighterId: 'prabu', skinId: 'prabu:default' }
@@ -189,7 +231,7 @@ describe('story fights', () => {
     const { node } = adventure.node('babak1-4')
     const { config, decor } = storyFight(chapter, node, 1, hero, ids, 420)
     expect(config).toMatchObject({ mode: 'adventure', bestOf: 1, difficulty: 'normal', startHp: { p1: 420 },
-      p2: { fighterId: 'prabu', skinId: 'prabu:senapati' } })
+      p2: { fighterId: 'prabu', skinId: 'prabu:prajurit-kala' } })
     expect(decor).toMatchObject({ p2Name: 'Prajurit Kala', title: 'Babak I · Barisan bayangan (2/3)' })
     expect(decor.stageTint).toBeDefined()
     const boss = storyFight(chapter, adventure.node('babak1-5').node, 0, hero, ids)

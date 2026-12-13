@@ -71,5 +71,181 @@
       }
     ],
     "bgm": "audio/bgm/olympus.wav"
+  },
+  {
+    "id": "pasar-malam",
+    "name": "Pasar Malam — Kota Kembang Anyar",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/pasar-malam/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/pasar-malam/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/pasar-malam/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/pasar-malam/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/pasar-malam/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "karaton-pakuan",
+    "name": "Karaton Pakuan Pasir — Alun-alun",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/karaton-pakuan/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/karaton-pakuan/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/karaton-pakuan/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/karaton-pakuan/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/karaton-pakuan/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "leuweung-sagara",
+    "name": "Leuweung Sagara — Hutan Larangan",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/leuweung-sagara/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/leuweung-sagara/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/leuweung-sagara/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/leuweung-sagara/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/leuweung-sagara/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "gerbang-perbatasan",
+    "name": "Gerbang Perbatasan — Menara Jaga",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/gerbang-perbatasan/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/gerbang-perbatasan/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/gerbang-perbatasan/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/gerbang-perbatasan/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/gerbang-perbatasan/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
   }
 ]

@@ -202,11 +202,26 @@ COSTUMES = {
              ('storm-king', 'Jubah Badai', 500)],
     'prabu': [('default', 'Mahkota Pakuan', 0), ('senapati', 'Senapati Pakuan', 300)],
 }
+# Adventure cast drawn by tools/draw_story_cast.py. Enemies borrow the fighter's
+# moves; townspeople only stand, walk and talk. None of them appear in the shop
+# or on character select, and they cannot be owned.
+STORY_COSTUMES = {
+    'zeus': [('admin-judol', 'Admin Judol'), ('pemanah-kala', 'Pemanah Kala')],
+    'prabu': [('senapati-kalamerta', 'Senapati Kalamerta'), ('prajurit-kala', 'Prajurit Kala'),
+              ('ibu-pedagang', 'Ibu pedagang'), ('pemuda', 'Pemuda'), ('punggawa', 'Punggawa'),
+              ('juru-tani', 'Juru tani'), ('warga-bapak', 'Warga (bapak)'), ('warga-ibu', 'Warga (ibu)'),
+              ('warga-remaja', 'Warga (remaja)')],
+}
 SKINS = [
     {'id': f'{fighter}:{folder}', 'fighterId': fighter, 'assetFolder': f'characters/{fighter}/{folder}',
      'name': name, 'price': price, 'unlockedByDefault': price == 0, 'cosmeticOnly': True,
      'hudFace': DEFAULT_HUD_FACE}
     for fighter, costumes in COSTUMES.items() for folder, name, price in costumes
+] + [
+    {'id': f'{fighter}:{folder}', 'fighterId': fighter, 'assetFolder': f'characters/{fighter}/{folder}',
+     'name': name, 'price': 0, 'unlockedByDefault': False, 'cosmeticOnly': True, 'storyOnly': True,
+     'hudFace': DEFAULT_HUD_FACE}
+    for fighter, costumes in STORY_COSTUMES.items() for folder, name in costumes
 ]
 
 # ---------------------------------------------------------------------------
@@ -223,7 +238,19 @@ TATAR_PASUNDAN = {
 OLYMPUS = dict(TATAR_PASUNDAN, id='olympus', name='Olympus — Kuil Halilintar', bgm='audio/bgm/olympus.wav',
                layers=[{'file': 'stages/olympus/sanctuary.png', 'depth': 0, 'parallax': 0},
                        {'file': 'stages/olympus/marble.png', 'depth': 3, 'parallax': 1}])
-STAGES = [TATAR_PASUNDAN, OLYMPUS]
+# Adventure arenas painted in code by tools/paint_stages.py, split into the same five layers.
+PAINTED_STAGES = [
+    ('pasar-malam', 'Pasar Malam — Kota Kembang Anyar'),
+    ('karaton-pakuan', 'Karaton Pakuan Pasir — Alun-alun'),
+    ('leuweung-sagara', 'Leuweung Sagara — Hutan Larangan'),
+    ('gerbang-perbatasan', 'Gerbang Perbatasan — Menara Jaga'),
+]
+STAGES = [TATAR_PASUNDAN, OLYMPUS] + [
+    dict(TATAR_PASUNDAN, id=stage_id, name=name,
+         layers=[{'file': f'stages/{stage_id}/{layer}.png', 'depth': depth, 'parallax': parallax}
+                 for depth, (layer, parallax) in enumerate(PASUNDAN_LAYERS)])
+    for stage_id, name in PAINTED_STAGES
+]
 
 # ---------------------------------------------------------------------------
 # Combo routes. verifiedDamage is measured by tests/core.test.ts.

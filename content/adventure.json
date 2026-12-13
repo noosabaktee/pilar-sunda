@@ -16,23 +16,23 @@
   "enemies": [
     {
       "id": "admin-judol", "name": "Admin Judol", "title": "Penghasut layar",
-      "fighterId": "zeus", "skinId": "zeus:default", "tint": "#e29cff", "difficulty": "easy",
-      "victory": "GACOR, KANG! HAHAHA!", "art": "placeholder"
+      "fighterId": "zeus", "skinId": "zeus:admin-judol", "tint": "#ffffff", "difficulty": "easy",
+      "victory": "GACOR, KANG! HAHAHA!", "art": "final"
     },
     {
       "id": "prajurit-kala", "name": "Prajurit Kala", "title": "Bayangan perbatasan",
-      "fighterId": "prabu", "skinId": "prabu:senapati", "tint": "#56506e", "difficulty": "easy",
-      "victory": "KARATON MILIK KAMI!", "art": "placeholder"
+      "fighterId": "prabu", "skinId": "prabu:prajurit-kala", "tint": "#8f86b0", "difficulty": "easy",
+      "victory": "KARATON MILIK KAMI!", "art": "final"
     },
     {
       "id": "pemanah-kala", "name": "Pemanah Kala", "title": "Bayangan Leuweung Sagara",
-      "fighterId": "zeus", "skinId": "zeus:storm-king", "tint": "#7f8f76", "difficulty": "normal",
-      "victory": "TAK ADA YANG LOLOS DARI PANAHKU!", "art": "placeholder"
+      "fighterId": "zeus", "skinId": "zeus:pemanah-kala", "tint": "#a9b4a6", "difficulty": "normal",
+      "victory": "TAK ADA YANG LOLOS DARI PANAHKU!", "art": "final"
     },
     {
       "id": "senapati-kalamerta", "name": "Senapati Kalamerta", "title": "Panglima yang dihasut",
-      "fighterId": "prabu", "skinId": "prabu:senapati", "tint": "#d7a79a", "difficulty": "hard",
-      "victory": "BAGILAH, ATAU KUREBUT!", "art": "placeholder",
+      "fighterId": "prabu", "skinId": "prabu:senapati-kalamerta", "tint": "#ffffff", "difficulty": "hard",
+      "victory": "BAGILAH, ATAU KUREBUT!", "art": "final",
       "possessed": { "tint": "#5a3f6e", "text": "Sang Kala merasuki Senapati sepenuhnya!" }
     }
   ],
@@ -48,14 +48,14 @@
   ],
   "scenes": [
     {
-      "id": "prolog-open", "tone": "night",
+      "id": "prolog-open", "tone": "none",
       "steps": [
         { "do": "fade", "to": "black", "ms": 0 },
         { "do": "music", "track": "daily" },
         { "do": "bars", "show": true },
-        { "do": "actor", "id": "warga1", "skinId": "prabu:default", "x": 372, "facing": -1, "tint": "#4b5170" },
-        { "do": "actor", "id": "warga2", "skinId": "zeus:default", "x": 468, "facing": 1, "tint": "#4b5170" },
-        { "do": "actor", "id": "warga3", "skinId": "prabu:senapati", "x": 548, "facing": -1, "tint": "#4b5170" },
+        { "do": "actor", "id": "warga1", "skinId": "prabu:warga-bapak", "x": 372, "facing": -1 },
+        { "do": "actor", "id": "warga2", "skinId": "prabu:warga-ibu", "x": 468, "facing": 1 },
+        { "do": "actor", "id": "warga3", "skinId": "prabu:warga-remaja", "x": 548, "facing": -1 },
         { "do": "fade", "to": "clear", "ms": 900 },
         { "do": "title", "text": "PROLOG", "sub": "Layar yang Menyala · Kota Kembang Anyar, kiwari", "ms": 2600 },
         { "do": "popup", "text": "BONUS NEW MEMBER!", "x": 372, "y": 150 },
@@ -74,44 +74,44 @@
       ]
     },
     {
-      "id": "prolog-ibu", "tone": "night",
+      "id": "prolog-ibu", "tone": "none",
       "steps": [
         { "do": "music", "track": "bad-news" },
-        { "do": "say", "speaker": "Ibu pedagang", "text": "Kang, anak saya tiap malam main itu terus. Katanya sebentar lagi menang besar..." },
+        { "do": "say", "speaker": "Ibu pedagang", "skinId": "prabu:ibu-pedagang", "text": "Kang, anak saya tiap malam main itu terus. Katanya sebentar lagi menang besar..." },
         { "do": "say", "speaker": "KDM", "skinId": "$hero", "text": "Sabar, Bu. Urang tingali saha nu ngajak." }
       ]
     },
     {
-      "id": "prolog-pemuda", "tone": "night",
+      "id": "prolog-pemuda", "tone": "none",
       "steps": [
-        { "do": "say", "speaker": "Pemuda", "text": "Kang, ada bonus new member! Katanya sekali depo langsung balik modal." },
+        { "do": "say", "speaker": "Pemuda", "skinId": "prabu:pemuda", "text": "Kang, ada bonus new member! Katanya sekali depo langsung balik modal." },
         { "do": "say", "speaker": "KDM", "skinId": "$hero", "text": "Nu untung mah ngan bandarna, Jang. Simpen artos keur kulawarga." }
       ]
     },
     {
-      "id": "prolog-admin-in", "tone": "night",
+      "id": "prolog-admin-in", "tone": "none",
       "steps": [
         { "do": "music", "track": "tense" },
         { "do": "bars", "show": true },
         { "do": "actor", "id": "hero", "skinId": "$hero", "x": 230, "facing": 1 },
-        { "do": "actor", "id": "admin", "skinId": "zeus:default", "x": 700, "facing": -1, "tint": "#e29cff" },
+        { "do": "actor", "id": "admin", "skinId": "zeus:admin-judol", "x": 700, "facing": -1 },
         { "do": "move", "id": "admin", "to": 430, "anim": "dash", "speed": 260 },
         { "do": "popup", "text": "DAFTAR SEKARANG!", "x": 430, "y": 140 },
         { "do": "sfx", "key": "ui_move" },
-        { "do": "say", "speaker": "Admin Judol", "skinId": "zeus:default", "tint": "#e29cff", "text": "Kang, Kang! Daftar sekarang, deposit sepuluh ribu dapat seratus! Gacor, Kang, gacor!" },
+        { "do": "say", "speaker": "Admin Judol", "skinId": "zeus:admin-judol", "text": "Kang, Kang! Daftar sekarang, deposit sepuluh ribu dapat seratus! Gacor, Kang, gacor!" },
         { "do": "say", "speaker": "KDM", "skinId": "$hero", "text": "Sepuluh ribu dapat seratus? Nu kitu mah lain rejeki, éta jebakan." },
-        { "do": "say", "speaker": "Admin Judol", "skinId": "zeus:default", "tint": "#e29cff", "text": "Wah, Akang nggak percaya? Sini saya buktikan!" },
+        { "do": "say", "speaker": "Admin Judol", "skinId": "zeus:admin-judol", "text": "Wah, Akang nggak percaya? Sini saya buktikan!" },
         { "do": "clearPopups" },
         { "do": "bars", "show": false }
       ]
     },
     {
-      "id": "prolog-admin-out", "tone": "night",
+      "id": "prolog-admin-out", "tone": "none",
       "steps": [
         { "do": "music", "track": "joy" },
         { "do": "actor", "id": "hero", "skinId": "$hero", "x": 230, "facing": 1, "anim": "victory" },
-        { "do": "actor", "id": "admin", "skinId": "zeus:default", "x": 410, "facing": -1, "tint": "#e29cff", "anim": "hit" },
-        { "do": "say", "speaker": "Admin Judol", "skinId": "zeus:default", "tint": "#e29cff", "text": "Ini belum selesai! Bos besar di Gedong Jangkung sudah siap!" },
+        { "do": "actor", "id": "admin", "skinId": "zeus:admin-judol", "x": 410, "facing": -1, "anim": "hit" },
+        { "do": "say", "speaker": "Admin Judol", "skinId": "zeus:admin-judol", "text": "Ini belum selesai! Bos besar di Gedong Jangkung sudah siap!" },
         { "do": "particles", "kind": "paper" },
         { "do": "move", "id": "admin", "to": 470, "anim": "backwalk", "speed": 90 },
         { "do": "face", "id": "admin", "facing": 1 },
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "id": "prolog-close", "tone": "night",
+      "id": "prolog-close", "tone": "none",
       "steps": [
         { "do": "music", "track": "none" },
         { "do": "bars", "show": true },
@@ -161,14 +161,14 @@
       "id": "babak1-punggawa", "tone": "sepia",
       "steps": [
         { "do": "music", "track": "bad-news" },
-        { "do": "say", "speaker": "Punggawa", "skinId": "prabu:senapati", "text": "Gusti Prabu, pasukan perbatasan tiba-tiba menyerang. Mata mereka hitam seperti bayangan." },
+        { "do": "say", "speaker": "Punggawa", "skinId": "prabu:punggawa", "text": "Gusti Prabu, pasukan perbatasan tiba-tiba menyerang. Mata mereka hitam seperti bayangan." },
         { "do": "say", "speaker": "Prabu Siliwangi", "skinId": "$hero", "text": "Itu bukan musuh dari luar. Ada yang menghasut dari dalam hati mereka." }
       ]
     },
     {
       "id": "babak1-petani", "tone": "sepia",
       "steps": [
-        { "do": "say", "speaker": "Juru tani", "text": "Sawah di perbatasan dibakar, Gusti. Kami takut panen tahun ini habis." },
+        { "do": "say", "speaker": "Juru tani", "skinId": "prabu:juru-tani", "text": "Sawah di perbatasan dibakar, Gusti. Kami takut panen tahun ini habis." },
         { "do": "say", "speaker": "Prabu Siliwangi", "skinId": "$hero", "text": "Tanah ini akan dijaga. Pulanglah, lindungi keluargamu." }
       ]
     },
@@ -177,9 +177,9 @@
       "steps": [
         { "do": "music", "track": "tense" },
         { "do": "actor", "id": "hero", "skinId": "$hero", "x": 230, "facing": 1 },
-        { "do": "actor", "id": "foe", "skinId": "prabu:senapati", "x": 700, "facing": -1, "tint": "#56506e" },
+        { "do": "actor", "id": "foe", "skinId": "prabu:prajurit-kala", "x": 700, "facing": -1, "tint": "#8f86b0" },
         { "do": "move", "id": "foe", "to": 430 },
-        { "do": "say", "speaker": "Prajurit Kala", "skinId": "prabu:senapati", "tint": "#56506e", "text": "Serahkan karaton!" }
+        { "do": "say", "speaker": "Prajurit Kala", "skinId": "prabu:prajurit-kala", "tint": "#8f86b0", "text": "Serahkan karaton!" }
       ]
     },
     {
@@ -189,9 +189,9 @@
         { "do": "particles", "kind": "leaves" },
         { "do": "actor", "id": "hero", "skinId": "$hero", "x": 210, "facing": 1 },
         { "do": "narrate", "text": "Leuweung Sagara, hutan larangan. Rumah para maung." },
-        { "do": "actor", "id": "foe", "skinId": "zeus:storm-king", "x": 470, "facing": -1, "tint": "#7f8f76", "alpha": 0 },
+        { "do": "actor", "id": "foe", "skinId": "zeus:pemanah-kala", "x": 470, "facing": -1, "tint": "#a9b4a6", "alpha": 0 },
         { "do": "fadeActor", "id": "foe", "alpha": 1, "ms": 700 },
-        { "do": "say", "speaker": "Pemanah Kala", "skinId": "zeus:storm-king", "tint": "#7f8f76", "text": "Panahku tak pernah meleset." },
+        { "do": "say", "speaker": "Pemanah Kala", "skinId": "zeus:pemanah-kala", "tint": "#a9b4a6", "text": "Panahku tak pernah meleset." },
         { "do": "say", "speaker": "Prabu Siliwangi", "skinId": "$hero", "text": "Hutan ini rumah maung. Jaga langkahmu." }
       ]
     },
@@ -202,9 +202,9 @@
         { "do": "music", "track": "boss" },
         { "do": "bars", "show": true },
         { "do": "actor", "id": "hero", "skinId": "$hero", "x": 220, "facing": 1 },
-        { "do": "actor", "id": "foe", "skinId": "prabu:senapati", "x": 440, "facing": -1, "tint": "#d7a79a" },
+        { "do": "actor", "id": "foe", "skinId": "prabu:senapati-kalamerta", "x": 440, "facing": -1 },
         { "do": "camera", "zoom": 1.3, "x": 440, "ms": 700 },
-        { "do": "say", "speaker": "Senapati Kalamerta", "skinId": "prabu:senapati", "tint": "#d7a79a", "text": "Tanah subur ini terlalu luas untuk satu raja. Bagilah, atau kurebut!" },
+        { "do": "say", "speaker": "Senapati Kalamerta", "skinId": "prabu:senapati-kalamerta", "text": "Tanah subur ini terlalu luas untuk satu raja. Bagilah, atau kurebut!" },
         { "do": "music", "track": "tense" },
         { "do": "camera", "zoom": 1.3, "x": 220, "ms": 500 },
         { "do": "say", "speaker": "Prabu Siliwangi", "skinId": "$hero", "text": "Tanah ieu lain milik raja. Raja ngan saukur ngajaga." },
@@ -217,11 +217,11 @@
       "steps": [
         { "do": "music", "track": "sad" },
         { "do": "actor", "id": "hero", "skinId": "$hero", "x": 220, "facing": 1 },
-        { "do": "actor", "id": "foe", "skinId": "prabu:senapati", "x": 430, "facing": -1, "tint": "#5a3f6e", "anim": "defeat" },
+        { "do": "actor", "id": "foe", "skinId": "prabu:senapati-kalamerta", "x": 430, "facing": -1, "tint": "#5a3f6e", "anim": "defeat" },
         { "do": "flash" },
-        { "do": "tint", "id": "foe", "tint": "#d7a79a" },
+        { "do": "tint", "id": "foe", "tint": null },
         { "do": "wait", "ms": 600 },
-        { "do": "say", "speaker": "Senapati Kalamerta", "skinId": "prabu:senapati", "tint": "#d7a79a", "text": "Ada bisikan di kepalaku... seperti lapar yang tidak pernah kenyang." }
+        { "do": "say", "speaker": "Senapati Kalamerta", "skinId": "prabu:senapati-kalamerta", "text": "Ada bisikan di kepalaku... seperti lapar yang tidak pernah kenyang." }
       ]
     },
     {
@@ -245,19 +245,19 @@
       "intro": "prolog-open", "outro": "prolog-close",
       "nodes": [
         {
-          "id": "prolog-1", "kind": "lembur", "name": "Pasar malam", "place": "Kota Kembang Anyar",
+          "id": "prolog-1", "kind": "lembur", "stageId": "pasar-malam", "tone": "none", "name": "Pasar malam", "place": "Kota Kembang Anyar",
           "summary": "Warga sibuk menatap ponsel. Dengarkan keluhan mereka, lalu susuri pasar.",
           "reward": 30, "map": { "x": 56, "y": 62 },
           "lembur": {
             "start": 70, "exit": 600, "hint": "Bicara dengan ibu pedagang, lalu susuri pasar ke kanan.", "music": "daily",
             "npcs": [
-              { "id": "ibu", "name": "Ibu pedagang", "skinId": "prabu:default", "x": 300, "facing": -1, "tint": "#4b5170", "required": true, "scene": "prolog-ibu" },
-              { "id": "pemuda", "name": "Pemuda", "skinId": "zeus:default", "x": 470, "facing": -1, "tint": "#4b5170", "required": false, "scene": "prolog-pemuda" }
+              { "id": "ibu", "name": "Ibu pedagang", "skinId": "prabu:ibu-pedagang", "x": 300, "facing": -1, "required": true, "scene": "prolog-ibu" },
+              { "id": "pemuda", "name": "Pemuda", "skinId": "prabu:pemuda", "x": 470, "facing": -1, "required": false, "scene": "prolog-pemuda" }
             ]
           }
         },
         {
-          "id": "prolog-2", "kind": "tarung", "name": "Tutorial: Admin Judol", "place": "Kota Kembang Anyar",
+          "id": "prolog-2", "kind": "tarung", "stageId": "pasar-malam", "tone": "none", "name": "Tutorial: Admin Judol", "place": "Kota Kembang Anyar",
           "summary": "Pelajari gerak, serangan, tangkis, dan jurus melawan penghasut layar.",
           "reward": 100, "map": { "x": 61, "y": 45 }, "opponents": ["admin-judol"], "intro": "prolog-admin-in", "outro": "prolog-admin-out",
           "factCard": "judol-anak", "tutorial": true,
@@ -272,38 +272,38 @@
       "relic": { "id": "kujang-pilar", "name": "Kujang Pilar", "detail": "Pusaka titipan Prabu Siliwangi. Tanda Lima Pilar telah ditanam." },
       "nodes": [
         {
-          "id": "babak1-1", "kind": "lembur", "name": "Karaton gelisah", "place": "Karaton Pakuan Pasir",
+          "id": "babak1-1", "kind": "lembur", "stageId": "karaton-pakuan", "name": "Karaton gelisah", "place": "Karaton Pakuan Pasir",
           "summary": "Para punggawa resah: pasukan perbatasan tiba-tiba menyerang.",
           "reward": 30, "map": { "x": 27, "y": 44 },
           "lembur": {
             "start": 80, "exit": 600, "hint": "Dengarkan laporan punggawa, lalu menuju gerbang di kanan.", "music": "daily",
             "npcs": [
-              { "id": "punggawa", "name": "Punggawa", "skinId": "prabu:senapati", "x": 330, "facing": -1, "required": true, "scene": "babak1-punggawa" },
-              { "id": "petani", "name": "Juru tani", "skinId": "zeus:olympus-royal", "x": 470, "facing": -1, "tint": "#6b604f", "required": false, "scene": "babak1-petani" }
+              { "id": "punggawa", "name": "Punggawa", "skinId": "prabu:punggawa", "x": 330, "facing": -1, "required": true, "scene": "babak1-punggawa" },
+              { "id": "petani", "name": "Juru tani", "skinId": "prabu:juru-tani", "x": 470, "facing": -1, "required": false, "scene": "babak1-petani" }
             ]
           }
         },
         {
-          "id": "babak1-2", "kind": "tarung", "name": "Prajurit Kala", "place": "Gerbang karaton",
+          "id": "babak1-2", "kind": "tarung", "stageId": "karaton-pakuan", "name": "Prajurit Kala", "place": "Gerbang karaton",
           "summary": "Prajurit perbatasan yang dirasuki bayangan menyerbu gerbang.",
           "reward": 80, "map": { "x": 36, "y": 52 }, "opponents": ["prajurit-kala"], "intro": "babak1-prajurit-in",
           "bonus": { "type": "maxHitsTaken", "value": 10 }
         },
         {
-          "id": "babak1-3", "kind": "ujian", "name": "Pemanah Kala", "place": "Leuweung Sagara", "tone": "forest",
+          "id": "babak1-3", "kind": "ujian", "stageId": "leuweung-sagara", "name": "Pemanah Kala", "place": "Leuweung Sagara", "tone": "forest",
           "summary": "Dekati pemanah tanpa terlalu sering terkena panahnya.",
           "reward": 100, "map": { "x": 25, "y": 67 }, "opponents": ["pemanah-kala"], "intro": "babak1-pemanah-in",
           "requirement": { "type": "maxProjectileHitsTaken", "value": 2 },
           "bonus": { "type": "maxProjectileHitsTaken", "value": 0 }
         },
         {
-          "id": "babak1-4", "kind": "rentetan", "name": "Barisan bayangan", "place": "Perbatasan karaton",
+          "id": "babak1-4", "kind": "rentetan", "stageId": "gerbang-perbatasan", "name": "Barisan bayangan", "place": "Perbatasan karaton",
           "summary": "Tiga Prajurit Kala berturut-turut. HP tidak pulih di antara lawan.",
           "reward": 120, "map": { "x": 12, "y": 71 }, "opponents": ["prajurit-kala", "prajurit-kala", "prajurit-kala"], "difficulty": "normal",
           "bonus": { "type": "minHpPercent", "value": 30 }
         },
         {
-          "id": "babak1-5", "kind": "bos", "name": "Senapati Kalamerta", "place": "Alun-alun karaton",
+          "id": "babak1-5", "kind": "bos", "stageId": "karaton-pakuan", "name": "Senapati Kalamerta", "place": "Alun-alun karaton",
           "summary": "Panglima yang dihasut Sang Kala menantang Prabu.",
           "reward": 200, "map": { "x": 17, "y": 39 }, "opponents": ["senapati-kalamerta"], "intro": "babak1-senapati-in", "outro": "babak1-senapati-out",
           "bonus": { "type": "minPerfectBlocks", "value": 2 }

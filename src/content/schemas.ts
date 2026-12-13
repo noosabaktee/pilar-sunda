@@ -49,8 +49,11 @@ export const skinSchema = z.object({
   id, fighterId: id, assetFolder: id, name: id, price: natural, unlockedByDefault: z.boolean(), cosmeticOnly: z.literal(true),
   /** Top-left corner of the HUD face crop inside the selection portrait. */
   hudFace: z.tuple([natural, natural]),
+  /** Adventure-only costume: hidden from the shop, character select and saves. */
+  storyOnly: z.literal(true).optional(),
 }).strict().refine(s => s.hudFace[0] + HUD_FACE.crop <= PORTRAIT_SIZE.width && s.hudFace[1] + HUD_FACE.crop <= PORTRAIT_SIZE.height,
   { message: 'HUD face crop must fit inside the selection portrait' })
+  .refine(s => !s.storyOnly || (s.price === 0 && !s.unlockedByDefault), { message: 'A story-only costume is neither sold nor owned' })
 
 export const stageSchema = z.object({
   id, name: id, unlocked: z.boolean(), width: positive, height: positive, groundY: positive,

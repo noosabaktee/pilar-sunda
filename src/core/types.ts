@@ -67,7 +67,8 @@ export interface FighterView {
   /** Holding guard while grounded and free this tick. */
   guarded: boolean
 }
-export interface ProjectileView extends Rect { owner: Player }
+/** `direction` is the way the shot travels, fixed at spawn even if its owner turns around. */
+export interface ProjectileView extends Rect { owner: Player; direction: Facing }
 export type Phase = 'intro' | 'fight' | 'roundEnd' | 'matchEnd'
 export interface MatchState {
   tick: number; phase: Phase; phaseTicks: number; round: number; seconds: number; wins: [number, number]

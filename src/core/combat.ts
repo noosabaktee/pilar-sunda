@@ -349,7 +349,7 @@ export class CombatCore {
       const q = m.projectile
       const x = f.x + (f.facing === 1 ? Rules.projectileSpawnOffset : -Rules.projectileSpawnOffset - q.width)
       this.shots.push({
-        owner: p, x, y: f.y - Rules.projectileHeight, width: q.width, height: q.height, speed: q.speed * f.facing,
+        owner: p, direction: f.facing, x, y: f.y - Rules.projectileHeight, width: q.width, height: q.height, speed: q.speed * f.facing,
         life: q.life, move: m, instance: f.instance, credited: false,
       })
       this.event('projectileSpawn', { player: p, moveId: m.id, sfx: m.sfx, fx: m.fx })

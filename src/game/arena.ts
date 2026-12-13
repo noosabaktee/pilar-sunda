@@ -3,7 +3,7 @@ import { registry } from '../content/registry'
 import { CombatCore } from '../core'
 import { assetUrl, type CompletedMatch, type GameSettings, type MatchConfig, type MatchDecor, type TrainingOptions } from './contracts'
 import { ArenaInput } from './input'
-import { queueSkinMetadata, queueSkinSheets, queueSoundEffects } from './loading'
+import { queueSkinMetadata, queueSkinProjectiles, queueSkinSheets, queueSoundEffects } from './loading'
 import { disposeGame, previousGameGone } from './phaserGate'
 import { ArenaPresentation, fxKinds } from './presentation'
 
@@ -70,6 +70,7 @@ export async function openArena(parent: HTMLElement, config: MatchConfig, settin
         const problem = queueSkinSheets(this, skin)
         if (problem) { fail(problem); return }
       }
+      queueSkinProjectiles(this.load, skins)
       for (const name of fxKinds) this.load.spritesheet('fx:' + name, assetUrl('effects/' + name + '.png'), { frameWidth: 96, frameHeight: 96 })
       this.load.audio('arena-music', assetUrl(stage.bgm))
       queueSoundEffects(this.load)

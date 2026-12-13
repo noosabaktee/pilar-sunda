@@ -40,6 +40,19 @@ export function queueSkinSheets(scene: Phaser.Scene, skin: Skin): string | null 
   return null
 }
 
+/** Texture key of a costume's own projectile sheet (four 44x26 frames pointing right). */
+export const projectileKey = (skinId: string) => 'fx:projectile:' + skinId
+export const PROJECTILE_FRAME = { frameWidth: 44, frameHeight: 26 } as const
+
+/** Queue the projectile sheet of every costume that ships one; the others keep their fighter's shared bolt. */
+export function queueSkinProjectiles(load: Phaser.Loader.LoaderPlugin, skins: readonly Skin[]) {
+  const files = new Set(manifest.files.map(file => file.path))
+  for (const skin of skins) {
+    const file = skin.assetFolder + '/projectile.png'
+    if (files.has(file)) load.spritesheet(projectileKey(skin.id), assetUrl(file), PROJECTILE_FRAME)
+  }
+}
+
 /** The spoken three-two-one-fight call that opens every round (user-supplied). */
 export const ROUND_CALL = { key: 'round_call', file: 'audio/bgm/hitungan-fight.mp3' } as const
 /** The knockout call (user-supplied, ~1.6 s). */
