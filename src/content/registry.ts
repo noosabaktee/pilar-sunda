@@ -67,7 +67,11 @@ function validateFighters(fighters: readonly Fighter[], skins: readonly Skin[], 
       asset('effects/' + m.fx + '.png')
       if (m.sfx) asset('audio/sfx/' + m.sfx + '.wav')
     }
-    if (!skins.some(s => s.fighterId === f.id && s.unlockedByDefault && !s.price)) throw new Error('Missing free default skin: ' + f.id)
+    const own = skins.filter(s => s.fighterId === f.id)
+    if (f.storyOnly) {
+      // A story fighter wears story costumes only, so nothing of it can be bought or owned.
+      if (!own.length || own.some(s => !s.storyOnly)) throw new Error('A story fighter needs story-only costumes: ' + f.id)
+    } else if (!own.some(s => s.unlockedByDefault && !s.price)) throw new Error('Missing free default skin: ' + f.id)
   }
 }
 
@@ -133,7 +137,11 @@ export function buildRegistry(raw: RawContent, files: readonly { path: string }[
 
   const builds = new Map<string, Fighter>()
   for (const t of techniques) builds.set(t.id, buildTechnique(t, fighter(t.fighterId)))
-  validateTechniqueTiers(fighters, techniques)
+  // Story fighters and costumes resolve through `fighter` and `skin` but stay out
+  // of the roster lists that the shop, character select and saved profiles read.
+  const fighterRoster = fighters.filter(f => !f.storyOnly)
+  if (techniques.some(t => fighter(t.fighterId).storyOnly)) throw new Error('Story fighters have no shop techniques')
+  validateTechniqueTiers(fighterRoster, techniques)
   builds.forEach(deepFreeze)
 
   const fighterBuild = (fighterId: string, techniqueId?: string): Fighter => {
@@ -142,10 +150,12 @@ export function buildRegistry(raw: RawContent, files: readonly { path: string }[
     if (build?.id !== fighterId) throw new Error('Invalid technique for ' + fighterId)
     return build
   }
-  // Story-only costumes resolve through `skin` but stay out of the roster list
-  // that the shop, character select and saved profiles read.
   const roster = skins.filter(s => !s.storyOnly)
-  return deepFreeze({ fighters, skins: roster, stages, combos, techniques, technique, fighterBuild, fighter, skin, stage })
+  /** Every costume of a fighter, story-only ones included, in catalog order. */
+  const skinsOf = (fighterId: string) => skins.filter(s => s.fighterId === fighterId)
+  return deepFreeze({
+    fighters: fighterRoster, skins: roster, stages, combos, techniques, technique, fighterBuild, fighter, skin, skinsOf, stage,
+  })
 }
 
 export type Registry = ReturnType<typeof buildRegistry>

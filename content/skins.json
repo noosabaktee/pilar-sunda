@@ -132,6 +132,20 @@
     ]
   },
   {
+    "id": "zeus:serdadu-kompeni",
+    "fighterId": "zeus",
+    "assetFolder": "characters/zeus/serdadu-kompeni",
+    "name": "Serdadu Kompeni",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
     "id": "prabu:senapati-kalamerta",
     "fighterId": "prabu",
     "assetFolder": "characters/prabu/senapati-kalamerta",
@@ -248,6 +262,62 @@
     "fighterId": "prabu",
     "assetFolder": "characters/prabu/warga-remaja",
     "name": "Warga (remaja)",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:kapten-vos",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/kapten-vos",
+    "name": "Kapten Vos",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:jang-seuneu",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/jang-seuneu",
+    "name": "Jang Seuneu",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "prabu:pejuang",
+    "fighterId": "prabu",
+    "assetFolder": "characters/prabu/pejuang",
+    "name": "Pejuang",
+    "price": 0,
+    "unlockedByDefault": false,
+    "cosmeticOnly": true,
+    "storyOnly": true,
+    "hudFace": [
+      47,
+      0
+    ]
+  },
+  {
+    "id": "sekar:default",
+    "fighterId": "sekar",
+    "assetFolder": "characters/sekar/default",
+    "name": "Laskar 1946",
     "price": 0,
     "unlockedByDefault": false,
     "cosmeticOnly": true,

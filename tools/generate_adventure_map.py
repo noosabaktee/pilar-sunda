@@ -48,8 +48,9 @@ LANDMARKS = {
     'forest': (80, 120),        # babak1-3 at 25% 67%
     'watchtower': (38, 122),    # babak1-4 at 12% 71%
     'alun-alun': (54, 72),      # babak1-5 at 17% 39%
-    'city': (194, 98),          # prolog-1 at 56% 62%, prolog-2 at 61% 45%
+    'city': (194, 98),          # prolog-1 at 56% 62%, prolog-2 at 61% 45%; Babak II (1946) round its edge
     'tower': (215, 84),
+    'gudang': (252, 104),       # babak2-4 at 77% 62%, babak2-5 at 80% 72%
     'volcano': (205, 40),
 }
 TERRACES = [(135, 62, 26, 12), (117, 42, 19, 8), (158, 121, 18, 9), (250, 132, 20, 9)]  # centre, radii
@@ -339,6 +340,21 @@ class Overlay:
                 self.rect(base - half, y + top, base - half * .2, y + bottom, BRICK_LIT)
                 bottom = top
 
+    def gudang(self, x: float, y: float) -> None:
+        """Gudang Mesiu Dayeuh Wetan: a long brick warehouse under a grey tin roof, crates stacked by its door."""
+        self.rect(x - 5.4, y - .4, x + 6.6, y + 1.2, NIGHT, 150)
+        self.rect(x - 6, y - 2.4, x + 6, y + .6, BRICK)
+        self.rect(x - 6, y - 2.4, x - 4.6, y + .6, BRICK_LIT)
+        self.rect(x - 1, y - 1.4, x + 1, y + .6, NIGHT)                         # the doors
+        self.poly([(x - 6.6, y - 2.4), (x + 6.6, y - 2.4), (x + 5.4, y - 6.4), (x - 5.4, y - 6.4)], ROCK)
+        self.poly([(x - 6.6, y - 2.4), (x - 5.4, y - 6.4), (x - 1, y - 6.4), (x - 2, y - 2.4)], ROCK_LIT)
+        for k in range(1, 7):                                                     # tin ridges
+            xx = x - 6 + k * 12 / 7
+            self.line([(xx, y - 2.6), (xx * .92 + x * .08, y - 6.2)], SHADOW, .2)
+        for cx, cy in ((x + 7.6, y + .2), (x + 8.9, y + .4), (x + 8.2, y - .9)):
+            self.rect(cx - .55, cy - .55, cx + .55, cy + .55, STONE)
+            self.rect(cx - .55, cy - .55, cx + .55, cy - .25, STONE_LIT)
+
     def watchtower(self, x: float, y: float) -> None:
         for i in range(-8, 10, 2):                                                 # palisade
             self.rect(x + 6 + i * .9, y - 2.4, x + 6.5 + i * .9, y + .4, RICE_BANK)
@@ -445,7 +461,7 @@ def overlay() -> Image.Image:
 
     rng = random.Random(SEED + 3)
     keep_clear = [(LANDMARKS['karaton'], 21), (LANDMARKS['alun-alun'], 11), (LANDMARKS['city'], 25), (LANDMARKS['gate'], 8),
-                  (LANDMARKS['watchtower'], 9), (LANDMARKS['tower'], 8), (LANDMARKS['volcano'], 24)]
+                  (LANDMARKS['watchtower'], 9), (LANDMARKS['tower'], 8), (LANDMARKS['volcano'], 24), (LANDMARKS['gudang'], 11)]
 
     def clear(x: float, y: float) -> bool:
         return land_margin(x, y) > 2.5 and all(math.hypot(x - lx, y - ly) > r for (lx, ly), r in keep_clear) \
@@ -491,6 +507,7 @@ def overlay() -> Image.Image:
     o.watchtower(*LANDMARKS['watchtower'])
     o.city(*LANDMARKS['city'])
     o.tower(*LANDMARKS['tower'])
+    o.gudang(*LANDMARKS['gudang'])
     o.smoke(vx, vy - 19)
     return o.img.resize((W, H), Image.Resampling.LANCZOS)
 

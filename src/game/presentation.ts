@@ -162,6 +162,10 @@ export class ArenaPresentation {
         return
       case 'roundEnd':
         this.roundBanner = event.text ?? (this.core.state.seconds === 0 ? 'WAKTU HABIS' : 'K.O.')
+        if (this.decor?.survived && this.core.state.seconds === 0) {
+          this.roundBanner = this.decor.survived
+          return
+        }
         if (event.player === 0 && this.decor?.possessed && !this.possessedShown) return this.possess(this.decor.possessed)
         if (event.player !== undefined) {
           this.say(this.isStoryEnemy(event.player) ? this.decor!.p2Victory : registry.fighter(fighter.id).victory, 90)

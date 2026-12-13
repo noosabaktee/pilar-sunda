@@ -1063,5 +1063,367 @@
       "PAKUAN SIAGA!"
     ],
     "victory": "PAJAJARAN JAYA!"
+  },
+  {
+    "id": "sekar",
+    "name": "Nyi Sekar",
+    "title": "Laskar Kota Kembang",
+    "unlocked": true,
+    "hp": 980,
+    "walk": 2.3,
+    "backwalk": 1.8,
+    "dash": 4.9,
+    "jumpVelocity": -9.0,
+    "gravity": 0.39,
+    "pushbox": [
+      -13,
+      -80,
+      26,
+      80
+    ],
+    "hurtbox": [
+      -18,
+      -92,
+      36,
+      92
+    ],
+    "palette": "#d9544a",
+    "moves": [
+      {
+        "id": "light",
+        "name": "Tusuk Gancang",
+        "input": "L",
+        "animation": "light",
+        "startup": 4,
+        "active": 3,
+        "recovery": 10,
+        "damage": 34,
+        "hitstun": 16,
+        "blockstun": 10,
+        "reach": 46,
+        "level": "mid",
+        "hitstop": 4,
+        "fx": "hit",
+        "sfx": "light_hit",
+        "cancel": [
+          "medium",
+          "special1",
+          "special2",
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          34,
+          53
+        ]
+      },
+      {
+        "id": "medium",
+        "name": "Sodok Awi",
+        "input": "M",
+        "animation": "medium",
+        "startup": 7,
+        "active": 4,
+        "recovery": 13,
+        "damage": 60,
+        "hitstun": 22,
+        "blockstun": 13,
+        "reach": 62,
+        "level": "mid",
+        "hitstop": 6,
+        "fx": "hit",
+        "sfx": "medium_hit",
+        "cancel": [
+          "heavy",
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          50,
+          53
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "Sabet Awi",
+        "input": "H",
+        "animation": "heavy",
+        "startup": 12,
+        "active": 4,
+        "recovery": 22,
+        "damage": 95,
+        "hitstun": 28,
+        "blockstun": 17,
+        "reach": 74,
+        "level": "mid",
+        "hitstop": 9,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "cancel": [
+          "special1",
+          "special2",
+          "special3",
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          62,
+          53
+        ]
+      },
+      {
+        "id": "low",
+        "name": "Sapuan Awi",
+        "input": "2+H",
+        "animation": "low",
+        "startup": 9,
+        "active": 4,
+        "recovery": 21,
+        "damage": 72,
+        "hitstun": 22,
+        "blockstun": 14,
+        "reach": 72,
+        "level": "low",
+        "hitstop": 9,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "knockdown": true,
+        "hitbox": [
+          12,
+          -22,
+          60,
+          22
+        ]
+      },
+      {
+        "id": "air",
+        "name": "Tumbak Luhur",
+        "input": "air+H",
+        "animation": "air",
+        "startup": 7,
+        "active": 5,
+        "recovery": 12,
+        "damage": 72,
+        "hitstun": 19,
+        "blockstun": 14,
+        "reach": 60,
+        "level": "overhead",
+        "hitstop": 4,
+        "fx": "hit",
+        "sfx": "light_hit",
+        "hitbox": [
+          12,
+          -92,
+          48,
+          77
+        ]
+      },
+      {
+        "id": "throw",
+        "name": "Bantingan Laskar",
+        "input": "L+M",
+        "animation": "throw",
+        "startup": 5,
+        "active": 2,
+        "recovery": 23,
+        "damage": 100,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 32,
+        "level": "throw",
+        "hitstop": 9,
+        "fx": "hit",
+        "sfx": "heavy_hit",
+        "knockdown": true,
+        "hitbox": [
+          0,
+          -75,
+          32,
+          53
+        ]
+      },
+      {
+        "id": "special1",
+        "name": "Tumbak Kilat",
+        "input": "236+L",
+        "animation": "special1",
+        "startup": 10,
+        "active": 5,
+        "recovery": 20,
+        "damage": 115,
+        "hitstun": 29,
+        "blockstun": 16,
+        "reach": 100,
+        "level": "mid",
+        "hitstop": 10,
+        "forward": 30,
+        "chip": 7,
+        "fx": "hit",
+        "sfx": "whoosh",
+        "dialog": "TUMBAK KILAT!",
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          88,
+          53
+        ]
+      },
+      {
+        "id": "special2",
+        "name": "Pager Awi",
+        "input": "236+M",
+        "animation": "special2",
+        "startup": 14,
+        "active": 5,
+        "recovery": 25,
+        "damage": 128,
+        "hitstun": 31,
+        "blockstun": 18,
+        "reach": 108,
+        "level": "mid",
+        "hitstop": 10,
+        "chip": 9,
+        "fx": "dust",
+        "sfx": "heavy_hit",
+        "dialog": "PAGER AWI!",
+        "launch": 85,
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -120,
+          96,
+          98
+        ]
+      },
+      {
+        "id": "special3",
+        "name": "Hujan Tusukan",
+        "input": "236+H",
+        "animation": "special3",
+        "startup": 12,
+        "active": 15,
+        "recovery": 26,
+        "damage": 188,
+        "hitstun": 30,
+        "blockstun": 17,
+        "reach": 82,
+        "level": "mid",
+        "hitstop": 10,
+        "chip": 11,
+        "fx": "hit",
+        "dialog": "HUJAN TUSUKAN!",
+        "hitOffsets": [
+          0,
+          4,
+          9,
+          14
+        ],
+        "cancel": [
+          "super"
+        ],
+        "hitbox": [
+          12,
+          -75,
+          70,
+          53
+        ]
+      },
+      {
+        "id": "special4",
+        "name": "Semangat Laskar",
+        "input": "214+L",
+        "animation": "special4",
+        "startup": 18,
+        "active": 1,
+        "recovery": 21,
+        "damage": 0,
+        "hitstun": 0,
+        "blockstun": 0,
+        "reach": 0,
+        "level": "buff",
+        "hitstop": 10,
+        "buff": {
+          "duration": 280,
+          "damageMultiplier": 1.14
+        },
+        "meterCost": 25,
+        "dialog": "MERDEKA!",
+        "fx": "super"
+      },
+      {
+        "id": "special5",
+        "name": "Tangkis Awi",
+        "input": "214+M",
+        "animation": "special5",
+        "startup": 4,
+        "active": 12,
+        "recovery": 25,
+        "damage": 105,
+        "hitstun": 26,
+        "blockstun": 16,
+        "reach": 66,
+        "level": "counter",
+        "hitstop": 10,
+        "dialog": "ULAH SIEUN!",
+        "fx": "guard",
+        "hitbox": [
+          12,
+          -75,
+          54,
+          53
+        ]
+      },
+      {
+        "id": "super",
+        "name": "Api Parahyangan",
+        "input": "S",
+        "animation": "super",
+        "startup": 9,
+        "active": 20,
+        "recovery": 35,
+        "damage": 300,
+        "hitstun": 38,
+        "blockstun": 22,
+        "reach": 104,
+        "level": "mid",
+        "hitstop": 12,
+        "chip": 20,
+        "fx": "super",
+        "sfx": "super_kdm",
+        "dialog": "API PARAHYANGAN!",
+        "meterCost": 100,
+        "hitOffsets": [
+          0,
+          5,
+          10,
+          15,
+          19
+        ],
+        "knockdown": true,
+        "cinematic": true,
+        "hitbox": [
+          12,
+          -165,
+          92,
+          165
+        ]
+      }
+    ],
+    "taunts": [
+      "ULAH SIEUN!"
+    ],
+    "victory": "KOTA IEU MILIK URANG!",
+    "storyOnly": true
   }
 ]

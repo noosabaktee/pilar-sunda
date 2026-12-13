@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { conditionProgress, describeCondition, isFight, judge, nodeOpen, starCount, type Verdict } from '../../adventure/progress'
+import { conditionProgress, describeCondition, fightWon, isFight, judge, nodeOpen, starCount, type Verdict } from '../../adventure/progress'
 import { adventure, NO_MUSIC, type ScreenMusic } from '../../content/adventure'
 import { playSting } from '../../game/audio'
 import { defaultBindings, keyLabel } from '../../game/bindings'
@@ -112,7 +112,7 @@ export function AdventureRun({ nodeId, settings, exit, proceed, music }: Props) 
   const fightOver = (fightIndex: number) => (result: CompletedMatch) => {
     const current = run.current
     current.fights = [...current.fights, result]
-    const lost = result.winner !== 1
+    const lost = !fightWon(node, result)
     if (!lost && fightIndex + 1 < node.opponents.length) return setStage(fightStage(fightIndex + 1))
     const verdict = judge(node, current.fights, current.retried)
     if (verdict.cleared) return clear(verdict)

@@ -247,5 +247,137 @@
       }
     ],
     "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "kota-kembang-1946",
+    "name": "Kota Kembang 1946 — Jalan Raya",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/kota-kembang-1946/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/kota-kembang-1946/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/kota-kembang-1946/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/kota-kembang-1946/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/kota-kembang-1946/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "gudang-mesiu",
+    "name": "Gudang Mesiu Dayeuh Wetan",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/gudang-mesiu/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/gudang-mesiu/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/gudang-mesiu/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/gudang-mesiu/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/gudang-mesiu/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
+  },
+  {
+    "id": "kota-kembang-hurung",
+    "name": "Kota Kembang 1946 — Lautan Api",
+    "unlocked": true,
+    "width": 640,
+    "height": 360,
+    "groundY": 282,
+    "bounds": [
+      36,
+      604
+    ],
+    "spawn": [
+      205,
+      435
+    ],
+    "layers": [
+      {
+        "file": "stages/kota-kembang-hurung/sky.png",
+        "depth": 0,
+        "parallax": 0
+      },
+      {
+        "file": "stages/kota-kembang-hurung/mountains.png",
+        "depth": 1,
+        "parallax": 0.1
+      },
+      {
+        "file": "stages/kota-kembang-hurung/village.png",
+        "depth": 2,
+        "parallax": 0.25
+      },
+      {
+        "file": "stages/kota-kembang-hurung/ground.png",
+        "depth": 3,
+        "parallax": 1
+      },
+      {
+        "file": "stages/kota-kembang-hurung/foreground.png",
+        "depth": 4,
+        "parallax": 1.1
+      }
+    ],
+    "bgm": "audio/bgm/fight.wav"
   }
 ]

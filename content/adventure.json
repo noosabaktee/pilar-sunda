@@ -34,6 +34,17 @@
       "fighterId": "prabu", "skinId": "prabu:senapati-kalamerta", "tint": "#ffffff", "difficulty": "hard",
       "victory": "BAGILAH, ATAU KUREBUT!", "art": "final",
       "possessed": { "tint": "#5a3f6e", "text": "Sang Kala merasuki Senapati sepenuhnya!" }
+    },
+    {
+      "id": "serdadu-kompeni", "name": "Serdadu Kompeni", "title": "Penjaga pos kota",
+      "fighterId": "zeus", "skinId": "zeus:serdadu-kompeni", "tint": "#ffffff", "difficulty": "easy",
+      "victory": "MUNDUR, LASKAR!", "art": "final"
+    },
+    {
+      "id": "kapten-vos", "name": "Kapten Vos", "title": "Perwira yang dihasut",
+      "fighterId": "prabu", "skinId": "prabu:kapten-vos", "tint": "#ffffff", "difficulty": "hard",
+      "victory": "KOTA INI TETAP MILIKKU!", "art": "final",
+      "possessed": { "tint": "#5a3f6e", "text": "Bayangan Sang Kala merasuki Kapten Vos!" }
     }
   ],
   "factCards": [
@@ -43,6 +54,14 @@
       "fact": "Sekitar 41.000 anak di Jawa Barat terdeteksi bermain judi online.",
       "source": "PPATK, 2024, sebagaimana dikutip media",
       "action": "Judi online bukan permainan. Laporkan situs dan iklannya, dan ajak keluarga bicara terbuka.",
+      "verified": false
+    },
+    {
+      "id": "bandung-lautan-api",
+      "title": "Bandung Lautan Api, 1946",
+      "fact": "Kota Kembang dalam kisah ini terinspirasi Bandung Lautan Api. Pada Maret 1946, pejuang dan warga Bandung membakar bangunan di bagian selatan kota lalu mengungsi, agar kota tidak dipakai lawan.",
+      "source": "Sejarah nasional; periksa ke sumber resmi (misalnya ANRI) sebelum rilis",
+      "action": "Kunjungi monumen atau museum perjuangan di kotamu, lalu ceritakan kisahnya pada orang lain.",
       "verified": false
     }
   ],
@@ -236,6 +255,161 @@
         { "do": "narrate", "text": "\"Jaga lima pilar: cageur, bageur, bener, pinter, singer. Lamun hiji runtuh, nu séjén ngajaga. Di jaman naon waé, bakal aya nu nuluykeun.\"" },
         { "do": "fade", "to": "black", "ms": 1200 }
       ]
+    },
+    {
+      "id": "babak2-open", "tone": "sepia",
+      "steps": [
+        { "do": "fade", "to": "black", "ms": 0 },
+        { "do": "bars", "show": true },
+        { "do": "music", "track": "tense" },
+        { "do": "particles", "kind": "embers" },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 260, "facing": 1 },
+        { "do": "camera", "zoom": 1.25, "x": 260, "ms": 0 },
+        { "do": "fade", "to": "clear", "ms": 900 },
+        { "do": "title", "text": "BABAK II", "sub": "Kota yang Dibakar Sendiri · Kota Kembang, 1946", "ms": 2600 },
+        { "do": "narrate", "text": "Kota Kembang, 1946. Kompeni menuntut para pejuang meninggalkan kota. Di antara asap, bayangan Sang Kala kembali berbisik." },
+        { "do": "anim", "id": "hero", "anim": "special4" },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Pilar nu ditanam karuhun moal runtuh di leungeun urang." },
+        { "do": "camera", "zoom": 1, "x": 320, "ms": 1600 },
+        { "do": "bars", "show": false }
+      ]
+    },
+    {
+      "id": "babak2-pejuang", "tone": "sepia",
+      "steps": [
+        { "do": "say", "speaker": "Pejuang", "skinId": "prabu:pejuang", "text": "Pulang saja, Nyi. Ini urusan lelaki." },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Kota ieu imah urang sadayana, Kang. Nu ngajaga ogé sadayana." },
+        { "do": "say", "speaker": "Pejuang", "skinId": "prabu:pejuang", "text": "Kalau begitu buktikan. Ada pos Kompeni di ujung jalan. Tembus tembakan mereka, dan kami ikut di belakangmu." }
+      ]
+    },
+    {
+      "id": "babak2-pengungsi", "tone": "sepia",
+      "steps": [
+        { "do": "say", "speaker": "Pengungsi", "skinId": "prabu:juru-tani", "text": "Nyi, saur béja urang kudu ngungsi ka kidul. Imah urang kumaha?" },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Bawa barudak heula, Bapa. Nu penting jalmana salamet." }
+      ]
+    },
+    {
+      "id": "babak2-serdadu-in", "tone": "sepia",
+      "steps": [
+        { "do": "music", "track": "tense" },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 220, "facing": 1 },
+        { "do": "actor", "id": "foe", "skinId": "zeus:serdadu-kompeni", "x": 700, "facing": -1 },
+        { "do": "move", "id": "foe", "to": 440 },
+        { "do": "say", "speaker": "Serdadu Kompeni", "skinId": "zeus:serdadu-kompeni", "text": "Berhenti! Satu langkah lagi, kutembak!" },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Bedil anjeun panjang, tapi awi ieu leuwih gancang." }
+      ]
+    },
+    {
+      "id": "babak2-barisan-in", "tone": "sepia",
+      "steps": [
+        { "do": "music", "track": "tense" },
+        { "do": "actor", "id": "pejuang", "skinId": "prabu:pejuang", "x": 110, "facing": 1 },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 230, "facing": 1 },
+        { "do": "say", "speaker": "Pejuang", "skinId": "prabu:pejuang", "text": "Tiga serdadu lagi, Nyi! Sekarang kami di belakangmu." },
+        { "do": "anim", "id": "hero", "anim": "special4" },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Ulah sieun. Urang babarengan!" }
+      ]
+    },
+    {
+      "id": "babak2-jang", "tone": "none",
+      "steps": [
+        { "do": "music", "track": "bad-news" },
+        { "do": "say", "speaker": "Jang Seuneu", "skinId": "prabu:jang-seuneu", "text": "Lamun kota ieu kudu jadi lautan seuneu, mending urang nu ngaduruk, tibatan dipaké musuh." },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Jang, ulah nekat sorangan." },
+        { "do": "say", "speaker": "Jang Seuneu", "skinId": "prabu:jang-seuneu", "text": "Nekat mah ciri pamuda, Nyi. Nu penting arahna bener." }
+      ]
+    },
+    {
+      "id": "babak2-penjaga", "tone": "none",
+      "steps": [
+        { "do": "say", "speaker": "Pejuang", "skinId": "prabu:pejuang", "text": "Gudang ieu pinuh ku mesiu Kompeni. Hiji percikan, sakota ngadéngé." },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Mangkana urang kudu taliti. Jaga jalan ka kidul pikeun nu ngungsi." }
+      ]
+    },
+    {
+      "id": "babak2-kawal-in", "tone": "none",
+      "steps": [
+        { "do": "music", "track": "tense" },
+        { "do": "bars", "show": true },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 220, "facing": 1 },
+        { "do": "actor", "id": "jang", "skinId": "prabu:jang-seuneu", "x": 270, "facing": 1 },
+        { "do": "say", "speaker": "Jang Seuneu", "skinId": "prabu:jang-seuneu", "text": "Pasihan abdi sakedap, Nyi. Jaga panto ieu!" },
+        { "do": "move", "id": "jang", "to": 345, "anim": "dash", "speed": 240 },
+        { "do": "fadeActor", "id": "jang", "alpha": 0, "ms": 500 },
+        { "do": "remove", "id": "jang" },
+        { "do": "particles", "kind": "embers" },
+        { "do": "actor", "id": "foe", "skinId": "zeus:serdadu-kompeni", "x": 720, "facing": -1 },
+        { "do": "move", "id": "foe", "to": 450, "speed": 120 },
+        { "do": "say", "speaker": "Serdadu Kompeni", "skinId": "zeus:serdadu-kompeni", "text": "Siapa di gudang itu? Minggir!" },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Saléngkah deui, anjeun kudu ngaliwatan awi ieu heula." },
+        { "do": "particles", "kind": "none" },
+        { "do": "bars", "show": false }
+      ]
+    },
+    {
+      "id": "babak2-kawal-out", "tone": "none",
+      "steps": [
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 230, "facing": 1 },
+        { "do": "actor", "id": "jang", "skinId": "prabu:jang-seuneu", "x": 345, "facing": -1, "alpha": 0 },
+        { "do": "fadeActor", "id": "jang", "alpha": 1, "ms": 500 },
+        { "do": "move", "id": "jang", "to": 300 },
+        { "do": "say", "speaker": "Jang Seuneu", "skinId": "prabu:jang-seuneu", "text": "Sumbu geus dipasang. Ayeuna Nyi indit ka kota, bantuan nu ngungsi." },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Anjeun kumaha, Jang?" },
+        { "do": "say", "speaker": "Jang Seuneu", "skinId": "prabu:jang-seuneu", "text": "Abdi mah nyusul. Gancang, Nyi!" }
+      ]
+    },
+    {
+      "id": "babak2-vos-in", "tone": "none",
+      "steps": [
+        { "do": "music", "track": "none" },
+        { "do": "music", "track": "boss" },
+        { "do": "bars", "show": true },
+        { "do": "particles", "kind": "embers" },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 220, "facing": 1 },
+        { "do": "actor", "id": "foe", "skinId": "prabu:kapten-vos", "x": 440, "facing": -1 },
+        { "do": "camera", "zoom": 1.3, "x": 440, "ms": 700 },
+        { "do": "say", "speaker": "Kapten Vos", "skinId": "prabu:kapten-vos", "text": "Kalian membakar rumah sendiri? Bodoh!" },
+        { "do": "music", "track": "tense" },
+        { "do": "camera", "zoom": 1.3, "x": 220, "ms": 500 },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Rumah bisa dibangun deui. Kamerdékaan moal bisa dibeuli." },
+        { "do": "camera", "zoom": 1, "x": 320, "ms": 400 },
+        { "do": "bars", "show": false }
+      ]
+    },
+    {
+      "id": "babak2-vos-out", "tone": "none",
+      "steps": [
+        { "do": "music", "track": "sad" },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 220, "facing": 1 },
+        { "do": "actor", "id": "foe", "skinId": "prabu:kapten-vos", "x": 430, "facing": -1, "tint": "#5a3f6e", "anim": "defeat" },
+        { "do": "flash" },
+        { "do": "tint", "id": "foe", "tint": null },
+        { "do": "wait", "ms": 600 },
+        { "do": "say", "speaker": "Kapten Vos", "skinId": "prabu:kapten-vos", "text": "Suara itu berjanji kota ini milikku... Yang kudapat hanya abu." }
+      ]
+    },
+    {
+      "id": "babak2-close", "tone": "none",
+      "steps": [
+        { "do": "bars", "show": true },
+        { "do": "music", "track": "none" },
+        { "do": "particles", "kind": "embers" },
+        { "do": "actor", "id": "hero", "skinId": "$hero", "x": 320, "facing": 1 },
+        { "do": "wait", "ms": 700 },
+        { "do": "narrate", "text": "Jauh di Dayeuh Wetan, gudang mesiu Kompeni meledak." },
+        { "do": "sfx", "key": "heavy_hit" },
+        { "do": "fade", "to": "white", "ms": 120 },
+        { "do": "shake", "ms": 900 },
+        { "do": "fade", "to": "clear", "ms": 900 },
+        { "do": "music", "track": "sad" },
+        { "do": "narrate", "text": "Jang Seuneu tidak pernah kembali. Kabarnya dibawa angin, bersama bara yang beterbangan di atas kota." },
+        { "do": "anim", "id": "hero", "anim": "special4" },
+        { "do": "say", "speaker": "Nyi Sekar", "skinId": "$hero", "text": "Hatur nuhun, Jang. Seuneu anjeun moal pareum." },
+        { "do": "narrate", "text": "Kujang di tangan Nyi Sekar bercahaya. Pilar Singer tetap berdiri, dijaga lewat pengorbanan." },
+        { "do": "fade", "to": "white", "ms": 1200 },
+        { "do": "narrate", "text": "Wangsit membawa ingatan itu pulang ke Kiwari, kepada mereka yang kini menjaga kota." }
+      ]
     }
   ],
   "chapters": [
@@ -310,7 +484,66 @@
         }
       ]
     },
-    { "id": "babak-2", "title": "Babak II", "subtitle": "Kota yang Dibakar Sendiri", "era": "Kolonial 1946", "heroId": "kdm", "stageId": "tatar-pasundan", "tone": "ember", "available": false, "map": { "x": 45, "y": 76 }, "nodes": [] },
+    {
+      "id": "babak-2", "title": "Babak II", "subtitle": "Kota yang Dibakar Sendiri", "era": "Kolonial 1946",
+      "heroId": "sekar", "stageId": "kota-kembang-1946", "tone": "sepia", "available": true, "map": { "x": 45, "y": 76 },
+      "intro": "babak2-open", "outro": "babak2-close",
+      "relic": { "id": "kujang-sekar", "name": "Kujang Sekar", "detail": "Kujang kecil Nyi Sekar yang bercahaya di tengah kota terbakar. Tanda Pilar Singer dijaga lewat pengorbanan." },
+      "nodes": [
+        {
+          "id": "babak2-1", "kind": "lembur", "stageId": "kota-kembang-1946", "name": "Kota bersiap", "place": "Kota Kembang, 1946",
+          "summary": "Kompeni menuntut kota dikosongkan. Para pejuang meragukan laskar perempuan.",
+          "reward": 30, "map": { "x": 44, "y": 55 },
+          "lembur": {
+            "start": 80, "exit": 600, "hint": "Bicara dengan pejuang, lalu menuju pos Kompeni di kanan.", "music": "tense",
+            "npcs": [
+              { "id": "pejuang", "name": "Pejuang", "skinId": "prabu:pejuang", "x": 330, "facing": -1, "required": true, "scene": "babak2-pejuang" },
+              { "id": "pengungsi", "name": "Pengungsi", "skinId": "prabu:juru-tani", "x": 470, "facing": -1, "required": false, "scene": "babak2-pengungsi" }
+            ]
+          }
+        },
+        {
+          "id": "babak2-2", "kind": "ujian", "stageId": "kota-kembang-1946", "name": "Pos Kompeni", "place": "Jalan Raya Kota Kembang",
+          "summary": "Serdadu menembak dari jauh. Tembus tembakannya dengan jangkauan bambu runcing dan menangi dengan cepat.",
+          "reward": 100, "map": { "x": 63, "y": 68 }, "opponents": ["serdadu-kompeni"], "intro": "babak2-serdadu-in",
+          "requirement": { "type": "withinSeconds", "value": 90 },
+          "bonus": { "type": "withinSeconds", "value": 50 }
+        },
+        {
+          "id": "babak2-3", "kind": "rentetan", "stageId": "kota-kembang-1946", "name": "Barisan Kompeni", "place": "Alun-alun Kota Kembang",
+          "summary": "Tiga Serdadu Kompeni berturut-turut di depan para pejuang. HP tidak pulih di antara lawan.",
+          "reward": 120, "map": { "x": 68, "y": 60 }, "opponents": ["serdadu-kompeni", "serdadu-kompeni", "serdadu-kompeni"], "difficulty": "normal",
+          "intro": "babak2-barisan-in",
+          "bonus": { "type": "minHpPercent", "value": 30 }
+        },
+        {
+          "id": "babak2-4", "kind": "lembur", "stageId": "gudang-mesiu", "tone": "none", "name": "Gudang mesiu", "place": "Dayeuh Wetan",
+          "summary": "Jang Seuneu menyusun rencana nekat di gudang mesiu Kompeni.",
+          "reward": 30, "map": { "x": 77, "y": 62 },
+          "lembur": {
+            "start": 80, "exit": 600, "hint": "Temui Jang Seuneu di depan gudang, lalu berjaga di kanan.", "music": "tense",
+            "npcs": [
+              { "id": "jang", "name": "Jang Seuneu", "skinId": "prabu:jang-seuneu", "x": 360, "facing": -1, "required": true, "scene": "babak2-jang" },
+              { "id": "penjaga", "name": "Pejuang", "skinId": "prabu:pejuang", "x": 500, "facing": -1, "required": false, "scene": "babak2-penjaga" }
+            ]
+          }
+        },
+        {
+          "id": "babak2-5", "kind": "ujian", "stageId": "gudang-mesiu", "tone": "none", "name": "Kawal Jang Seuneu", "place": "Gudang Mesiu Dayeuh Wetan",
+          "summary": "Bertahan 45 detik dari serdadu selama Jang Seuneu memasang sumbu. Menang KO juga boleh.",
+          "reward": 150, "map": { "x": 80, "y": 72 }, "opponents": ["serdadu-kompeni"], "surviveSeconds": 45,
+          "intro": "babak2-kawal-in", "outro": "babak2-kawal-out",
+          "bonus": { "type": "minHpPercent", "value": 50 }
+        },
+        {
+          "id": "babak2-6", "kind": "bos", "stageId": "kota-kembang-hurung", "tone": "none", "name": "Kapten Vos", "place": "Kota Kembang yang terbakar",
+          "summary": "Kota mulai dibakar warganya sendiri. Kapten Vos menghadang di tengah api.",
+          "reward": 200, "map": { "x": 51, "y": 47 }, "opponents": ["kapten-vos"], "intro": "babak2-vos-in", "outro": "babak2-vos-out",
+          "factCard": "bandung-lautan-api",
+          "bonus": { "type": "noRoundLost" }
+        }
+      ]
+    },
     { "id": "babak-3", "title": "Babak III", "subtitle": "Lima Pilar Kiwari", "era": "Kiwari", "heroId": "kdm", "stageId": "tatar-pasundan", "tone": "none", "available": false, "map": { "x": 84, "y": 38 }, "nodes": [] },
     { "id": "final", "title": "Final", "subtitle": "Retakan Langit", "era": "Tiga zaman", "heroId": "kdm", "stageId": "olympus", "tone": "none", "available": false, "map": { "x": 64, "y": 9 }, "nodes": [] }
   ]

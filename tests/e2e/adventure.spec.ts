@@ -51,7 +51,7 @@ test('the prologue walk, its dialogue and the tutorial fight run end to end', as
   await expect(notice).toBeHidden()
   await expect(page.getByRole('heading', { name: 'Lima Pilar', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tarung: Tutorial: Admin Judol (terkunci)' })).toBeDisabled()
-  await expect(page.getByText('Segera hadir')).toHaveCount(3)
+  await expect(page.getByText('Segera hadir')).toHaveCount(2)
   await screenshot(page, 'adventure-map')
 
   await page.getByRole('button', { name: 'Lembur: Pasar malam' }).click()

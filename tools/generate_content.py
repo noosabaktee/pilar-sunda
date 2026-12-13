@@ -175,6 +175,38 @@ PRABU_SPECIALS = [
             knockdown=True, cinematic=True, meterCost=100, fx='maung', sfx='maung', dialog='AUMAN PAJAJARAN!'),
 ]
 
+# Nyi Sekar: story-only hero of Babak II (fictional, inspired by the women's
+# militias of 1946). Bamboo spear: quick like KDM, longest normals of the cast,
+# slightly less health. No projectile; she closes distance with lunges.
+SEKAR_NORMALS = normals(
+    {'light': 'Tusuk Gancang', 'medium': 'Sodok Awi', 'heavy': 'Sabet Awi',
+     'low': 'Sapuan Awi', 'air': 'Tumbak Luhur', 'throw': 'Bantingan Laskar'},
+    light=((4, 3, 10), 34, (16, 10), 46),
+    medium=((7, 4, 13), 60, (22, 13), 62),
+    heavy=((12, 4, 22), 95, (28, 17), 74),
+    low=((9, 4, 21), 72, (22, 14), 72),
+    air=((7, 5, 12), 72, (19, 14), 60),
+    throw=((5, 2, 23), 100, (0, 0), 32),
+    heavy_cancel=ALL_SPECIALS,
+)
+
+SEKAR_SPECIALS = [
+    special('special1', 'Tumbak Kilat', '236+L', (10, 5, 20), 115, (29, 16), 100, forward=30, chip=7, fx='hit',
+            sfx='whoosh', dialog='TUMBAK KILAT!', cancel=['super']),
+    special('special2', 'Pager Awi', '236+M', (14, 5, 25), 128, (31, 18), 108, chip=9, fx='dust',
+            sfx='heavy_hit', dialog='PAGER AWI!', launch=85, cancel=['super']),
+    # Four thrusts; tuned against Tumbak Kilat like the other fighters' multi-hit specials.
+    special('special3', 'Hujan Tusukan', '236+H', (12, 15, 26), 188, (30, 17), 82, chip=11, fx='hit',
+            dialog='HUJAN TUSUKAN!', hitOffsets=[0, 4, 9, 14], cancel=['super']),
+    special('special4', 'Semangat Laskar', '214+L', (18, 1, 21), 0, (0, 0), 0, 'buff',
+            buff={'duration': 280, 'damageMultiplier': 1.14}, meterCost=25, dialog='MERDEKA!', fx='super'),
+    special('special5', 'Tangkis Awi', '214+M', (4, 12, 25), 105, (26, 16), 66, 'counter',
+            dialog='ULAH SIEUN!', fx='guard'),
+    special('super', 'Api Parahyangan', 'S', (9, 20, 35), 300, (38, 22), 104, chip=20, fx='super',
+            sfx='super_kdm', dialog='API PARAHYANGAN!', meterCost=100, hitOffsets=[0, 5, 10, 15, 19],
+            knockdown=True, cinematic=True),
+]
+
 FIGHTERS = [
     dict(id='kdm', name='Kang Dedi Mulyadi', title='The Guardian of Sunda', unlocked=True, hp=1000,
          walk=2.2, backwalk=1.7, dash=4.7, jumpVelocity=-8.9, gravity=.39,
@@ -188,6 +220,11 @@ FIGHTERS = [
          walk=2.0, backwalk=1.55, dash=4.3, jumpVelocity=-8.6, gravity=.39,
          pushbox=[-14, -83, 28, 83], hurtbox=[-19, -97, 38, 97], palette='#63b393',
          moves=PRABU_NORMALS + PRABU_SPECIALS, taunts=['PAKUAN SIAGA!'], victory='PAJAJARAN JAYA!'),
+    dict(id='sekar', name='Nyi Sekar', title='Laskar Kota Kembang', unlocked=True, hp=980,
+         walk=2.3, backwalk=1.8, dash=4.9, jumpVelocity=-9.0, gravity=.39,
+         pushbox=[-13, -80, 26, 80], hurtbox=[-18, -92, 36, 92], palette='#d9544a',
+         moves=SEKAR_NORMALS + SEKAR_SPECIALS, taunts=['ULAH SIEUN!'], victory='KOTA IEU MILIK URANG!',
+         storyOnly=True),
 ]
 
 # ---------------------------------------------------------------------------
@@ -206,11 +243,14 @@ COSTUMES = {
 # moves; townspeople only stand, walk and talk. None of them appear in the shop
 # or on character select, and they cannot be owned.
 STORY_COSTUMES = {
-    'zeus': [('admin-judol', 'Admin Judol'), ('pemanah-kala', 'Pemanah Kala')],
+    'zeus': [('admin-judol', 'Admin Judol'), ('pemanah-kala', 'Pemanah Kala'), ('serdadu-kompeni', 'Serdadu Kompeni')],
     'prabu': [('senapati-kalamerta', 'Senapati Kalamerta'), ('prajurit-kala', 'Prajurit Kala'),
               ('ibu-pedagang', 'Ibu pedagang'), ('pemuda', 'Pemuda'), ('punggawa', 'Punggawa'),
               ('juru-tani', 'Juru tani'), ('warga-bapak', 'Warga (bapak)'), ('warga-ibu', 'Warga (ibu)'),
-              ('warga-remaja', 'Warga (remaja)')],
+              ('warga-remaja', 'Warga (remaja)'), ('kapten-vos', 'Kapten Vos'), ('jang-seuneu', 'Jang Seuneu'),
+              ('pejuang', 'Pejuang')],
+    # Babak II hero: the story-only fighter's own costume.
+    'sekar': [('default', 'Laskar 1946')],
 }
 SKINS = [
     {'id': f'{fighter}:{folder}', 'fighterId': fighter, 'assetFolder': f'characters/{fighter}/{folder}',
@@ -244,6 +284,9 @@ PAINTED_STAGES = [
     ('karaton-pakuan', 'Karaton Pakuan Pasir — Alun-alun'),
     ('leuweung-sagara', 'Leuweung Sagara — Hutan Larangan'),
     ('gerbang-perbatasan', 'Gerbang Perbatasan — Menara Jaga'),
+    ('kota-kembang-1946', 'Kota Kembang 1946 — Jalan Raya'),
+    ('gudang-mesiu', 'Gudang Mesiu Dayeuh Wetan'),
+    ('kota-kembang-hurung', 'Kota Kembang 1946 — Lautan Api'),
 ]
 STAGES = [TATAR_PASUNDAN, OLYMPUS] + [
     dict(TATAR_PASUNDAN, id=stage_id, name=name,

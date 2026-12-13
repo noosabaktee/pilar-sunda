@@ -43,6 +43,8 @@ export const fighterSchema = z.object({
   backwalk: z.number().positive(), dash: z.number().positive(), jumpVelocity: z.number().negative(),
   gravity: z.number().positive(), pushbox: box, hurtbox: box, palette: z.string().regex(/^#[0-9a-f]{6}$/i),
   moves: z.array(moveSchema).nonempty(), taunts: z.array(id).nonempty(), victory: id,
+  /** Adventure-only hero: playable in story chapters, absent from character select, shop and saves. */
+  storyOnly: z.literal(true).optional(),
 }).strict()
 
 export const skinSchema = z.object({

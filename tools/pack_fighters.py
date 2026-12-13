@@ -19,6 +19,8 @@ PIXEL = Image.Resampling.NEAREST
 # median cut so their reviewed cels stay byte-identical.
 QUANTIZER = {("kdm", "wengi-pajajaran"): Image.Quantize.MAXCOVERAGE}
 MODEL_SHEETS = ("kdm", "zeus")
+# Story fighters drawn by tools/draw_story_cast.py borrow strip lengths from a roster fighter.
+TEMPLATE = {"sekar": "prabu"}
 CANON = {
     "kdm": {"portrait": (24, 6, 582, 570), "idle": (570, 106, 1200, 909), "height": 98},
     "zeus": {"portrait": (2, 7, 474, 606), "idle": (467, 151, 981, 898), "height": 103},
@@ -230,9 +232,13 @@ def pack(fighter_id=None, skin_id=None):
         for skin in (s for s in skins if s["fighterId"]==fid and (not skin_id or s["id"]==skin_id)):
             folder = ROOT/"public/assets"/skin["assetFolder"]
             if not (folder/"animations.json").is_file():
-                # A new costume starts from the default costume's timing.
+                # A new costume starts from the default costume's timing; a new
+                # fighter's first costume starts from its template fighter's.
                 folder.mkdir(parents=True, exist_ok=True)
-                (folder/"animations.json").write_text((LIVE/fid/"default"/"animations.json").read_text())
+                source = LIVE/fid/"default"/"animations.json"
+                if not source.is_file():
+                    source = LIVE/TEMPLATE[fid]/"default"/"animations.json"
+                (folder/"animations.json").write_text(source.read_text())
             idle,movement,attacks = keyframes(fid, folder.name)
             meta_path = folder/"animations.json"
             metadata = json.loads(meta_path.read_text())

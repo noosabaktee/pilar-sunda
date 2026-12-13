@@ -1,6 +1,6 @@
 # Adventure — naskah alur "Lima Pilar"
 
-Status: **Fase 1 sudah dimainkan (12 Desember 2026): Prolog dan Babak I.** Babak II, Babak III, Final dan Epilog masih rancangan. Dokumen ini tetap menjadi acuan isi `content/adventure.json` (adegan, dialog, musuh, kartu fakta, musik) dan daftar aset yang perlu dibuat. Musuh Fase 1 masih memakai sprite petarung lain yang diberi warna (placeholder). Rincian teknis dan hal yang belum selesai ada di `HANDOFF.md`.
+Status: **Prolog dan Babak I dapat dimainkan sejak 12 Desember 2026, Babak II sejak 13 Desember 2026.** Babak III, Final dan Epilog masih rancangan. Dokumen ini tetap menjadi acuan isi `content/adventure.json` (adegan, dialog, musuh, kartu fakta, musik) dan daftar aset yang perlu dibuat. Musuh Fase 1 masih memakai sprite petarung lain yang diberi warna (placeholder). Rincian teknis dan hal yang belum selesai ada di `HANDOFF.md`.
 
 Keputusan yang sudah disepakati (Desember 2026):
 - Sistem: peta dunia, lembur side-scrolling, lalu duel 1 lawan 1 memakai combat core yang sudah ada.
@@ -145,6 +145,15 @@ Pemain membuka kostum, galeri, dan pusaka **Kujang Pilar**.
 | II-4 | Lembur · Gudang Mesiu Dayeuh Wetan | — | Bertemu Jang Seuneu yang menyusun rencana sabotase |
 | II-5 | Ujian (pengawalan) | Serdadu Kompeni ×2 | **Bertahan 45 detik** selama Jang Seuneu memasang sumbu |
 | II-6 | Bos | **Kapten Vos** | Kota mulai dibakar warganya sendiri. Setelah bos kalah, muncul cutscene ledakan gudang dari kejauhan. |
+
+**Yang dimainkan (13 Desember 2026):** Nyi Sekar menjadi petarung khusus cerita (`sekar`, kostum `sekar:default` "Laskar 1946"; tidak muncul di layar pilih, toko atau simpanan). Jurusnya: Tusuk Gancang, Sodok Awi, Sabet Awi, Sapuan Awi, Tumbak Luhur, Bantingan Laskar, Tumbak Kilat (236+L), Pager Awi (236+M), Hujan Tusukan (236+H), Semangat Laskar (214+L), Tangkis Awi (214+M) dan super Api Parahyangan. Arena: `kota-kembang-1946` (II-1 sampai II-3), `gudang-mesiu` (II-4, II-5) dan `kota-kembang-hurung` (II-6, kota yang terbakar). Penyesuaian dari tabel di atas, dicatat agar bisa ditinjau:
+
+- **II-2:** syaratnya *menang dalam 90 detik* (bonus: 50 detik), bukan 40 detik, karena duelnya tetap dua ronde menang dan waktu dihitung dari semua ronde.
+- **II-5:** satu Serdadu Kompeni pada tingkat bawaannya (*easy*), bukan dua, karena titik bertahan memakai satu ronde 45 detik. Bertahan sampai waktu habis dihitung menang berapa pun sisa HP; menang KO juga boleh. Banner akhirnya **BERTAHAN!**.
+- **II-1 dan II-4** menambah warga opsional: pengungsi (kostum juru tani) dan seorang pejuang penjaga gudang. Pembuka bab menampilkan Nyi Sekar sendiri. Keraguan para pejuang lelaki disampaikan saat berbicara dengan pejuang di II-1, dan di II-3 pejuang itu berbalik mendukung Nyi Sekar.
+- **Kapten Vos** dirasuki bayangan Sang Kala pada ronde terakhir, seperti Senapati, agar benang merah Sang Kala tetap terasa.
+- **Kartu fakta** setelah Kapten Vos: Bandung Lautan Api, Maret 1946 (`bandung-lautan-api`, `verified: false`, tanpa angka). Sumbernya wajib dirujuk ke sumber resmi sebelum rilis.
+- **Pusaka bab:** Kujang Sekar.
 
 **Adegan kunci:**
 > **Jang Seuneu:** "Lamun kota ieu kudu jadi lautan seuneu, mending urang nu ngaduruk, tibatan dipaké musuh."

@@ -1070,6 +1070,279 @@ def barrel(cv, x, y):
         cv.line([(x - 20, yy), (x + 20, yy)], "#3a3a40", 1.4)
 
 
+# ================================================================= Kota Kembang 1946 (Babak II)
+
+def kota_kembang(burning=False):
+    """A colonial Indies street of white walls and red tiles; `burning` is the same street the night it is set alight."""
+    st = Stage(5606 if burning else 5505)
+    rng = st.rng
+    sky = st.layer("sky")
+    if burning:
+        sky.im.paste(vgrad([(0, "#1a0c16"), (60, "#3e1418"), (130, "#8a2a1a"), (190, "#e0602a"), (232, "#ffb050")]))
+        st.lights["sky"] = [(320, 230, 160, "#ff7a30", .55), (120, 220, 70, "#ffb060", .4), (540, 226, 80, "#ffb060", .4)]
+        st.blur["sky"] = 22
+        for cx, cy, w, h in ((100, 60, 170, 20), (330, 40, 200, 18), (560, 70, 160, 20), (240, 110, 150, 14)):
+            cloud(sky, cx, cy, w, h, ramp("#4a2228"), rng, light=(0, .9))  # smoke lit from the fires below
+        for sx in (60, 210, 330, 470, 600):  # columns of smoke rising from the town
+            st.mist("sky", [(sx + k * 4 + math.sin(k * .6) * 10, 214 - k * 10, 8 + k * 2.2, 6 + k)
+                            for k in range(20)], "#1e1016", 170, 5)
+        for _ in range(240):  # embers
+            x, y = rng.uniform(0, W), rng.uniform(20, 240)
+            sky.dot(x, y, rng.choice(("#ffd070", "#ff9a40", "#ffe8a0")), rng.choice((.4, .5, .7)))
+    else:
+        sky.im.paste(vgrad([(0, "#5c6a86"), (70, "#8a8a96"), (140, "#c8a880"), (195, "#e6c48e"), (232, "#f0cf98")]))
+        st.lights["sky"] = [(500, 150, 80, "#ffe0a0", .4)]
+        st.blur["sky"] = 18
+        for cx, cy, w, h in ((110, 60, 140, 15), (360, 44, 170, 13), (580, 80, 120, 15)):
+            cloud(sky, cx, cy, w, h, ramp("#d8c0a0"), rng, light=(.6, -.8))
+        for sx in (150, 520):  # far-off smoke: the city is already uneasy
+            st.mist("sky", [(sx + k * 3 + math.sin(k * .7) * 6, 200 - k * 8, 4 + k * 1.2, 3 + k * .6) for k in range(16)],
+                    "#5a4e50", 120, 3)
+
+    back = st.layer("mountains")
+    peak = ridge(rng, 184, 5, peak=(430, 46, 230))  # the long volcano north of the city
+    if burning:
+        paint_ridge(back, peak, "#3a1a26", "#2e1620", rng, rim="#ff8a4a", rim_side=-1)
+    else:
+        paint_ridge(back, peak, "#7a86a8", "#8e98b0", rng, rim="#e8d0a8", rim_side=1, streaks="#6c7898")
+    town = ridge(rng, 206, 3, base=60)
+    paint_ridge(back, town, "#3a2a30" if burning else "#7a7a78", "#2e2228" if burning else "#6e6e6c", rng)
+    for x in range(0, W, 11):  # distant rooftops and a church spire on the skyline
+        h = rng.uniform(4, 12)
+        back.poly([(x, town[x] + 2), (x + 2, town[x] - h), (x + 9, town[x] - h), (x + 11, town[x] + 2)],
+                  "#4a2a2a" if burning else "#8a6a5a")
+    back.poly([(176, town[176]), (180, town[176] - 34), (184, town[176])], "#3a2026" if burning else "#7a6a64")
+    if burning:
+        for x in range(0, W, 23):
+            if rng.random() < .55:
+                back.ell(x, town[x] - 4, rng.uniform(3, 7), rng.uniform(2, 4), "#ff8a3a")
+                st.lights["mountains"].append((x, town[x] - 4, 14, "#ff7a30", .6))
+        st.blur["mountains"] = 8
+
+    mid = st.layer("village")
+    x = -20
+    widths = [rng.choice((96, 112, 128)) for _ in range(8)]
+    for i, w in enumerate(widths):
+        if x > W + 10:
+            break
+        colonial_house(mid, st, x, w, rng.choice((1, 2, 2)), rng, burning)
+        x += w + 2
+        if i % 2 == 1:  # a kenari tree between houses, an iron street lamp under it
+            tree(mid, x + 10, 258, 54, 22, rng, trunk="#4a3428" if burning else "#5a4434",
+                 leaf="#3a2e22" if burning else "#4e6e3e")
+            street_lamp(mid, st, x + 22, 196, burning)
+            x += 30
+    mid.rect(0, 258, W, 266, "#3a2a2a" if burning else "#9a9088")  # kerb and pavement
+    mid.line([(0, 258), (W, 258)], "#5a3a30" if burning else "#c8c0b4", 1)
+
+    ground = st.layer("ground")
+    stones = ramp("#5a3e38") if burning else ramp("#8a8078")
+    perspective_floor(ground, rng, FLOOR, stones, cols=34, rows=7, jitter=.1)
+    if burning:
+        for _ in range(60):  # fallen tiles and glowing cinders
+            x, y = rng.uniform(0, W), rng.uniform(FLOOR + 3, H)
+            ground.poly([(x, y), (x + 4, y - 1), (x + 5, y + 2), (x + 1, y + 3)], "#8a3a2a")
+        for _ in range(120):
+            ground.dot(rng.uniform(0, W), rng.uniform(FLOOR, H), rng.choice(("#ffb050", "#ff7a30")), rng.choice((.5, .8)))
+        st.lights["ground"] = [(320, FLOOR + 4, 200, "#ff6a20", .35)]
+        st.blur["ground"] = 20
+        st.mist("ground", [(rng.uniform(0, W), rng.uniform(FLOOR, FLOOR + 30), rng.uniform(40, 90), 8) for _ in range(10)],
+                "#2a1418", 90, 8)
+
+    near = st.layer("foreground")
+    for x0, flip in ((0, 1), (640, -1)):  # sandbag walls at the street corners
+        for row, (count, y) in enumerate(((4, 344), (3, 332), (2, 320))):
+            for k in range(count):
+                sandbag(near, x0 + flip * (14 + k * 22 + row * 11), y, "#6a5a40" if burning else "#a8956a")
+    if burning:
+        near.line([(560, 360), (640, 318)], "#2a1a14", 5)  # a fallen roof beam, still glowing
+        near.line([(566, 356), (636, 320)], "#ff7a30", 1)
+        st.lights["foreground"] = [(600, 338, 30, "#ff8a30", .5)]
+    return st
+
+
+def colonial_house(cv, st, x, w, storeys, rng, burning):
+    wall = ramp("#7a6058") if burning else ramp("#e8e0d0")
+    tile = ramp("#5a2a22") if burning else ramp("#b8583a")
+    shutter = "#2a2a22" if burning else "#3e6a4a"
+    top = 258 - 38 * storeys
+    cv.rect(x, top, x + w, 258, wall[4])
+    cv.rect(x + w - 10, top, x + w, 258, wall[3])  # the shaded return
+    cv.rect(x, 250, x + w, 258, wall[2])  # grey plinth
+    for s in range(storeys):
+        y0 = top + 8 + s * 38
+        for k in range(3):
+            wx = x + 12 + k * (w - 24) / 3 + 4
+            ww = (w - 24) / 3 - 10
+            cv.rect(wx, y0, wx + ww, y0 + 22, "#1c1410")
+            if burning and rng.random() < .55:
+                cv.rect(wx + 1, y0 + 2, wx + ww - 1, y0 + 22, "#ff9a40")
+                st.lights["village"].append((wx + ww / 2, y0 + 12, 16, "#ff7a30", .6))
+            cv.rect(wx - 3, y0, wx, y0 + 22, shutter)
+            cv.rect(wx + ww, y0, wx + ww + 3, y0 + 22, shutter)
+            cv.rect(wx - 4, y0 - 3, wx + ww + 4, y0 - 1, wall[5] if not burning else wall[3])
+        if s:
+            cv.rect(x, top + s * 38 - 2, x + w, top + s * 38 + 1, wall[2])  # cornice between floors
+    door = x + w / 2
+    cv.rect(door - 7, 228, door + 7, 252, "#3a2418")
+    cv.ell(door, 228, 7, 5, "#3a2418")
+    roof_top = top - 26
+    cv.poly([(x - 6, top + 2), (x + 18, roof_top), (x + w - 18, roof_top), (x + w + 6, top + 2)], tile[3])
+    cv.poly([(x + w - 18, roof_top), (x + w + 6, top + 2), (x + w - 10, top + 2)], tile[2])
+    for k in range(1, 6):  # rows of clay tiles
+        yy = roof_top + k * 4.6
+        inset = 18 * (1 - k / 6)
+        cv.line([(x - 6 + inset, yy), (x + w + 6 - inset, yy)], tile[1], .6)
+    cv.line([(x + 18, roof_top), (x + w - 18, roof_top)], tile[4], 1)
+    cv.line([(x - 6, top + 2), (x + w + 6, top + 2)], tile[1], 1.2)
+    if burning:
+        for _ in range(rng.randrange(2, 5)):  # flames licking along the roof
+            fx = rng.uniform(x + 10, x + w - 10)
+            fh = rng.uniform(14, 30)
+            cv.poly([(fx - 7, roof_top + 6), (fx - 2, roof_top - fh), (fx + 1, roof_top - fh * .6), (fx + 4, roof_top - fh * .9),
+                     (fx + 8, roof_top + 6)], "#ff6a20")
+            cv.poly([(fx - 4, roof_top + 6), (fx, roof_top - fh * .55), (fx + 4, roof_top + 6)], "#ffd060")
+            st.lights["village"].append((fx, roof_top - fh / 2, 30, "#ff8030", .7))
+        st.blur["village"] = 10
+
+
+def street_lamp(cv, st, x, y, burning):
+    cv.line([(x, y), (x, 258)], "#22201e", 1.6)
+    cv.rect(x - 3, 254, x + 3, 258, "#22201e")
+    cv.line([(x, y + 2), (x + 6, y - 2)], "#22201e", 1)
+    cv.poly([(x + 3, y - 2), (x + 9, y - 2), (x + 8, y + 6), (x + 4, y + 6)], "#2a2826")
+    cv.rect(x + 4.5, y, x + 7.5, y + 5, "#ffe0a0" if not burning else "#3a2a26")
+    if not burning:
+        st.lights["village"].append((x + 6, y + 3, 8, "#ffd080", .35))
+
+
+def sandbag(cv, x, y, base):
+    t = ramp(base)
+    cv.ell(x, y, 12, 6, t[2])
+    cv.ell(x - 1, y - 1, 11, 5, t[3])
+    cv.ell(x - 3, y - 2.5, 6, 2.2, t[4])
+    cv.line([(x - 9, y + 1), (x + 9, y + 1)], t[1], .5)
+
+
+# ================================================================= Gudang Mesiu Dayeuh Wetan (Babak II)
+
+def gudang():
+    st = Stage(5707)
+    rng = st.rng
+    sky = st.layer("sky")
+    sky.im.paste(vgrad([(0, "#0a0e20"), (90, "#161c36"), (170, "#28304c"), (230, "#3e3e58")]))
+    for _ in range(110):
+        x, y = rng.uniform(0, W), rng.uniform(0, 140)
+        sky.dot(x, y, mix("#b8c4ff", "#fff0d0", rng.random()), rng.choice((.35, .5)))
+    sky.ell(540, 50, 11, 11, "#e8e0c4")
+    sky.ell(544, 47, 9, 10, "#161c36")  # a thin crescent
+    st.lights["sky"] = [(536, 52, 30, "#6a7aa8", .45)]
+    st.blur["sky"] = 10
+    for cx, cy, w in ((140, 70, 120), (420, 90, 150)):
+        cloud(sky, cx, cy, w, 10, ramp("#2e3658"), rng, light=(.8, -.4))
+
+    back = st.layer("mountains")
+    hills = ridge(rng, 196, 12, base=120)
+    paint_ridge(back, hills, "#1a2036", "#161a2c", rng, rim="#4a5a88", rim_side=1)
+    for x in range(0, W, 6):
+        if rng.random() < .7:
+            dabs(back, x, hills[x] + 3, rng.uniform(4, 7), rng.uniform(3, 5), "#1e2a2e", rng, count=10, size=(.9, 1.5),
+                 light=(.8, -.5), top=3)
+
+    mid = st.layer("village")
+    brick = ramp("#7a3e30")
+    x0, x1, top = 110, 530, 150
+    mid.rect(x0, top, x1, 262, brick[2])
+    for row, y in enumerate(range(top, 262, 4)):  # brick courses
+        off = 4 if row % 2 else 0
+        for bx in range(x0 + off, x1, 8):
+            mid.rect(bx, y, min(x1, bx + 7), y + 3, brick[rng.choice((2, 3, 3, 3, 4))])
+    mid.rect(x1 - 18, top, x1, 262, brick[1])  # the corner in shadow
+    roof = ramp("#3a3a44")
+    mid.poly([(x0 - 14, top + 2), (320, 92), (x1 + 14, top + 2)], roof[3])
+    mid.poly([(320, 92), (x1 + 14, top + 2), (400, top + 2)], roof[2])
+    for k in range(1, 12):  # corrugated sheets
+        xx = x0 - 14 + k * (x1 - x0 + 28) / 12
+        mid.line([(xx, top + 2), (320 + (xx - 320) * .2, 96)], roof[1], .5)
+    mid.line([(x0 - 14, top + 2), (x1 + 14, top + 2)], roof[1], 1.4)
+    # big double doors, one ajar, dark inside
+    mid.rect(268, 182, 372, 262, "#2a1c16")
+    mid.rect(272, 186, 318, 262, "#5a3e2a")
+    mid.rect(326, 186, 368, 262, "#0c0a0e")
+    for yy in (196, 228):
+        mid.line([(272, yy), (318, yy)], "#3a2a1e", 1.6)
+    mid.line([(272, 186), (318, 262)], "#3a2a1e", 1.6)
+    mid.rect(286, 164, 354, 176, "#4a3a2a")  # blank name board
+    mid.rect(288, 166, 352, 174, "#6a5a40")
+    for wx in (150, 210, 430, 490):  # barred vents
+        mid.rect(wx, 196, wx + 22, 214, "#140e10")
+        for k in range(5):
+            mid.line([(wx + 2 + k * 4.5, 196), (wx + 2 + k * 4.5, 214)], "#4a4040", .8)
+    # a lantern on its hook by the doors, and its pool of light
+    mid.line([(258, 172), (258, 186)], "#2a2220", .8)
+    lantern(mid, 258, 190, body="#8a6a3a", lit="#ffe0a0")
+    st.lights["village"] += [(258, 191, 36, "#ff9a40", .55), (258, 191, 8, "#fff0c0", .8)]
+    st.blur["village"] = 8
+    # stacks of crates and powder kegs against the wall
+    for cx, cy in ((126, 238), (150, 238), (138, 216), (470, 238), (494, 238)):
+        crate(mid, cx, cy, 22)
+    for kx in (186, 204, 436):
+        keg(mid, kx, 244)
+    mid.rect(0, 222, x0 - 6, 262, "#2a2226")  # a fence running off into the dark
+    for fx in range(0, x0 - 6, 7):
+        mid.line([(fx, 218), (fx, 262)], "#3a3036", 1.4)
+    mid.rect(x1 + 6, 222, W, 262, "#2a2226")
+    for fx in range(x1 + 10, W, 7):
+        mid.line([(fx, 218), (fx, 262)], "#3a3036", 1.4)
+
+    ground = st.layer("ground")
+    dirt = ramp("#4a4248")
+    ground.im.paste(vgrad([(FLOOR, dirt[2]), (FLOOR + 40, dirt[3]), (H, dirt[2])]), (0, 0), ground_mask())
+    for k in (-1, 1):  # a narrow-gauge cart track running out of the doors
+        ground.line([(320 + k * 14, FLOOR), (320 + k * 70, H)], "#8a8a94", 1.4)
+        ground.line([(320 + k * 14, FLOOR + 1), (320 + k * 70, H + 1)], "#2a2630", .6)
+    y = FLOOR + 3
+    while y < H:
+        t = (y - FLOOR) / (H - FLOOR)
+        ground.line([(320 - 18 - 60 * t, y), (320 + 18 + 60 * t, y)], "#3a2a22", 1 + 2 * t)
+        y += 4 + 14 * t
+    for _ in range(700):
+        ground.ell(rng.uniform(0, W), rng.uniform(FLOOR, H), rng.uniform(.5, 1.4), rng.uniform(.4, .9),
+                   rng.choice((dirt[1], dirt[3], dirt[4], "#3a3440")))
+    st.lights["ground"] = [(258, FLOOR + 6, 50, "#ff9040", .3)]
+    st.blur["ground"] = 14
+    st.mist("ground", [(rng.uniform(0, W), FLOOR + rng.uniform(0, 20), rng.uniform(60, 120), 6) for _ in range(8)],
+            "#2a3050", 80, 8)
+
+    near = st.layer("foreground")
+    crate(near, 26, 322, 38)
+    crate(near, 60, 334, 30)
+    keg(near, 600, 330, scale=1.7)
+    crate(near, 624, 300, 30)
+    return st
+
+
+def crate(cv, x, y, s):
+    t = ramp("#8a6a42")
+    cv.rect(x - s / 2, y - s / 2, x + s / 2, y + s / 2, t[3])
+    cv.rect(x + s / 2 - s * .2, y - s / 2, x + s / 2, y + s / 2, t[2])
+    cv.rect(x - s / 2, y - s / 2, x + s / 2, y - s / 2 + 1.5, t[4])
+    cv.line([(x - s / 2 + 2, y - s / 2 + 2), (x + s / 2 - 2, y + s / 2 - 2)], t[1], .9)
+    for k in (1, 2):
+        cv.line([(x - s / 2, y - s / 2 + k * s / 3), (x + s / 2, y - s / 2 + k * s / 3)], t[1], .6)
+    cv.line([(x - s / 2, y - s / 2), (x - s / 2, y + s / 2)], t[1], .7)
+
+
+def keg(cv, x, y, scale=1.0):
+    t = ramp("#6a4a2e")
+    w, h = 8 * scale, 18 * scale
+    cv.poly([(x - w, y - h), (x + w, y - h), (x + w * 1.15, y - h / 2), (x + w, y), (x - w, y), (x - w * 1.15, y - h / 2)], t[3])
+    cv.poly([(x + w * .3, y - h), (x + w, y - h), (x + w * 1.15, y - h / 2), (x + w, y), (x + w * .3, y)], t[2])
+    cv.ell(x, y - h, w, 2 * scale, t[4])
+    for yy in (y - h * .8, y - h * .2):
+        cv.line([(x - w * 1.1, yy), (x + w * 1.1, yy)], "#2a2a30", .9 * scale)
+
+
 # ================================================================= build
 
 STAGES = {
@@ -1077,6 +1350,9 @@ STAGES = {
     "karaton-pakuan": karaton,
     "leuweung-sagara": leuweung,
     "gerbang-perbatasan": gerbang,
+    "kota-kembang-1946": kota_kembang,
+    "kota-kembang-hurung": lambda: kota_kembang(burning=True),
+    "gudang-mesiu": gudang,
 }
 
 

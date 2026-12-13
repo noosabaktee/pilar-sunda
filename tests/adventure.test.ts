@@ -3,11 +3,11 @@ import adventureData from '../content/adventure.json'
 import manifest from '../ASSET_MANIFEST.json'
 import { LemburWalk, TALK_RANGE } from '../src/adventure/lembur'
 import {
-  BONUS_REWARD, chapterOpen, judge, mergeRecord, meets, nextNode, nodeOpen, rewardFor, starCount, summarize,
+  BONUS_REWARD, chapterOpen, fightWon, judge, mergeRecord, meets, nextNode, nodeOpen, rewardFor, starCount, summarize,
   type AdventureProgress, type FightRecord,
 } from '../src/adventure/progress'
 import { SceneRunner, type Director, type Wait } from '../src/adventure/scene'
-import { storyFight, storyPlan } from '../src/app/adventure/storyFights'
+import { heroSelection, storyFight, storyPlan } from '../src/app/adventure/storyFights'
 import { describeTestTools, readTestTools } from '../src/app/testTools'
 import { adventure, buildAdventure, type Step } from '../src/content/adventure'
 import { registry } from '../src/content/registry'
@@ -29,7 +29,7 @@ const loss: FightRecord = { winner: 2, rounds: [0, 2], stats: stats({ hp: [0, 50
 describe('story content', () => {
   it('builds the shipped story with every reference resolved', () => {
     expect(adventure.chapters.map(c => c.id)).toEqual(['prolog', 'babak-1', 'babak-2', 'babak-3', 'final'])
-    expect(adventure.chapters.filter(c => c.available).flatMap(c => c.nodes)).toHaveLength(7)
+    expect(adventure.chapters.filter(c => c.available).flatMap(c => c.nodes)).toHaveLength(13)
     expect(adventure.node('babak1-4').node.opponents).toHaveLength(3)
     expect(adventure.factCard('judol-anak').verified).toBe(false)
     expect(adventure.track(adventure.screenMusic.summary!).loop).toBe(true)
@@ -138,8 +138,11 @@ describe('story progress', () => {
     const afterPrologue = progress(allNodes('prolog'))
     expect(nodeOpen(adventure, afterPrologue, 'babak1-1')).toBe(true)
     expect(nextNode(adventure, afterPrologue)?.node.id).toBe('babak1-1')
-    const everything = progress([...allNodes('prolog'), ...allNodes('babak-1')])
-    expect(chapterOpen(adventure, everything, 'babak-2')).toBe(false)
+    const afterBabakI = progress([...allNodes('prolog'), ...allNodes('babak-1')])
+    expect(chapterOpen(adventure, afterBabakI, 'babak-2')).toBe(true)
+    expect(nextNode(adventure, afterBabakI)?.node.id).toBe('babak2-1')
+    const everything = progress([...allNodes('prolog'), ...allNodes('babak-1'), ...allNodes('babak-2')])
+    expect(chapterOpen(adventure, everything, 'babak-3')).toBe(false)
     expect(nextNode(adventure, everything)).toBeNull()
   })
 
@@ -183,7 +186,8 @@ describe('story progress', () => {
 describe('story-only costumes', () => {
   it('wear their own drawn art and stay out of the shop, select screen and saves', () => {
     const story = adventure.enemies.map(e => e.skinId)
-    expect(story).toEqual(['zeus:admin-judol', 'prabu:prajurit-kala', 'zeus:pemanah-kala', 'prabu:senapati-kalamerta'])
+    expect(story).toEqual(['zeus:admin-judol', 'prabu:prajurit-kala', 'zeus:pemanah-kala', 'prabu:senapati-kalamerta',
+      'zeus:serdadu-kompeni', 'prabu:kapten-vos'])
     for (const id of story) {
       expect(registry.skin(id).storyOnly).toBe(true)
       expect(registry.skins.some(s => s.id === id)).toBe(false)
@@ -194,13 +198,14 @@ describe('story-only costumes', () => {
 
   it('dresses every townsperson in a drawn story costume', () => {
     const lembur = adventure.chapters.flatMap(c => c.nodes).flatMap(n => n.lembur?.npcs ?? []).map(npc => npc.skinId)
-    expect(new Set(lembur)).toEqual(new Set(['prabu:ibu-pedagang', 'prabu:pemuda', 'prabu:punggawa', 'prabu:juru-tani']))
+    expect(new Set(lembur)).toEqual(new Set(['prabu:ibu-pedagang', 'prabu:pemuda', 'prabu:punggawa', 'prabu:juru-tani',
+      'prabu:pejuang', 'prabu:jang-seuneu']))
     for (const id of lembur) expect(registry.skin(id).storyOnly).toBe(true)
   })
 
-  it('gives the archer and the gambling admin their own projectile sheets', () => {
+  it('gives the archer, the gambling admin and the rifleman their own projectile sheets', () => {
     const files = new Set(manifest.files.map(f => f.path))
-    for (const id of ['zeus:pemanah-kala', 'zeus:admin-judol']) {
+    for (const id of ['zeus:pemanah-kala', 'zeus:admin-judol', 'zeus:serdadu-kompeni']) {
       expect(files.has(registry.skin(id).assetFolder + '/projectile.png')).toBe(true)
     }
     expect(files.has(registry.skin('zeus:default').assetFolder + '/projectile.png')).toBe(false)
@@ -213,12 +218,60 @@ describe('painted arenas', () => {
     expect(stages).toMatchObject({
       'prolog-1': 'pasar-malam', 'prolog-2': 'pasar-malam', 'babak1-1': 'karaton-pakuan', 'babak1-2': 'karaton-pakuan',
       'babak1-3': 'leuweung-sagara', 'babak1-4': 'gerbang-perbatasan', 'babak1-5': 'karaton-pakuan',
+      'babak2-1': 'kota-kembang-1946', 'babak2-2': 'kota-kembang-1946', 'babak2-3': 'kota-kembang-1946',
+      'babak2-4': 'gudang-mesiu', 'babak2-5': 'gudang-mesiu', 'babak2-6': 'kota-kembang-hurung',
     })
-    for (const id of ['pasar-malam', 'karaton-pakuan', 'leuweung-sagara', 'gerbang-perbatasan']) {
+    for (const id of ['pasar-malam', 'karaton-pakuan', 'leuweung-sagara', 'gerbang-perbatasan', 'kota-kembang-1946',
+      'gudang-mesiu', 'kota-kembang-hurung']) {
       const stage = registry.stage(id)
       expect(stage.unlocked).toBe(true)
       expect(stage.layers.map(l => l.parallax)).toEqual([0, .1, .25, 1, 1.1])
     }
+  })
+})
+
+describe('Babak II', () => {
+  const chapter = adventure.chapter('babak-2')
+  const ids = { matchId: 'm', seed: 7 }
+
+  it('follows Nyi Sekar through the six planned nodes', () => {
+    expect(chapter).toMatchObject({ heroId: 'sekar', available: true, relic: { id: 'kujang-sekar' } })
+    expect(chapter.nodes.map(n => n.kind)).toEqual(['lembur', 'ujian', 'rentetan', 'lembur', 'ujian', 'bos'])
+    expect(adventure.node('babak2-6').node.opponents).toEqual(['kapten-vos'])
+    expect(adventure.enemy('kapten-vos').possessed).toBeDefined()
+    expect(adventure.factCard(adventure.node('babak2-6').node.factCard!).verified).toBe(false)
+  })
+
+  it('plays Nyi Sekar as a story-only hero outside the roster, shop and saves', () => {
+    expect(registry.fighters.map(f => f.id)).not.toContain('sekar')
+    expect(registry.fighter('sekar').storyOnly).toBe(true)
+    expect(registry.skinsOf('sekar').map(s => s.id)).toEqual(['sekar:default'])
+    expect(registry.skin('sekar:default').storyOnly).toBe(true)
+    expect(freshProfile().ownedSkinIds).not.toContain('sekar:default')
+    const hero = heroSelection(chapter, freshProfile())
+    expect(hero).toEqual({ fighterId: 'sekar', skinId: 'sekar:default', techniqueId: undefined })
+    const config: MatchConfig = {
+      matchId: 'sekar', mode: 'versus', p1: { fighterId: 'sekar', skinId: 'sekar:default' }, p2: { fighterId: 'kdm', skinId: 'kdm:default' },
+      stageId: 'kota-kembang-1946', seed: 3, difficulty: 'normal',
+    }
+    expect(() => new CombatCore(config, registry)).toThrow(/Invalid fighter selection/)
+    expect(() => new CombatCore({ ...config, mode: 'adventure' }, registry)).not.toThrow()
+  })
+
+  it('wins the escort by lasting until the clock runs out, but not by being knocked out', () => {
+    const { node } = adventure.node('babak2-5')
+    const { config, decor } = storyFight(chapter, node, 0, { fighterId: 'sekar', skinId: 'sekar:default' }, ids)
+    expect(config).toMatchObject({ bestOf: 1, roundSeconds: 45, difficulty: 'easy', p2: { skinId: 'zeus:serdadu-kompeni' } })
+    expect(decor.title).toMatch(/bertahan 45 detik/)
+    expect(decor.survived).toBe('BERTAHAN!')
+    expect(storyFight(chapter, adventure.node('babak2-2').node, 0, { fighterId: 'sekar', skinId: 'sekar:default' }, ids).decor.survived)
+      .toBeUndefined()
+    const outlasted: FightRecord = { winner: 2, rounds: [0, 1], reason: 'timeout', stats: stats({ hp: [600, 900] }) }
+    const knockedOut: FightRecord = { winner: 2, rounds: [0, 1], reason: 'ko', stats: stats({ hp: [0, 900] }) }
+    expect(fightWon(node, outlasted)).toBe(true)
+    expect(judge(node, [outlasted], false).record).toEqual({ clear: true, noRetry: true, bonus: true })
+    expect(judge(node, [knockedOut], false).cleared).toBe(false)
+    expect(fightWon(adventure.node('babak2-2').node, outlasted)).toBe(false)
   })
 })
 

@@ -18,6 +18,12 @@ Revision after the user's review: the map is now a painted pixel map with marker
 
 KO call and playtest mode: typecheck, lint, 119 unit tests, 264-asset validation and the production build passed. A separate build with `VITE_TEST_TOOLS=true`, `VITE_TEST_NODE=babak1-5`, `VITE_TEST_UNLOCK_ALL=true` and `VITE_TEST_ENEMY_HP=1` was driven by a temporary Playwright spec: the MODE UJI badge listed the three shortcuts, the game opened the Senapati node directly, one hit won the round, the outro and chapter end played, and the summary showed the "not saved" note and "Babak I · Pilar Ditanam selesai." The spec and build were deleted. Afterwards the normal suite passed 20 of 20 Playwright scenarios in 5.2 minutes.
 
+## Adventure Babak II · 13 December
+
+Typecheck and lint clean; 126 unit tests passed; 718-asset validation (24 costumes) and the packer check passed; production build passed (PowerShell). The full Playwright run passed **20 of 20 in 7.3 minutes** (map: two chapters still *Segera hadir*; arcade scenarios skip the story-only fighter Nyi Sekar).
+
+In-game check with temporary playtest builds (`VITE_TEST_NODE` = babak2-1, babak2-2, babak2-5, babak2-6, port 4180, deleted capture spec): the Babak II card, narration and the lembur with Pejuang and Pengungsi; Nyi Sekar against Serdadu Kompeni with the rifle round mirrored towards her; the escort ending on **BERTAHAN!** and a cleared node (escort temporarily shortened to 10 s for the capture; the screenshot's title says so); the boss fight's possession banner, Vos's outro, the Bandung Lautan Api fact card, the explosion and the chapter end (Vos temporarily easy, enemy HP 1). All temporary edits were reverted and the normal bundle rebuilt. A core simulation put Sekar's survival time against the CPU level with Prabu and KDM; the escort was then set to the serdadu's easy level and the unit gates rerun. [Lembur](qa/adventure-babak2-lembur.png) · [Rifle round](qa/adventure-bullet.png) · [Escort survived](qa/adventure-escort-survived.png) · [Vos possessed](qa/adventure-vos-possessed.png). The user has not yet reviewed Babak II.
+
 ## Adventure cast, projectiles and painted arenas · 13 December
 
 Typecheck and lint clean; 123 unit tests passed; 572-asset validation and the packer check (19 costumes, distinct silhouettes) passed; production build passed (PowerShell). The full Playwright run passed **20 of 20 in 5.2 minutes**; the stage-select scenario now expects Pasar Malam after Olympus.

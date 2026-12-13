@@ -93,7 +93,27 @@ def notification(frame):
     return sheet
 
 
+def bullet(frame):
+    """Serdadu Kompeni: a brass rifle round with a hot tracer streak and a trailing puff of smoke."""
+    brass, smoke, hot = ramp("#c8963a"), ramp("#a8a094"), ramp("#ffd27a")
+    sheet = Image.new("RGBA", (W, H))
+    d = ImageDraw.Draw(sheet)
+    for k, (x, r) in enumerate(((5, 4), (11, 3), (16, 2))):  # smoke puffs drift and thin out
+        jitter = (frame + k) % 2
+        d.ellipse([x - r, 12 - r - jitter, x + r, 12 + r - jitter], fill=smoke[3 if k else 2] + (255,))
+    d.line([(14, 12), (33, 12)], fill=hot[3] + (255,))
+    d.line([(20, 13), (33, 13)], fill=hot[5] + (255,))
+    body = Image.new("RGBA", (W, H))
+    bd = ImageDraw.Draw(body)
+    bd.rectangle([33, 11, 38, 14], fill=brass[3] + (255,))
+    bd.line([(33, 11), (38, 11)], fill=brass[5] + (255,))
+    bd.polygon([(38, 11), (41, 12), (41, 13), (38, 14)], fill=brass[4] + (255,))
+    sheet.alpha_composite(outlined(body, brass[0]))
+    return sheet
+
+
 SHEETS = {
+    ("zeus", "serdadu-kompeni"): bullet,
     ("zeus", "pemanah-kala"): arrow,
     ("zeus", "admin-judol"): notification,
 }

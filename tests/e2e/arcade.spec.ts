@@ -1,9 +1,11 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
-import fighters from '../../content/fighters.json' with { type: 'json' }
+import fighterCatalog from '../../content/fighters.json' with { type: 'json' }
 import skinCatalog from '../../content/skins.json' with { type: 'json' }
 
 /** Costumes on sale or owned; story-only Adventure enemies are excluded. */
+// Story-only fighters (Nyi Sekar) and costumes never reach the select screen.
+const fighters=fighterCatalog.filter(f=>!('storyOnly' in f))
 const roster=skinCatalog.filter(s=>!('storyOnly' in s))
 const storyCostumes=skinCatalog.filter(s=>'storyOnly' in s)
 const PROFILE_KEY = 'pilar-sunda:profile'

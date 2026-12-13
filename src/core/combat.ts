@@ -151,7 +151,10 @@ export class CombatCore {
     const badHp = [config.startHp?.p1, config.startHp?.p2].some(hp => hp !== undefined && (!Number.isInteger(hp) || hp < 1))
     if (!this.stage.unlocked || !Number.isFinite(config.seed) || badRound || badBestOf || badHp) throw new Error('Invalid match settings')
     for (const selection of [config.p1, config.p2]) {
-      if (!content.fighter(selection.fighterId).unlocked || content.skin(selection.skinId).fighterId !== selection.fighterId) {
+      const fighter = content.fighter(selection.fighterId)
+      // Story-only heroes and costumes belong to Adventure chapters.
+      const storyOnly = fighter.storyOnly || content.skin(selection.skinId).storyOnly
+      if (!fighter.unlocked || content.skin(selection.skinId).fighterId !== selection.fighterId || (storyOnly && config.mode !== 'adventure')) {
         throw new Error('Invalid fighter selection')
       }
     }

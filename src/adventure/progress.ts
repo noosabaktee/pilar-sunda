@@ -65,7 +65,16 @@ export interface RunSummary {
   hpPercent: number
   roundsLost: number
 }
-export interface FightRecord { winner: 1 | 2 | 'draw'; rounds: readonly [number, number]; stats?: MatchStats }
+export interface FightRecord {
+  winner: 1 | 2 | 'draw'; rounds: readonly [number, number]; stats?: MatchStats
+  /** How the last round ended; a survival fight is won by lasting until `timeout`. */
+  reason?: 'ko' | 'timeout'
+}
+
+/** Player 1 won the fight, or lasted the whole round of a survival node. */
+export function fightWon(node: StoryNode, fight: FightRecord): boolean {
+  return fight.winner === 1 || (node.surviveSeconds !== undefined && fight.reason === 'timeout')
+}
 
 export function summarize(fights: readonly FightRecord[]): RunSummary | null {
   if (!fights.length || fights.some(f => !f.stats)) return null
@@ -133,7 +142,7 @@ export interface Verdict {
 export function judge(node: StoryNode, fights: readonly FightRecord[], retried: boolean): Verdict {
   if (!isFight(node)) return { cleared: true, failedRequirement: false, summary: null, record: { clear: true, noRetry: false, bonus: false } }
   const summary = summarize(fights)
-  const won = fights.length === node.opponents.length && fights.every(f => f.winner === 1)
+  const won = fights.length === node.opponents.length && fights.every(f => fightWon(node, f))
   const required = !node.requirement || (summary !== null && meets(node.requirement, summary))
   const cleared = won && required
   const bonus = cleared && node.bonus !== undefined && summary !== null && meets(node.bonus, summary)

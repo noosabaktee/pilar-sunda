@@ -106,6 +106,11 @@ export const nodeSchema = z.object({
   requirement: conditionSchema.optional(),
   /** Earns the third star. */
   bonus: conditionSchema.optional(),
+  /**
+   * Escort duty: one round of this many seconds. Lasting until the clock runs out
+   * counts as winning the fight, as does a knockout.
+   */
+  surviveSeconds: z.number().int().min(10).max(99).optional(),
   intro: id.optional(), outro: id.optional(), factCard: id.optional(),
   /** Shows the basic controls before the fight. */
   tutorial: z.boolean().default(false),
@@ -115,7 +120,12 @@ export const nodeSchema = z.object({
   if (fight && node.opponents.length === 0) ctx.addIssue({ code: 'custom', message: `${node.id}: a fight needs opponents` })
   if (node.kind === 'rentetan' && node.opponents.length < 2) ctx.addIssue({ code: 'custom', message: `${node.id}: a gauntlet needs two or more opponents` })
   if (node.kind !== 'rentetan' && node.opponents.length > 1) ctx.addIssue({ code: 'custom', message: `${node.id}: only gauntlets have several opponents` })
-  if (node.kind === 'ujian' && !node.requirement) ctx.addIssue({ code: 'custom', message: `${node.id}: an Ujian needs a requirement` })
+  if (node.kind === 'ujian' && !node.requirement && !node.surviveSeconds) {
+    ctx.addIssue({ code: 'custom', message: `${node.id}: an Ujian needs a requirement or a time to survive` })
+  }
+  if (node.surviveSeconds && (node.kind === 'rentetan' || !fight)) {
+    ctx.addIssue({ code: 'custom', message: `${node.id}: only a single fight can be survived` })
+  }
   if (!fight && !node.lembur) ctx.addIssue({ code: 'custom', message: `${node.id}: a lembur node needs its walk` })
   if (!fight && (node.opponents.length || node.requirement || node.bonus)) {
     ctx.addIssue({ code: 'custom', message: `${node.id}: a lembur node has no fight settings` })

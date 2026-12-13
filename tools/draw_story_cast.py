@@ -573,6 +573,80 @@ def quiver(p, body):
         p.poly([add(b, (k * u - .06 * u, 0)), add(tip, (0, -.05 * u)), add(b, (k * u + .1 * u, .05 * u))], Mat("#e6dcc0"), outline=2)
 
 
+def long_prop(body, arm, angle, back, front, on_back=False):
+    """End points of a long two-handed prop: along `angle` through the hand, or slung across the back."""
+    u = body.u
+    if on_back:
+        t = body.torso
+        a, b = t(-.80, -.30), t(.12, body.b.torso + 1.5)
+        d = (b[0] - a[0], b[1] - a[1])
+        n = math.hypot(*d)
+        return a, b, (d[0] / n, d[1] / n)
+    d = ang(angle if angle is not None else arm["e"], 1)
+    c = add(arm["wr"], ang(arm["e"], .2 * u))
+    return add(c, scale(d, -back * u)), add(c, scale(d, front * u)), d
+
+
+def bamboo_spear(p, body, arm, angle=None, on_back=False):
+    """Bambu runcing: a green-gold bamboo pole with growth rings and a slanted cut point."""
+    u = body.u
+    a, b, d = long_prop(body, arm, angle, 2.0, 2.3, on_back)
+    cane = Mat("#a8a24a")
+    p.capsule(a, b, .11 * u, .10 * u, cane)
+    for k in (.18, .42, .66):
+        q = lerp(a, b, k)
+        side = (-d[1], d[0])
+        p.line([add(q, scale(side, .11 * u)), add(q, scale(side, -.11 * u))], cane.ramp[1], 2.2 * p.s)
+    side = (-d[1], d[0])
+    tip = add(b, scale(d, .9 * u))
+    p.poly([add(b, scale(side, .11 * u)), tip, add(b, scale(side, -.11 * u))], Mat("#d8cc7a"))
+
+
+def rifle(p, body, arm, angle=None, on_back=False):
+    """A plain bolt-action rifle: wooden stock, dark barrel, no markings."""
+    u = body.u
+    a, b, d = long_prop(body, arm, angle, 1.5, 2.2, on_back)
+    side = (-d[1], d[0])
+    wood, steel = Mat("#6a4224"), Mat("#3a3c46")
+    p.capsule(lerp(a, b, .45), b, .06 * u, .06 * u, steel)
+    stock = [add(a, scale(side, .22 * u)), add(lerp(a, b, .55), scale(side, .10 * u)), add(lerp(a, b, .55), scale(side, -.09 * u)),
+             add(a, scale(side, -.16 * u)), add(a, scale(d, -.10 * u))]
+    p.poly(stock, wood)
+    p.capsule(lerp(a, b, .40), lerp(a, b, .46), .07 * u, .05 * u, steel)
+
+
+def sabre(p, body, arm, angle=None, on_back=False):
+    """An officer's curved sabre with a brass hand guard; worn in its scabbard at the hip when not drawn."""
+    u = body.u
+    if on_back:
+        t = body.torso
+        a, b = t(-.10, .25), t(-.95, -1.05)
+        p.capsule(a, b, .09 * u, .07 * u, Mat("#3a2a22"))
+        p.ellipse(a, .14 * u, .12 * u, Mat("#c89a3a"))
+        return
+    d = ang(angle if angle is not None else arm["e"], 1)
+    c = add(arm["wr"], ang(arm["e"], .2 * u))
+    side = (-d[1], d[0])
+    pts = [add(c, scale(d, .25 * u * i), scale(side, .02 * u * i * i)) for i in range(12)]
+    m = p.mask()
+    ImageDraw.Draw(m).line([tuple(map(round, q)) for q in pts], fill=255, width=round(.16 * u), joint="curve")
+    p.fill(m, Mat("#c8ccd8"))
+    p.capsule(c, add(c, scale(d, -.36 * u)), .08 * u, .08 * u, Mat("#3a2a22"))
+    p.ellipse(add(c, scale(d, .05 * u)), .18 * u, .12 * u, Mat("#c89a3a"))
+
+
+def pistol(p, body, arm):
+    u = body.u
+    c = add(arm["wr"], ang(arm["e"], .26 * u))
+    d = ang(arm["e"], 1)
+    side = (-d[1], d[0])
+    steel = Mat("#34343c")
+    p.poly([add(c, scale(side, .10 * u)), add(c, scale(d, .62 * u), scale(side, .10 * u)), add(c, scale(d, .62 * u), scale(side, -.06 * u)),
+            add(c, scale(side, -.06 * u))], steel)
+    p.poly([add(c, scale(side, -.04 * u)), add(c, scale(d, .16 * u), scale(side, -.04 * u)), add(c, scale(d, .10 * u), scale(side, -.34 * u)),
+            add(c, scale(d, -.04 * u), scale(side, -.30 * u))], Mat("#5a3a24"))
+
+
 def skirt(p, body, mat, length=.95, flare=.25):
     """A wrapped kain or sarong from the waist down `length` of the way to the ankles."""
     t = body.torso
@@ -588,6 +662,7 @@ def skirt(p, body, mat, length=.95, flare=.25):
 
 class Character:
     id = ""
+    folder = ""  # costume folder; defaults to the id
     fighter = ""
     name = ""
     build = Build()
@@ -596,6 +671,7 @@ class Character:
 
     def __init__(self):
         self.m = {k: Mat(v) for k, v in self.materials().items()}
+        self.folder = self.folder or self.id
 
     def materials(self):
         return {}
@@ -1094,6 +1170,217 @@ class WargaRemaja(Warga):
         return {"back_hair": back_hair, "angry": False}
 
 
+# ---------------------------------------------------------------- Babak II (1946)
+
+class NyiSekar(Character):
+    """Babak II hero: a fictional laskar woman with a bambu runcing and a small kujang."""
+    id, fighter, name = "nyi-sekar", "sekar", "Nyi Sekar"
+    folder = "default"
+    build = Build(width=.86, limb=.84, height=.97, head=1.22)
+    standing = 93
+
+    def materials(self):
+        return {"skin": "#c88a58", "shirt": "#eadcc0", "sleeve": "#eadcc0", "fore": "#eadcc0", "legs": "#3c3a4c",
+                "shin": "#3c3a4c", "foot": "#6a4430", "iket": "#b8342c", "sash": "#b8342c", "kain": "#7a4a2a",
+                "hair": "#1a1012"}
+
+    def look(self):
+        def back_hair(p, body):
+            h = body.head
+            p.poly(h.poly([(-.40, .36), (-.48, .66), (-.36, .92), (-.10, 1.06), (.18, 1.06), (.38, .90), (.40, .78),
+                           (.14, .80), (-.06, .70), (-.16, .44), (-.30, .30)]), self.m["hair"])
+            p.ellipse(h(-.52, .62), .26 * body.u, .22 * body.u, self.m["hair"])  # sanggul
+        return {"back_hair": back_hair, "angry": False, "brow": "#1a1012"}
+
+    def behind(self, p, body):
+        if body.arm_n["hand"] != "spear":
+            bamboo_spear(p, body, None, on_back=True)
+        h = body.head
+        p.poly(h.poly([(-.40, .76), (-.92, .60), (-1.10, .40), (-.95, .34), (-.42, .62)]), self.m["iket"])
+
+    def waist(self, p, body):
+        skirt(p, body, self.m["kain"], length=.55, flare=.30)
+        t = body.torso
+        p.capsule(t(.10, .30), t(.36, .02), .07 * body.u, .05 * body.u, Mat("#5a3a24"))  # kujang in its sheath
+        p.ellipse(t(.08, .32), .10 * body.u, .08 * body.u, Mat("#c8ccd8"))
+
+    def chest(self, p, body):
+        t, tl = body.torso, body.b.torso
+        region = p.poly(torso_poly(body), self.m["shirt"])
+        s = p.s
+        p.clip(region, lambda d: d.line([tuple(map(round, t(.30, tl * .96))), tuple(map(round, t(.02, tl * .58)))], fill=255,
+                                        width=round(2.4 * s)), self.m["shirt"].ramp[1])
+        for k in range(3):
+            c = t(.10 + k * .02, tl * (.48 - k * .12))
+            p.clip(region, lambda d, c=c: d.ellipse(box(c, 2.4 * s, 2.4 * s), fill=255), "#c89a3a")
+        p.poly(torso_poly(body, [(.34, .78), (.30, .92), (-.40, .30), (-.40, .14), (-.22, .14)]), self.m["sash"])
+        p.poly(torso_poly(body, [(.34, .16), (.34, .28), (-.40, .28), (-.40, .16)]), Mat("#4a3020"))
+
+    def headwear(self, p, body):
+        h = body.head
+        p.poly(h.poly([(-.44, .66), (-.42, .82), (.38, .86), (.42, .72), (.10, .70)]), self.m["iket"])
+
+    def near_prop(self, p, body):
+        if body.arm_n["hand"] == "spear":
+            bamboo_spear(p, body, body.arm_n, angle=body.pose.prop.get("spear", 110))
+
+
+class SerdaduKompeni(Character):
+    """Babak II grunt: a fictional colonial-army rifleman. Plain field uniform, no insignia."""
+    id, fighter, name = "serdadu-kompeni", "zeus", "Serdadu Kompeni"
+    build = Build(width=1.0, limb=.96)
+    standing = 99
+
+    def materials(self):
+        return {"skin": "#dcae88", "shirt": "#6e6c4a", "sleeve": "#6e6c4a", "fore": "#6e6c4a", "legs": "#625f42",
+                "shin": "#3a3026", "foot": "#2a221c", "helmet": "#4e5238", "web": "#9a8a5a"}
+
+    def look(self):
+        return {"back_hair": hair_short("#6a4a2a"), "brow": "#4a3020"}
+
+    def behind(self, p, body):
+        if body.arm_n["hand"] != "spear":
+            rifle(p, body, None, on_back=True)
+
+    def waist(self, p, body):
+        t = body.torso
+        kn, kf = body.leg_n["kn"], body.leg_f["kn"]
+        p.poly(hull([t(.34, .30), t(-.40, .30), lerp(body.hip_n, kn, .30), lerp(body.hip_f, kf, .30), t(.36, -.1), t(-.42, -.1)]),
+               self.m["legs"])
+
+    def chest(self, p, body):
+        t, tl = body.torso, body.b.torso
+        region = p.poly(torso_poly(body, grow=1.04), self.m["shirt"])
+        s = p.s
+        p.clip(region, lambda d: d.line([tuple(map(round, t(.30, tl * .98))), tuple(map(round, t(.20, tl * .10)))], fill=255,
+                                        width=round(2 * s)), self.m["shirt"].ramp[1])
+        for y in (.62, .32):  # chest pockets
+            p.clip(region, lambda d, y=y: d.rectangle(box(t(.10, tl * y), 6 * s, 5 * s), fill=255), self.m["shirt"].ramp[2])
+        web = self.m["web"]
+        p.poly(torso_poly(body, [(.36, .14), (.36, .26), (-.42, .26), (-.42, .14)], 1.04), web)
+        p.poly(torso_poly(body, [(.30, .92), (.20, .98), (-.30, .26), (-.20, .20)], 1.04), web)
+        for x in (.20, .0):
+            p.ellipse(t(x, .30), .10 * body.u, .08 * body.u, Mat("#7a6a40"))
+
+    def headwear(self, p, body):
+        h = body.head
+        helmet = self.m["helmet"]
+        p.poly(h.poly([(-.62, .70), (-.44, .98), (-.10, 1.14), (.24, 1.12), (.48, .94), (.62, .72), (.40, .76), (-.40, .70)]), helmet)
+        p.line([h(-.64, .70), h(.64, .74)], helmet.ramp[1], 2.4 * p.s)
+
+    def near_prop(self, p, body):
+        if body.arm_n["hand"] == "spear":
+            rifle(p, body, body.arm_n, angle=body.pose.prop.get("spear", 90))
+
+
+class KaptenVos(Character):
+    """Babak II boss: a fictional colonial officer with sabre and pistol. No real rank badges."""
+    id, fighter, name = "kapten-vos", "prabu", "Kapten Vos"
+    build = Build(width=1.12, limb=1.04, chest=1.08, belly=.10)
+    standing = 103
+
+    def materials(self):
+        return {"skin": "#e2b694", "shirt": "#d6caa4", "sleeve": "#d6caa4", "fore": "#d6caa4", "legs": "#4a4434",
+                "shin": "#1e1a18", "foot": "#1e1a18", "cap": "#3a3a30", "belt": "#2e2420", "hair": "#8a6a44"}
+
+    def look(self):
+        def moustache(p, body):
+            h = body.head
+            p.poly(h.poly([(.20, .34), (.50, .36), (.48, .28), (.36, .26), (.24, .28)]), self.m["hair"], outline=2)
+        return {"back_hair": hair_short("#8a6a44"), "moustache": moustache, "brow": "#5a4028"}
+
+    def behind(self, p, body):
+        if body.arm_n["hand"] != "spear":
+            sabre(p, body, None, on_back=True)
+
+    def waist(self, p, body):
+        t = body.torso
+        kn, kf = body.leg_n["kn"], body.leg_f["kn"]
+        p.poly(hull([t(.34, .30), t(-.40, .30), lerp(body.hip_n, kn, .35), lerp(body.hip_f, kf, .35), t(.36, -.1), t(-.42, -.1)]),
+               self.m["legs"])
+        p.poly([t(-.30, .20), t(-.62, .10), t(-.66, -.30), t(-.34, -.22)], Mat("#2e2420"))  # holster
+
+    def chest(self, p, body):
+        t, tl = body.torso, body.b.torso
+        region = p.poly(torso_poly(body, grow=1.03), self.m["shirt"])
+        s = p.s
+        for k in range(5):
+            c = t(.24, tl * (.86 - k * .16))
+            p.clip(region, lambda d, c=c: d.ellipse(box(c, 2.6 * s, 2.6 * s), fill=255), "#c89a3a")
+        p.clip(region, lambda d: d.line([tuple(map(round, t(.26, tl))), tuple(map(round, t(.26, tl * .1)))], fill=255,
+                                        width=round(2 * s)), self.m["shirt"].ramp[1])
+        p.poly(torso_poly(body, [(.36, .16), (.36, .30), (-.42, .30), (-.42, .16)], 1.03), self.m["belt"])
+        p.ellipse(t(.20, .23), .10 * body.u, .08 * body.u, Mat("#c89a3a"))
+        p.poly(torso_poly(body, [(.36, .98), (.16, 1.0), (-.40, .30), (-.40, .22), (-.20, .22)], 1.03), self.m["belt"])
+
+    def headwear(self, p, body):
+        h = body.head
+        cap = self.m["cap"]
+        p.poly(h.poly([(-.46, .74), (-.52, 1.10), (-.10, 1.22), (.40, 1.12), (.46, .86), (.10, .80)]), cap)
+        p.poly(h.poly([(.10, .80), (.62, .74), (.60, .68), (.10, .70)]), Mat("#1e1a18"))
+        p.line([h(-.46, .80), h(.46, .86)], "#c89a3a", 2.2 * p.s)
+
+    def near_prop(self, p, body):
+        hand = body.arm_n["hand"]
+        if hand == "spear":
+            sabre(p, body, body.arm_n, angle=body.pose.prop.get("spear", 100))
+        elif hand == "pt":
+            pistol(p, body, body.arm_n)
+
+
+class JangSeuneu(Townsperson):
+    """Babak II ally (NPC): a reckless young saboteur with a coil of fuse."""
+    id, name = "jang-seuneu", "Jang Seuneu"
+    build = Build(width=.92, limb=.90)
+    standing = 95
+
+    def materials(self):
+        return {"skin": "#b87a4a", "shirt": "#e6dcc6", "sleeve": "#e6dcc6", "fore": "#b87a4a", "legs": "#7a6a46",
+                "shin": "#b87a4a", "foot": "#b87a4a", "iket": "#c03a2c", "rope": "#9a7442"}
+
+    def look(self):
+        return {"back_hair": hair_short("#1a1214"), "angry": False}
+
+    def waist(self, p, body):
+        t = body.torso
+        kn, kf = body.leg_n["kn"], body.leg_f["kn"]
+        p.poly(hull([t(.34, .30), t(-.40, .30), lerp(body.hip_n, kn, .62), lerp(body.hip_f, kf, .62), t(.36, -.1), t(-.42, -.1)]),
+               self.m["legs"])
+
+    def chest(self, p, body):
+        t, tl = body.torso, body.b.torso
+        p.poly(torso_poly(body), self.m["shirt"])
+        rope = self.m["rope"]
+        for k in (0, .10, .20):
+            p.line([t(.30, tl * (.95 - k)), t(-.36, tl * (.22 - k))], rope.ramp[2 if k else 4], 3.2 * p.s)
+
+    def headwear(self, p, body):
+        h = body.head
+        p.poly(h.poly([(-.44, .64), (-.42, .80), (.38, .84), (.42, .70), (.10, .68)]), self.m["iket"])
+        p.poly(h.poly([(-.42, .70), (-.80, .58), (-.72, .46), (-.42, .62)]), self.m["iket"])
+
+
+class Pejuang(Townsperson):
+    """Babak II militia men who doubt the women's laskar (NPC)."""
+    id, name = "pejuang", "Pejuang"
+    build = Build(width=1.02, limb=.98)
+    standing = 97
+
+    def materials(self):
+        return {"skin": "#b47446", "shirt": "#8a7a52", "sleeve": "#8a7a52", "fore": "#8a7a52", "legs": "#4a4434",
+                "shin": "#4a4434", "foot": "#2a2420", "peci": "#1c1a22"}
+
+    def look(self):
+        return {"back_hair": hair_short("#1a1214"), "angry": True}
+
+    def behind(self, p, body):
+        bamboo_spear(p, body, None, on_back=True)
+
+    def headwear(self, p, body):
+        h = body.head
+        p.poly(h.poly([(-.40, .78), (-.38, 1.10), (.30, 1.14), (.38, .84)]), self.m["peci"])
+
+
 # ---------------------------------------------------------------- poses
 
 IDLE = P(t=14, h=-8)
@@ -1213,17 +1500,85 @@ SPECIALS = {
         P(t=36, h=-18, na=(52, 122, "c"), fa=(62, 132, "c"), **CROUCH),
         P(t=26, h=-10, face="shout", na=(110, 106, "c"), fa=(60, 70, "c"), **LUNGE),
     ],
+    "serdadu-kompeni": [
+        P(t=-2, h=-2, na=(88, 92, "spear"), fa=(70, 96, "f"), prop={"spear": 92}, **WIDE),          # aim
+        P(t=-8, h=-4, face="shout", na=(86, 94, "spear"), fa=(68, 98, "f"), prop={"spear": 96}, **WIDE),  # fire (recoil)
+        P(t=10, h=-4, na=(40, 120, "spear"), fa=(60, 112, "f"), prop={"spear": 160}),
+        P(t=30, h=-14, face="shout", na=(82, 60, "spear"), fa=(70, 70, "f"), prop={"spear": 40}, **LUNGE),  # butt strike
+        P(t=24, h=-10, na=(42, 102, "f"), fa=(52, 140, "f"), **CROUCH),
+        P(t=4, h=-14, face="shout", na=(150, 172, "f"), fa=(40, 120, "f"), nl=(-10, -22, 132), fl=(64, -8, 108)),
+        P(t=-6, h=-18, na=(120, 140, "spear"), fa=(30, 110, "f"), prop={"spear": 150}),  # signal
+        P(t=6, h=-8, face="shout", na=(140, 160, "o"), fa=(30, 110, "f")),
+        P(t=2, h=6, face="calm", na=(30, 92, "o"), fa=(36, 96, "o")),
+        P(t=-8, h=-12, face="shout", na=(150, 176, "o"), fa=(-148, -172, "o")),
+        P(t=20, h=-10, na=(60, 100, "spear"), fa=(70, 100, "f"), prop={"spear": 92}, **WIDE),
+        P(t=34, h=-18, face="shout", na=(90, 90, "spear"), fa=(84, 86, "f"), prop={"spear": 90}, nl=(-58, -44, 118), fl=(70, 6, 90)),
+    ],
+    "kapten-vos": [
+        P(t=10, h=-4, na=(40, 70, "spear"), fa=(60, 120, "f"), prop={"spear": 120}, **WIDE),
+        P(t=30, h=-14, face="shout", na=(90, 90, "spear"), fa=(-20, 10, "o"), prop={"spear": 92}, nl=(-58, -44, 118), fl=(70, 6, 90)),
+        P(t=0, h=-4, na=(128, 148, "spear"), fa=(52, 120, "o"), prop={"spear": 140}, **WIDE),
+        P(t=24, h=-10, face="shout", na=(60, 30, "spear"), fa=(-30, -10, "o"), prop={"spear": 40}, **LUNGE),
+        P(t=12, h=-6, na=(50, 110, "spear"), fa=(60, 120, "f"), prop={"spear": 100}),
+        P(t=22, h=-8, face="shout", na=(96, 86, "spear"), fa=(-24, -8, "o"), prop={"spear": 86}, **LUNGE),
+        P(t=-4, h=-8, na=(12, 24, "f"), fa=(16, 28, "f")),
+        P(t=-8, h=-16, face="shout", na=(128, 148, "spear"), fa=(30, 60, "o"), prop={"spear": 140}),
+        P(t=-2, h=-2, na=(70, 80, "pt"), fa=(30, 96, "o"), **WIDE),     # pistol aim
+        P(t=-6, h=-4, face="shout", na=(84, 96, "pt"), fa=(30, 96, "o"), **WIDE),
+        P(t=-10, h=-18, na=(128, 148, "spear"), fa=(120, 140, "o"), prop={"spear": 138}, **WIDE),
+        P(t=32, h=-14, face="shout", na=(94, 90, "spear"), fa=(-24, -6, "o"), prop={"spear": 90}, nl=(-58, -44, 118), fl=(70, 6, 90)),
+    ],
+    "nyi-sekar": [
+        P(t=10, na=(40, 70, "spear"), fa=(60, 90, "f"), prop={"spear": 90}, **WIDE),
+        P(t=34, h=-20, face="shout", na=(90, 90, "spear"), fa=(86, 86, "f"), prop={"spear": 90}, nl=(-58, -44, 118), fl=(70, 6, 90)),
+        P(t=20, h=-8, na=(60, 130, "spear"), fa=(50, 140, "f"), prop={"spear": 128}, **CROUCH),
+        P(t=-8, h=-16, face="shout", na=(130, 150, "spear"), fa=(120, 140, "f"), prop={"spear": 132}, nl=(-10, -22, 132), fl=(64, -8, 108)),
+        P(t=16, na=(70, 96, "spear"), fa=(70, 100, "f"), prop={"spear": 94}, **LUNGE),
+        P(t=24, h=-10, face="shout", na=(96, 90, "spear"), fa=(90, 86, "f"), prop={"spear": 86}, **LUNGE),
+        P(t=0, h=6, face="calm", na=(30, 40, "spear"), fa=(36, 96, "o"), prop={"spear": 150}),
+        P(t=-6, h=-14, face="shout", na=(130, 150, "spear"), fa=(30, 50, "o"), prop={"spear": 134}),
+        P(t=-4, na=(60, 150, "spear"), fa=(70, 150, "f"), prop={"spear": 146}),
+        P(t=22, h=-10, face="shout", na=(92, 90, "spear"), fa=(84, 86, "f"), prop={"spear": 90}, **LUNGE),
+        P(t=-10, h=-20, na=(130, 150, "spear"), fa=(120, 140, "f"), prop={"spear": 134}, **WIDE),
+        P(t=30, h=-14, face="shout", na=(96, 90, "spear"), fa=(90, 88, "f"), prop={"spear": 92}, nl=(-58, -44, 118), fl=(70, 6, 90)),
+    ],
 }
+
+# Spear fighters thrust and sweep with the pole instead of punching and kicking.
+NORMALS = {
+    "nyi-sekar": [
+        P(t=8, na=(60, 100, "spear"), fa=(70, 110, "f"), prop={"spear": 92}),
+        P(t=16, h=-6, na=(86, 90, "spear"), fa=(76, 88, "f"), prop={"spear": 90}, **LUNGE),
+        P(t=4, na=(30, 80, "spear"), fa=(60, 100, "f"), prop={"spear": 100}),
+        P(t=20, h=-8, na=(92, 88, "spear"), fa=(84, 84, "f"), prop={"spear": 88}, nl=(-56, -44, 116), fl=(60, -2, 90)),
+        P(t=-10, h=4, na=(130, 150, "spear"), fa=(120, 140, "f"), prop={"spear": 132}),
+        P(t=24, h=-10, face="shout", na=(70, 40, "spear"), fa=(60, 30, "f"), prop={"spear": 52}, **LUNGE),
+        P(t=20, h=-10, na=(60, 110, "spear"), fa=(60, 120, "f"), prop={"spear": 76}, **CROUCH),
+        P(t=30, h=-14, na=(80, 64, "spear"), fa=(70, 62, "f"), prop={"spear": 64}, **CROUCH),
+        P(t=6, na=(70, 130, "spear"), fa=(50, 120, "f"), prop={"spear": 120}, nl=(98, -28, 118), fl=(112, -12, 110)),
+        P(t=10, h=-6, na=(80, 60, "spear"), fa=(70, 50, "f"), prop={"spear": 56}, nl=(100, -14, 100), fl=(-6, -3, 92)),
+        P(t=14, h=-4, na=(80, 96, "f"), fa=(70, 90, "f")),
+        P(t=26, h=-14, na=(-30, -8, "o"), fa=(62, 124, "f"), nl=(64, 68, 150), fl=(82, -30, 96)),
+    ],
+}
+
+# Movement poses where the character keeps the pole in hand (index -> spear angle).
+HOLD = {"nyi-sekar": {0: 118, 1: 118, 2: 118, 3: 100, 4: 112, 5: 128, 6: 146}}
 
 VICTORY = {
     "admin-judol": P(t=-10, h=-22, face="grin", na=(34, 112, "o"), fa=(150, 172, "phone")),
     "pemanah-kala": P(t=0, h=-4, na=(18, 28, "bowgrip"), fa=(164, -96, "o"), nl=(-6, -4, 94), fl=(10, 4, 90)),
     "prajurit-kala": P(t=-4, h=-14, face="shout", na=(168, 176, "f"), fa=(32, 122, "f")),
     "senapati-kalamerta": P(t=-6, h=-16, na=(-34, 40, "f"), fa=(-40, 44, "f"), nl=(-10, -6, 94), fl=(14, 6, 90)),
+    "nyi-sekar": P(t=-4, h=-14, face="grin", na=(124, 146, "spear"), fa=(30, 122, "f"), prop={"spear": 134}),
+    "serdadu-kompeni": P(t=-4, h=-10, face="grin", na=(30, 60, "spear"), fa=(30, 110, "o"), prop={"spear": 176},
+                         nl=(-6, -4, 94), fl=(10, 4, 90)),
+    "kapten-vos": P(t=-6, h=-16, face="grin", na=(110, 136, "spear"), fa=(-30, 30, "f"), prop={"spear": 136},
+                    nl=(-10, -6, 94), fl=(14, 6, 90)),
 }
 
 CAST = [AdminJudol(), SenapatiKalamerta(), PrajuritKala(), PemanahKala(), IbuPedagang(), Pemuda(), Punggawa(),
-        JuruTani(), WargaBapak(), WargaIbu(), WargaRemaja()]
+        JuruTani(), WargaBapak(), WargaIbu(), WargaRemaja(), NyiSekar(), SerdaduKompeni(), KaptenVos(), JangSeuneu(), Pejuang()]
 CHARACTERS = {c.id: c for c in CAST}
 
 
@@ -1257,8 +1612,11 @@ def poses_for(char):
     if char.relaxed:
         for i, pose in CALM_MOTION.items():
             motion[i] = pose
+    for i, angle in HOLD.get(char.id, {}).items():
+        pose = motion[i]
+        motion[i] = P(pose, na=(pose.na[0], pose.na[1], "spear"), prop={"spear": angle})
     specials = SPECIALS.get(char.id, ZEUS_GENERIC)
-    return motion, NORMAL, specials
+    return motion, NORMALS.get(char.id, NORMAL), specials
 
 
 # ---------------------------------------------------------------- portraits
@@ -1566,6 +1924,80 @@ def farmer_whiskers(b, m):
     b.poly([(.05, .20), (.27, .19), (.30, .27), (.0, .27)], Mat("#cfcac0"), outline=3)
 
 
+def sekar_bust(char):
+    m = char.m
+
+    def body(b):
+        b.p.capsule(b(-1.25, 1.70), b(-.62, -.95), 22, 20, Mat("#a8a24a"))  # bambu runcing over the shoulder
+        b.poly([(-.69, -.92), (-.60, -1.30), (-.52, -.95)], Mat("#d8cc7a"))
+        b.ellipse(-.60, -.38, .30, .26, m["hair"])  # sanggul
+        b.poly([(-.42, -.30), (-.98, -.20), (-1.12, .05), (-.90, .10), (-.44, -.10)], m["iket"])
+        region = b.poly(SHOULDERS, m["shirt"])
+        b.clip(region, lambda d: d.line([tuple(map(round, b(.20, .46))), tuple(map(round, b(-.02, 1.62)))], fill=255, width=8),
+               m["shirt"].ramp[1])
+        for k in range(3):
+            q = b(.06 + k * .02, .95 + k * .2)
+            b.clip(region, lambda d, q=q: d.ellipse(box(q, 12, 12), fill=255), "#c89a3a")
+        b.poly([(1.02, .84), (1.30, 1.16), (1.36, 1.40), (-.80, 1.62), (-1.20, 1.62), (.62, .90)], m["sash"])
+
+    def over_face(b):
+        b.poly([(-.47, -.10), (-.50, -.40), (-.30, -.62), (.02, -.68), (.30, -.58), (.42, -.36), (.38, -.28), (.10, -.36),
+                (-.16, -.30), (-.34, -.10)], m["hair"])
+        b.poly([(-.50, -.32), (-.46, -.44), (.40, -.40), (.42, -.30)], m["iket"])
+
+    return {"body": body, "over_face": over_face, "angry": False, "mouth": "grim", "brow": "#1a1012"}
+
+
+def serdadu_bust(char):
+    m = char.m
+
+    def body(b):
+        b.p.capsule(b(-1.20, 1.60), b(-.70, -.40), 16, 14, Mat("#3a3c46"))  # rifle slung behind
+        region = b.poly(SHOULDERS, m["shirt"])
+        for x in (-.70, .60):
+            b.clip(region, lambda d, x=x: d.rectangle(box(b(x, 1.15), 70, 50), fill=255), m["shirt"].ramp[2])
+        b.poly([(-1.50, 1.20), (-1.22, .86), (.50, 1.62), (.10, 1.62)], m["web"])
+        b.poly([(-.30, .52), (.26, .54), (.32, .72), (-.36, .72)], m["shirt"])
+
+    def over_face(b):
+        b.poly([(-.62, -.22), (-.52, -.56), (-.20, -.76), (.16, -.78), (.46, -.60), (.60, -.30), (.62, -.20), (-.60, -.18)], m["helmet"])
+        b.line([(-.66, -.20), (.66, -.18)], "#2e3022", .02)
+
+    return {"body": body, "over_face": over_face, "angry": True, "mouth": "grim", "brow": "#4a3020"}
+
+
+def vos_bust(char):
+    m = char.m
+
+    def body(b):
+        region = b.poly(SHOULDERS, m["shirt"])
+        for k in range(4):
+            q = b(.10, .80 + k * .22)
+            b.clip(region, lambda d, q=q: d.ellipse(box(q, 13, 13), fill=255), "#c89a3a")
+        b.poly([(1.02, .84), (1.30, 1.16), (1.40, 1.62), (1.10, 1.62), (.62, .90)], m["belt"])
+        for x in (-1.10, 1.06):  # plain shoulder boards, no rank marks
+            b.poly([(x - .26, .92), (x + .24, .86), (x + .26, .98), (x - .24, 1.04)], Mat("#b8a878"))
+        b.poly([(-.30, .52), (.26, .54), (.32, .72), (-.36, .72)], m["shirt"])
+
+    def over_face(b):
+        b.poly([(.0, .20), (.34, .18), (.44, .26), (.30, .28), (.14, .25), (.0, .28)], m["hair"], outline=4)
+        b.poly([(-.52, -.26), (-.58, -.70), (-.10, -.86), (.42, -.72), (.48, -.36), (.10, -.30)], m["cap"])
+        b.poly([(.10, -.36), (.66, -.36), (.62, -.28), (.10, -.28)], Mat("#1e1a18"))
+        b.line([(-.52, -.32), (.48, -.38)], "#c89a3a", .02)
+
+    return {"body": body, "over_face": over_face, "angry": True, "mouth": "smirk", "brow": "#5a4028"}
+
+
+def rope_across(b, m):
+    for k in (0, .12, .24):
+        b.line([(.95 - k, .80), (-.90 - k, 1.62)], m["rope"].ramp[3 if k else 4], .03)
+
+
+def jang_head(b, m):
+    b.poly([(-.47, -.24), (-.48, -.40), (.40, -.40), (.42, -.28)], m["iket"])
+    b.poly([(-.46, -.34), (-.84, -.48), (-.80, -.20)], m["iket"])
+
+
 BUSTS = {
     "admin-judol": admin_bust, "senapati-kalamerta": senapati_bust, "prajurit-kala": prajurit_bust,
     "pemanah-kala": pemanah_bust,
@@ -1576,9 +2008,14 @@ BUSTS = {
     "juru-tani": plain_bust("shirt", SHORT_HAIR, head=lambda b, m: (farmer_whiskers(b, m), caping_head(b, m)), mouth="smile", brow="#8a867e"),
     "warga-bapak": plain_bust("shirt", SHORT_HAIR, head=peci_head, mouth="smile"),
     "warga-remaja": plain_bust("shirt", SHORT_HAIR, mouth="smile"),
+    "nyi-sekar": sekar_bust, "serdadu-kompeni": serdadu_bust, "kapten-vos": vos_bust,
+    "jang-seuneu": plain_bust("shirt", SHORT_HAIR, head=jang_head, extra=rope_across, mouth="smirk"),
+    "pejuang": plain_bust("shirt", SHORT_HAIR, head=peci_head, mouth="grim", angry=True,
+                          extra=lambda b, m: (b.p.capsule(b(-1.30, 1.62), b(-.70, -.80), 20, 18, Mat("#a8a24a")),
+                                              b.poly([(-.77, -.78), (-.66, -1.15), (-.60, -.80)], Mat("#d8cc7a")))),
 }
 for _c, _h in (("pemuda", "#1e1416"), ("juru-tani", "#a8a49c"), ("warga-bapak", "#1c1416"), ("warga-remaja", "#241618"),
-               ("punggawa", "#1c1214")):
+               ("punggawa", "#1c1214"), ("jang-seuneu", "#1a1214"), ("pejuang", "#1a1214")):
     CHARACTERS[_c].hair_color = _h
 
 
@@ -1592,7 +2029,7 @@ def portrait(char):
 
 def build(char_id):
     char = CHARACTERS[char_id]
-    folder = REF / char.fighter / char.id
+    folder = REF / char.fighter if char.folder == "default" else REF / char.fighter / char.folder
     folder.mkdir(parents=True, exist_ok=True)
     motion, normal, special = poses_for(char)
     sheet(char, motion).save(folder / "motion.png", optimize=True)

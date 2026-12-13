@@ -39,6 +39,8 @@ export interface MatchDecor {
   stageTint?: number
   /** Shown once Player 1 wins a round: the enemy changes colour and a banner explains why. */
   possessed?: { tint: number; text: string }
+  /** Escort fights: the banner when Player 1 lasts until the clock runs out, which wins whatever the health. */
+  survived?: string
 }
 /** Core training options plus the renderer-only hitbox overlay. */
 export interface TrainingOptions extends CoreTrainingOptions {
